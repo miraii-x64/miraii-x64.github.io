@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0b090c">
+    <title>M-x64 / Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-tomorrow.min.css">
+    <style>
+        :root {
+            --bg: #0b090c;
+            --panel: #100d11;
+            --surface: #171218;
+            --surface2: #1d161d;
+            --border: #2b222b;
+            --text: #eee7eb;
+            --muted: #948590;
+            --dim: #625660;
+            --accent: #a63c59;
+            --accent2: #d47c96;
+            --green: #9ebc9e;
+            --sans: "DM Sans", sans-serif;
+            --mono: "JetBrains Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #593341 var(--bg)
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #593341
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 13px var(--sans);
+            -webkit-font-smoothing: antialiased
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            color: inherit
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .shell {
+            min-height: 100vh
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 228px;
+            background: var(--panel);
+            border-right: 1px solid var(--border);
+            padding: 21px 13px;
+            overflow: auto;
+            z-index: 20;
+            transition: transform .22s ease
+        }
+
+        .brand {
+            height: 35px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 7px;
+            margin-bottom: 25px
+        }
+
+        .brand-mark {
+            height: 25px;
+            width: 25px;
+            display: grid;
+            place-items: center;
+            background: var(--accent);
+            color: white;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: -1px
+        }
+
+        .brand-name {
+            font-weight: 800;
+            letter-spacing: -.6px;
+            font-size: 13px
+        }
+
+        .version {
+            margin-left: auto;
+            color: var(--dim);
+            font: 9px var(--mono)
+        }
+
+        .search {
+            height: 34px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 9px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            margin-bottom: 23px
+        }
+
+        .search svg {
+            width: 13px;
+            color: var(--muted);
+            flex: none
+        }
+
+        .search input {
+            min-width: 0;
+            width: 100%;
+            outline: 0;
+            border: 0;
+            background: none;
+            color: var(--text);
+            font-size: 11px
+        }
+
+        .search input::placeholder {
+            color: var(--dim)
+        }
+
+        .nav-label {
+            margin: 20px 8px 7px;
+            color: var(--dim);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.15px;
+            text-transform: uppercase
+        }
+
+        .nav-item {
+            width: 100%;
+            height: 31px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 9px;
+            border: 0;
+            border-left: 2px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            text-align: left;
+            font-size: 11px;
+            cursor: pointer;
+            transition: background .16s, color .16s, border .16s
+        }
+
+        .nav-item svg {
+            width: 13px;
+            height: 13px;
+            stroke-width: 1.7
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: #ffffff06
+        }
+
+        .nav-item.active {
+            color: var(--accent2);
+            background: #a63c5914;
+            border-left-color: var(--accent)
+        }
+
+        .main {
+            margin-left: 228px;
+            min-height: 100vh
+        }
+
+        .topbar {
+            height: 51px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            background: #0b090ce8;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(14px)
+        }
+
+        .crumb {
+            color: var(--dim);
+            font-size: 10px
+        }
+
+        .crumb b {
+            color: #c9bac2;
+            font-weight: 500
+        }
+
+        .toplinks {
+            display: flex;
+            gap: 17px
+        }
+
+        .toplinks a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            font-size: 10px;
+            transition: color .15s
+        }
+
+        .toplinks a:hover {
+            color: var(--accent2)
+        }
+
+        .toplinks svg {
+            width: 13px;
+            height: 13px
+        }
+
+        .mobile-menu {
+            display: none;
+            border: 0;
+            background: none;
+            padding: 4px;
+            color: var(--text)
+        }
+
+        .content {
+            max-width: 900px;
+            margin: auto;
+            padding: 43px 54px 85px
+        }
+
+        .page {
+            display: none;
+            animation: enter .2s ease both
+        }
+
+        .page.active {
+            display: block
+        }
+
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(5px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .eyebrow {
+            margin-bottom: 12px;
+            color: var(--accent2);
+            font: 9px var(--mono);
+            letter-spacing: 1.15px;
+            text-transform: uppercase
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 31px;
+            line-height: 1.2;
+            letter-spacing: -1.6px;
+            font-weight: 800
+        }
+
+        h2 {
+            margin: 37px 0 12px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid var(--border);
+            font-size: 17px;
+            letter-spacing: -.55px
+        }
+
+        h3 {
+            margin: 24px 0 9px;
+            font-size: 13px
+        }
+
+        p {
+            max-width: 720px;
+            color: #a99ca5;
+            line-height: 1.8;
+            margin: 10px 0
+        }
+
+        .lead {
+            font-size: 14px;
+            max-width: 680px
+        }
+
+        small,
+        .small {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .inline-code,
+        p code,
+        li code {
+            font: 10px var(--mono);
+            color: var(--accent2);
+            background: #a63c5917;
+            padding: 2px 5px
+        }
+
+        .notice {
+            display: flex;
+            gap: 10px;
+            padding: 12px 13px;
+            margin: 20px 0;
+            border: 1px solid #63314366;
+            border-left: 2px solid var(--accent);
+            background: #a63c590b;
+            color: #bdaab3;
+            font-size: 11px;
+            line-height: 1.7
+        }
+
+        .notice svg {
+            width: 14px;
+            height: 14px;
+            flex: none;
+            color: var(--accent2);
+            margin-top: 2px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin: 19px 0
+        }
+
+        .card {
+            padding: 14px;
+            border: 1px solid var(--border);
+            background: linear-gradient(145deg, #171218, #110e12);
+            transition: border-color .18s, transform .18s
+        }
+
+        .card:hover {
+            border-color: #694052;
+            transform: translateY(-2px)
+        }
+
+        .card svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent2);
+            stroke-width: 1.7
+        }
+
+        .card b {
+            display: block;
+            margin: 11px 0 4px;
+            font-size: 11px
+        }
+
+        .card span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6
+        }
+
+        .code {
+            margin: 15px 0;
+            border: 1px solid var(--border);
+            background: #0e0b0f
+        }
+
+        .code-head {
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 11px;
+            border-bottom: 1px solid var(--border);
+            color: var(--dim);
+            font: 9px var(--mono)
+        }
+
+        .copy {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 6px;
+            border: 1px solid transparent;
+            background: none;
+            color: var(--muted);
+            font: 9px var(--mono);
+            cursor: pointer
+        }
+
+        .copy:hover {
+            border-color: var(--border);
+            color: var(--accent2)
+        }
+
+        .copy svg {
+            width: 11px;
+            height: 11px
+        }
+
+        pre[class*=language-] {
+            margin: 0 !important;
+            padding: 14px !important;
+            background: transparent !important;
+            font: 10px/1.85 var(--mono) !important;
+            overflow: auto
+        }
+
+        code[class*=language-] {
+            font-family: var(--mono) !important;
+            text-shadow: none !important
+        }
+
+        .token.comment {
+            color: #665b65
+        }
+
+        .token.keyword {
+            color: #d28aab
+        }
+
+        .token.string {
+            color: #a7bd91
+        }
+
+        .token.function {
+            color: #91b7d9
+        }
+
+        .token.number {
+            color: #d9a36e
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10px
+        }
+
+        th {
+            padding: 9px 10px;
+            text-align: left;
+            background: var(--surface);
+            color: var(--dim);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            font-weight: 600
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            color: #aa9da6;
+            line-height: 1.6
+        }
+
+        td:first-child {
+            color: var(--accent2);
+            font: 10px var(--mono)
+        }
+
+        tr:hover td {
+            background: #ffffff03
+        }
+
+        .api {
+            margin: 9px 0;
+            padding: 13px;
+            border: 1px solid var(--border);
+            background: var(--panel)
+        }
+
+        .api-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 7px;
+            font: 10px var(--mono);
+            color: var(--accent2)
+        }
+
+        .tag {
+            padding: 3px 6px;
+            background: var(--surface2);
+            color: var(--dim);
+            font: 8px var(--mono)
+        }
+
+        .api p {
+            margin: 0;
+            font-size: 10px
+        }
+
+        .footer {
+            margin-top: 65px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            color: var(--dim);
+            font: 9px var(--mono);
+            display: flex;
+            justify-content: space-between
+        }
+
+        .empty {
+            display: none;
+            padding: 12px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        @media(max-width:760px) {
+            .sidebar {
+                transform: translateX(-100%);
+                box-shadow: 15px 0 45px #0008
+            }
+
+            .sidebar.open {
+                transform: translateX(0)
+            }
+
+            .main {
+                margin-left: 0
+            }
+
+            .mobile-menu {
+                display: block
+            }
+
+            .topbar {
+                padding: 0 16px
+            }
+
+            .content {
+                padding: 31px 19px 65px
+            }
+
+            h1 {
+                font-size: 26px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .toplinks {
+                gap: 10px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark">M</div>
+                <div class="brand-name">M-x64</div><span class="version">v0.20.1</span>
+            </div>
+            <div class="search"><i data-lucide="search"></i><input id="search" type="search"
+                    placeholder="Search documentation..."></div>
+            <div class="nav-label">Introduction</div>
+            <button class="nav-item active" data-page="overview"><i data-lucide="house"></i>Overview</button>
+            <button class="nav-item" data-page="installation"><i data-lucide="download"></i>Installation</button>
+            <button class="nav-item" data-page="quickstart"><i data-lucide="terminal"></i>Quick start</button>
+            <div class="nav-label">Core</div>
+            <button class="nav-item" data-page="interface"><i data-lucide="panels-top-left"></i>Interface</button>
+            <button class="nav-item" data-page="tabs"><i data-lucide="layers"></i>Tabs</button>
+            <button class="nav-item" data-page="themes"><i data-lucide="palette"></i>Themes</button>
+            <button class="nav-item" data-page="configuration"><i data-lucide="save"></i>Configuration</button>
+            <div class="nav-label">Components</div>
+            <button class="nav-item" data-page="section"><i data-lucide="fold-vertical"></i>Section & Label</button>
+            <button class="nav-item" data-page="button"><i data-lucide="mouse-pointer-click"></i>Buttons</button>
+            <button class="nav-item" data-page="toggle"><i data-lucide="toggle-right"></i>Toggle</button>
+            <button class="nav-item" data-page="slider"><i data-lucide="sliders-horizontal"></i>Slider</button>
+            <button class="nav-item" data-page="dropdown"><i data-lucide="list"></i>Dropdown</button>
+            <button class="nav-item" data-page="textbox"><i data-lucide="text-cursor-input"></i>Textbox</button>
+            <button class="nav-item" data-page="keybind"><i data-lucide="keyboard"></i>Keybind</button>
+            <button class="nav-item" data-page="colorpicker"><i data-lucide="pipette"></i>ColorPicker</button>
+            <button class="nav-item" data-page="other"><i data-lucide="shapes"></i>Other</button>
+            <div class="nav-label">Reference</div>
+            <button class="nav-item" data-page="api"><i data-lucide="code"></i>API reference</button>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div style="display:flex;align-items:center;gap:11px"><button class="mobile-menu" id="menu"><i
+                            data-lucide="menu"></i></button>
+                    <div class="crumb">M-x64 <span style="color:#514650">/</span> <b id="crumb">Overview</b></div>
+                </div>
+                <div class="toplinks">
+                    <a href="https://github.com/miraii-x64/M-x64" target="_blank" rel="noreferrer"><i
+                            data-lucide="github"></i>GitHub</a>
+                    <a href="https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/index.lua"
+                        target="_blank" rel="noreferrer"><i data-lucide="file-code"></i>Source</a>
+                </div>
+            </header>
+
+            <div class="content">
+                <section class="page active" id="overview">
+                    <div class="eyebrow">M-X64 / DOCUMENTATION</div>
+                    <h1>Documentation</h1>
+                    <p class="lead">A customizable Luau UI library for building compact, interactive interfaces in
+                        Roblox.</p>
+                    <div class="notice"><i data-lucide="info"></i>
+                        <div>Documentation reference: M-x64 v0.20.1. Check the source before relying on an undocumented
+                            option or method signature.</div>
+                    </div>
+                    <div class="grid">
+                        <div class="card"><i data-lucide="panels-top-left"></i><b>Interface system</b><span>Window
+                                controls, tabs and navigation.</span></div>
+                        <div class="card"><i data-lucide="palette"></i><b>Custom themes</b><span>Built-in palettes and
+                                configurable colors.</span></div>
+                        <div class="card"><i data-lucide="sliders-horizontal"></i><b>Components</b><span>Interactive
+                                controls with value methods.</span></div>
+                        <div class="card"><i data-lucide="save"></i><b>Configuration</b><span>Persistent component
+                                settings where supported.</span></div>
+                    </div>
+                    <h2>Quick example</h2>
+                    <div class="code">
+                        <div class="code-head"><span>example.lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local M = loadstring(game:HttpGet("YOUR_LIBRARY_URL"))()
+
+local UI = M.Create({
+    Title = "My Interface",
+    Subtitle = "BETA"
+})
+
+local Main = UI.Tab({
+    Name = "Main"
+})
+
+Main.Section({
+    Text = "General"
+})
+
+Main.Toggle({
+    Text = "Enabled",
+    Default = false,
+    Callback = function(Value)
+        print(Value)
+    end
+})</code></pre>
+                    </div>
+                    <h2>Documentation map</h2>
+                    <p>Start with installation, create an interface, add tabs, then populate them with components. The
+                        API reference summarizes the exposed methods.</p>
+                </section>
+
+                <section class="page" id="installation">
+                    <div class="eyebrow">GETTING STARTED</div>
+                    <h1>Installation</h1>
+                    <p>Load the library from its hosted Lua source, then initialize an interface with
+                        <code>M.Create()</code>.</p>
+                    <h2>Load the library</h2>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local M = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/index.lua"
+))()</code></pre>
+                    </div>
+                    <div class="notice"><i data-lucide="alert-circle"></i>
+                        <div>This loading pattern depends on an environment that permits remote source loading and
+                            execution. Use only in environments and projects where you have permission.</div>
+                    </div>
+                </section>
+
+                <section class="page" id="quickstart">
+                    <div class="eyebrow">GETTING STARTED</div>
+                    <h1>Quick start</h1>
+                    <p>Create the window, add a tab and register components.</p>
+                    <div class="code">
+                        <div class="code-head"><span>main.lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local UI = M.Create({
+    Title = "Example",
+    Subtitle = "BETA"
+})
+
+local Main = UI.Tab({
+    Name = "Main"
+})
+
+Main.Section({
+    Text = "General"
+})
+
+Main.Button({
+    Text = "Run",
+    Callback = function()
+        print("Executed")
+    end
+})
+
+Main.Toggle({
+    Text = "Enabled",
+    Default = false,
+    Callback = function(Value)
+        print(Value)
+    end
+})</code></pre>
+                    </div>
+                </section>
+
+                <section class="page" id="interface">
+                    <div class="eyebrow">CORE / WINDOW</div>
+                    <h1>Interface</h1>
+                    <p><code>M.Create(Options)</code> creates the main interface and returns its API object.</p>
+                    <h2>Options</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Title</td>
+                                <td>string</td>
+                                <td>Interface title.</td>
+                            </tr>
+                            <tr>
+                                <td>Subtitle</td>
+                                <td>string / false</td>
+                                <td>Optional subtitle.</td>
+                            </tr>
+                            <tr>
+                                <td>Version</td>
+                                <td>string / false</td>
+                                <td>Displayed version.</td>
+                            </tr>
+                            <tr>
+                                <td>Theme</td>
+                                <td>table</td>
+                                <td>Theme configuration.</td>
+                            </tr>
+                            <tr>
+                                <td>Config</td>
+                                <td>string / boolean</td>
+                                <td>Configuration identifier or setting.</td>
+                            </tr>
+                            <tr>
+                                <td>LatestVersion</td>
+                                <td>string</td>
+                                <td>Optional version information.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h2>Methods</h2>
+                    <div class="api">
+                        <div class="api-head">UI.SetVisible(Boolean)<span class="tag">METHOD</span></div>
+                        <p>Changes interface visibility.</p>
+                    </div>
+                    <div class="api">
+                        <div class="api-head">UI.Destroy()<span class="tag">METHOD</span></div>
+                        <p>Destroys the interface.</p>
+                    </div>
+                    <div class="api">
+                        <div class="api-head">UI.OnClose(Callback)<span class="tag">METHOD</span></div>
+                        <p>Registers a close callback.</p>
+                    </div>
+                    <div class="api">
+                        <div class="api-head">UI.Notify(Props)<span class="tag">METHOD</span></div>
+                        <p>Displays a notification.</p>
+                    </div>
+                    <div class="api">
+                        <div class="api-head">UI.Screen<span class="tag">PROPERTY</span></div>
+                        <p>ScreenGui reference.</p>
+                    </div>
+                    <div class="api">
+                        <div class="api-head">UI.Version<span class="tag">PROPERTY</span></div>
+                        <p>Interface version.</p>
+                    </div>
+                </section>
+
+                <section class="page" id="tabs">
+                    <div class="eyebrow">CORE / NAVIGATION</div>
+                    <h1>Tabs</h1>
+                    <p>Tabs divide the interface into separate pages.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Main = UI.Tab({
+    Name = "Main"
+})
+
+local Settings = UI.Tab({
+    Name = "Settings"
+})
+
+Settings.Select()</code></pre>
+                    </div>
+                    <p>The returned tab object provides the component constructors documented below.</p>
+                </section>
+
+                <section class="page" id="themes">
+                    <div class="eyebrow">CORE / APPEARANCE</div>
+                    <h1>Themes</h1>
+                    <p>M-x64 includes preset palettes and supports custom theme colors.</p>
+                    <div class="grid">
+                        <div class="card"><b>Red Velvet</b><span>Dark surfaces with a deep red accent.</span></div>
+                        <div class="card"><b>Gold</b><span>Dark surfaces with warm gold accents.</span></div>
+                        <div class="card"><b>Emerald Green</b><span>Dark surfaces with green accents.</span></div>
+                    </div>
+                    <h2>Theme properties</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Background</td>
+                                <td>Main window background.</td>
+                            </tr>
+                            <tr>
+                                <td>Surface</td>
+                                <td>Component surfaces.</td>
+                            </tr>
+                            <tr>
+                                <td>Raised</td>
+                                <td>Raised elements.</td>
+                            </tr>
+                            <tr>
+                                <td>Border</td>
+                                <td>Interface borders.</td>
+                            </tr>
+                            <tr>
+                                <td>Text</td>
+                                <td>Primary text.</td>
+                            </tr>
+                            <tr>
+                                <td>Muted</td>
+                                <td>Secondary text.</td>
+                            </tr>
+                            <tr>
+                                <td>Accent</td>
+                                <td>Primary accent.</td>
+                            </tr>
+                            <tr>
+                                <td>Danger</td>
+                                <td>Danger state.</td>
+                            </tr>
+                            <tr>
+                                <td>Success</td>
+                                <td>Success state.</td>
+                            </tr>
+                            <tr>
+                                <td>Error</td>
+                                <td>Error state.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h2>Custom theme example</h2>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local UI = M.Create({
+    Title = "Custom",
+    Theme = {
+        Background = Color3.fromRGB(10, 10, 12),
+        Surface = Color3.fromRGB(20, 20, 24),
+        Accent = Color3.fromRGB(142, 20, 48),
+        Text = Color3.fromRGB(240, 240, 240)
+    }
+})</code></pre>
+                    </div>
+                </section>
+
+                <section class="page" id="configuration">
+                    <div class="eyebrow">CORE / PERSISTENCE</div>
+                    <h1>Configuration</h1>
+                    <p>Configuration support can persist compatible component values between sessions.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local UI = M.Create({
+    Title = "Example",
+    Config = "MyConfig"
+})
+
+local Main = UI.Tab({
+    Name = "Main"
+})
+
+Main.Toggle({
+    Text = "Enabled",
+    Default = false,
+    Flag = "enabled"
+})</code></pre>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Config</td>
+                                <td>Configuration identifier.</td>
+                            </tr>
+                            <tr>
+                                <td>Flag</td>
+                                <td>Component identifier.</td>
+                            </tr>
+                            <tr>
+                                <td>Save</td>
+                                <td>Can exclude a component from saving when false.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="notice"><i data-lucide="alert-triangle"></i>
+                        <div>Persistence depends on supported file-system functions in the execution environment.</div>
+                    </div>
+                </section>
+
+                <section class="page" id="section">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>Section & Label</h1>
+                    <h2>Section</h2>
+                    <p>Creates a labeled group of related controls.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Section = Main.Section({
+    Text = "General",
+    Collapsible = true,
+    Open = true
+})
+
+Section.Set("Settings")
+Section.SetOpen(false)</code></pre>
+                    </div>
+                    <h2>Label</h2>
+                    <p>Displays text inside a tab.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Label = Main.Label({
+    Text = "Welcome"
+})
+
+Label.Set("Updated text")
+print(Label.Get())</code></pre>
+                    </div>
+                </section>
+
+                <section class="page" id="button">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>Buttons</h1>
+                    <p>Buttons invoke a callback when activated.</p>
+                    <h2>Button</h2>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">Main.Button({
+    Text = "Execute",
+    Description = "Run the operation",
+    Callback = function()
+        print("Executed")
+    end
+})</code></pre>
+                    </div>
+                    <h2>ConfirmButton</h2>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">Main.ConfirmButton({
+    Text = "Confirm action",
+    Callback = function()
+        print("Confirmed")
+    end
+})</code></pre>
+                    </div>
+                </section>
+
+                <section class="page" id="toggle">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>Toggle</h1>
+                    <p>A boolean control with programmatic value access.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Toggle = Main.Toggle({
+    Text = "Enabled",
+    Default = false,
+    Callback = function(Value)
+        print(Value)
+    end
+})
+
+Toggle.Set(true)
+print(Toggle.Get())</code></pre>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Set(Value)</td>
+                                <td>Changes the toggle state.</td>
+                            </tr>
+                            <tr>
+                                <td>Get()</td>
+                                <td>Returns the current value.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="page" id="slider">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>Slider</h1>
+                    <p>Numeric input with configurable bounds and increments.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Slider = Main.Slider({
+    Text = "Speed",
+    Min = 0,
+    Max = 100,
+    Default = 50,
+    Step = 5,
+    Callback = function(Value)
+        print(Value)
+    end
+})
+
+Slider.Set(75)
+print(Slider.Get())</code></pre>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Min</td>
+                                <td>Minimum value.</td>
+                            </tr>
+                            <tr>
+                                <td>Max</td>
+                                <td>Maximum value.</td>
+                            </tr>
+                            <tr>
+                                <td>Default</td>
+                                <td>Initial value.</td>
+                            </tr>
+                            <tr>
+                                <td>Step</td>
+                                <td>Value increment.</td>
+                            </tr>
+                            <tr>
+                                <td>Callback</td>
+                                <td>Invoked when the value changes.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="page" id="dropdown">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>Dropdown</h1>
+                    <p>Selection control for one or multiple options.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Dropdown = Main.Dropdown({
+    Text = "Mode",
+    Options = {"Normal", "Advanced", "Custom"},
+    Default = "Normal",
+    Multi = false,
+    Callback = function(Value)
+        print(Value)
+    end
+})
+
+Dropdown.Set("Advanced")
+print(Dropdown.Get())
+Dropdown.SetOptions({"A", "B", "C"})</code></pre>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Options</td>
+                                <td>Available entries.</td>
+                            </tr>
+                            <tr>
+                                <td>Default</td>
+                                <td>Initial selection.</td>
+                            </tr>
+                            <tr>
+                                <td>Multi</td>
+                                <td>Enables multiple selection.</td>
+                            </tr>
+                            <tr>
+                                <td>Callback</td>
+                                <td>Selection callback.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="page" id="textbox">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>Textbox</h1>
+                    <p>Text input with a placeholder and callback.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Input = Main.Textbox({
+    Text = "Username",
+    Placeholder = "Enter a name...",
+    Default = "",
+    Callback = function(Value, EnterPressed)
+        print(Value, EnterPressed)
+    end
+})
+
+Input.Set("Example")
+print(Input.Get())</code></pre>
+                    </div>
+                </section>
+
+                <section class="page" id="keybind">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>Keybind</h1>
+                    <p>Keyboard binding that invokes a callback when its assigned key is pressed.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Bind = Main.Keybind({
+    Text = "Activation",
+    Default = Enum.KeyCode.F,
+    Callback = function(Key)
+        print(Key.Name)
+    end
+})
+
+Bind.Set(Enum.KeyCode.G)
+print(Bind.Get())
+Bind.Set(nil)</code></pre>
+                    </div>
+                </section>
+
+                <section class="page" id="colorpicker">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>ColorPicker</h1>
+                    <p>Color selection using Roblox Color3 values.</p>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Color = Main.ColorPicker({
+    Text = "Accent",
+    Default = Color3.fromRGB(142, 20, 48),
+    Callback = function(Value)
+        print(Value)
+    end
+})
+
+Color.Set(Color3.fromRGB(255, 0, 0))
+print(Color.Get())</code></pre>
+                    </div>
+                </section>
+
+                <section class="page" id="other">
+                    <div class="eyebrow">COMPONENTS</div>
+                    <h1>Other components</h1>
+                    <h2>Progress</h2>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">local Progress = Main.Progress({
+    Text = "Loading",
+    Default = 50
+})
+
+Progress.Set(75)</code></pre>
+                    </div>
+                    <h2>Divider</h2>
+                    <div class="code">
+                        <div class="code-head"><span>Lua</span><button class="copy"><i
+                                    data-lucide="copy"></i>COPY</button></div>
+                        <pre><code class="language-lua">Main.Divider()</code></pre>
+                    </div>
+                </section>
+
+                <section class="page" id="api">
+                    <div class="eyebrow">REFERENCE</div>
+                    <h1>API reference</h1>
+                    <p>Quick index of the public interface and component constructors.</p>
+                    <h2>Module</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>M.Version</td>
+                                <td>Property</td>
+                                <td>Library version.</td>
+                            </tr>
+                            <tr>
+                                <td>M.Create(Options)</td>
+                                <td>Function</td>
+                                <td>Creates an interface.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h2>Interface</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tab</td>
+                                <td>Function</td>
+                            </tr>
+                            <tr>
+                                <td>Notify</td>
+                                <td>Function</td>
+                            </tr>
+                            <tr>
+                                <td>SetVisible</td>
+                                <td>Function</td>
+                            </tr>
+                            <tr>
+                                <td>Destroy</td>
+                                <td>Function</td>
+                            </tr>
+                            <tr>
+                                <td>OnClose</td>
+                                <td>Function</td>
+                            </tr>
+                            <tr>
+                                <td>Screen</td>
+                                <td>Property</td>
+                            </tr>
+                            <tr>
+                                <td>Version</td>
+                                <td>Property</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h2>Tab component constructors</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Section</td>
+                                <td>Creates a section.</td>
+                            </tr>
+                            <tr>
+                                <td>Label</td>
+                                <td>Creates a label.</td>
+                            </tr>
+                            <tr>
+                                <td>Button</td>
+                                <td>Creates a button.</td>
+                            </tr>
+                            <tr>
+                                <td>ConfirmButton</td>
+                                <td>Creates a confirmation button.</td>
+                            </tr>
+                            <tr>
+                                <td>Toggle</td>
+                                <td>Creates a toggle.</td>
+                            </tr>
+                            <tr>
+                                <td>Slider</td>
+                                <td>Creates a slider.</td>
+                            </tr>
+                            <tr>
+                                <td>Dropdown</td>
+                                <td>Creates a dropdown.</td>
+                            </tr>
+                            <tr>
+                                <td>Textbox</td>
+                                <td>Creates a textbox.</td>
+                            </tr>
+                            <tr>
+                                <td>Keybind</td>
+                                <td>Creates a keybind.</td>
+                            </tr>
+                            <tr>
+                                <td>Progress</td>
+                                <td>Creates progress display.</td>
+                            </tr>
+                            <tr>
+                                <td>ColorPicker</td>
+                                <td>Creates a color picker.</td>
+                            </tr>
+                            <tr>
+                                <td>Divider</td>
+                                <td>Creates a divider.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="notice"><i data-lucide="info"></i>
+                        <div>Method signatures and optional parameters can vary by component. Consult the source
+                            implementation for the definitive contract.</div>
+                    </div>
+                </section>
+
+                <div class="footer"><span>M-X64 / DOCUMENTATION</span><span>v0.20.1</span></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-lua.min.js"></script>
+    <script>
+        const pages = [...document.querySelectorAll(".page")];
+        const nav = [...document.querySelectorAll(".nav-item")];
+        const crumb = document.getElementById("crumb");
+        const sidebar = document.getElementById("sidebar");
+
+        function navigate(id, updateHash = true) {
+            const page = document.getElementById(id);
+            if (!page) return;
+            pages.forEach(p => p.classList.toggle("active", p.id === id));
+            nav.forEach(n => n.classList.toggle("active", n.dataset.page === id));
+            const active = nav.find(n => n.dataset.page === id);
+            crumb.textContent = active ? active.textContent.trim() : "Overview";
+            sidebar.classList.remove("open");
+            if (updateHash) history.replaceState(null, "", "#" + id);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (window.lucide) lucide.createIcons();
+            if (window.Prism) Prism.highlightAll();
+        }
+        nav.forEach(n => n.addEventListener("click", () => navigate(n.dataset.page)));
+        document.getElementById("menu").addEventListener("click", () => sidebar.classList.toggle("open"));
+
+        document.getElementById("search").addEventListener("input", e => {
+            const q = e.target.value.toLowerCase().trim();
+            nav.forEach(n => {
+                const page = document.getElementById(n.dataset.page);
+                const hay = (n.textContent + " " + page.textContent).toLowerCase();
+                n.style.display = hay.includes(q) ? "flex" : "none";
+            });
+        });
+
+        document.querySelectorAll(".copy").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const code = btn.closest(".code").querySelector("code").innerText;
+                const old = btn.innerHTML;
+                try {
+                    await navigator.clipboard.writeText(code);
+                    btn.textContent = "COPIED";
+                } catch {
+                    btn.textContent = "FAILED";
+                }
+                setTimeout(() => { btn.innerHTML = old; if (window.lucide) lucide.createIcons() }, 1100);
+            });
+        });
+
+        const initial = location.hash.slice(1);
+        if (initial && document.getElementById(initial)) navigate(initial, false);
+        if (window.lucide) lucide.createIcons();
+        if (window.Prism) Prism.highlightAll();
+    </script>
+</body>
+
+</html>
