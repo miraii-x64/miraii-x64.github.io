@@ -152,9 +152,10 @@ main{padding-top:28px}
 <div class="sc" id="sc"></div>
 <div class="wrap">
   <aside class="side" id="side"><nav class="nv" id="nv"><i class="pill" id="pill"></i>
-    <h6>Start</h6><a href="#intro"><i data-lucide="house" class="i"></i>Introduction</a><a href="#why"><i data-lucide="circle-check" class="i"></i>Why M-x64</a><a href="#how"><i data-lucide="workflow" class="i"></i>How it works</a><a href="#quick-start"><i data-lucide="rocket" class="i"></i>Quick start</a>
-    <h6>Guides</h6><a href="#window"><i data-lucide="app-window" class="i"></i>Window</a><a href="#tabs"><i data-lucide="panels-top-left" class="i"></i>Tabs</a><a href="#loading"><i data-lucide="loader" class="i"></i>Loading</a><a href="#notifications"><i data-lucide="bell" class="i"></i>Notifications</a><a href="#key-system"><i data-lucide="key-round" class="i"></i>Key system</a><a href="#config"><i data-lucide="save" class="i"></i>Config</a><a href="#themes"><i data-lucide="palette" class="i"></i>Themes</a>
-    <h6>Components</h6><a href="#elements"><i data-lucide="blocks" class="i"></i>Elements</a>
+    <h6>Start</h6><a href="#intro"><i data-lucide="house" class="i"></i>Introduction</a><a href="#why"><i data-lucide="circle-check" class="i"></i>Why M-x64</a><a href="#quick-start"><i data-lucide="rocket" class="i"></i>Quick start</a><a href="#how"><i data-lucide="workflow" class="i"></i>How it works</a>
+    <h6>Build</h6><a href="#window"><i data-lucide="app-window" class="i"></i>Window</a><a href="#tabs"><i data-lucide="panels-top-left" class="i"></i>Tabs</a><a href="#elements"><i data-lucide="blocks" class="i"></i>Elements</a><a href="#loading"><i data-lucide="loader" class="i"></i>Loading</a><a href="#notifications"><i data-lucide="bell" class="i"></i>Notifications</a>
+    <h6>Customize</h6><a href="#themes"><i data-lucide="palette" class="i"></i>Themes</a><a href="#config"><i data-lucide="save" class="i"></i>Config</a>
+    <h6>Protect</h6><a href="#key-system"><i data-lucide="key-round" class="i"></i>Key system</a><a href="#security"><i data-lucide="shield-check" class="i"></i>Security</a>
     <h6>Reference</h6><a href="#interface"><i data-lucide="braces" class="i"></i>Interface</a><a href="#behavior"><i data-lucide="info" class="i"></i>Behavior</a>
   </nav></aside>
   <main>
@@ -261,29 +262,7 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre></div
 	Theme = { Accent = Color3.fromRGB(184, 140, 28) },
 })</pre></div>
       <p>The title bar shows the <b>Mx</b> mark, with the x in the accent color, then your <code>Title</code>, the version and the subtitle. The mark follows the theme.</p>
-      <h2>Silent mode</h2>
-      <p>Set <code>Silent = true</code> and the library leaves no trace in the console. It prints nothing itself, and errors thrown by your callbacks are swallowed instead of being printed.</p>
-      <div class="code"><pre>local Window = Mx.Create({ Title = "My Hub", Silent = true })</pre></div>
-      <table class="tb">
-        <tr><th>Where</th><th>Silent off</th><th>Silent on</th></tr>
-        <tr><td>Element callbacks</td><td>An error is printed to the console.</td><td>Swallowed, no message and no traceback.</td></tr>
-        <tr><td><code>OnClose</code> callbacks</td><td>An error is printed to the console.</td><td>Swallowed.</td></tr>
-        <tr><td><code>Load(Function)</code></td><td>The library prints <code>warn("[Title] message")</code>. Loading stops.</td><td>No warning. Loading still stops.</td></tr>
-        <tr><td>Key screen</td><td colspan="2">Never prints. An error in <code>Validate</code> counts as an invalid key in both modes.</td></tr>
-        <tr><td>Your own <code>print</code> and <code>warn</code></td><td colspan="2">Not affected. They still print until the error happens, so remove them for a fully quiet script.</td></tr>
-      </table>
-      <p>Element callbacks are the ones of Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker. The option only counts when it is exactly <code>true</code>.</p>
-      <div class="nt"><i data-lucide="info" class="i"></i><p>A failing callback shows nothing while Silent is on. Turn it off when you debug. Silent only concerns the console: the window itself is hidden from the game by <code>gethui()</code>, not by this option.</p></div>
-      <h2>Secure mode</h2>
-      <p>Set <code>Secure = true</code> when you ship a build. It keeps the interface from referencing any Roblox asset that could be traced back to your menu, and it includes everything <code>Silent</code> does.</p>
-      <div class="code"><pre>local Window = Mx.Create({ Title = "My Hub", Secure = true })</pre></div>
-      <ul>
-        <li><b>No asset ids.</b> M-x64 draws everything with plain frames and text, and its font is a file that ships with the Roblox client. The only thing that can load an asset is a tab <code>Icon</code>.</li>
-        <li><b>Icons.</b> With Secure on, an <code>Icon</code> that is a raw id (<code>rbxassetid://</code>, <code>rbxthumb://</code>, a web link) is dropped and the tab shows no icon. A local file is kept: cache the image yourself and pass what <code>getcustomasset</code> returns.</li>
-        <li><b>Quiet.</b> Secure turns <code>Silent</code> on, so the library prints nothing and callback errors are swallowed.</li>
-      </ul>
-      <div class="code"><pre>Window.Tab({ Name = "Main", Icon = getcustomasset("my-icons/home.png") })</pre></div>
-      <div class="nt"><i data-lucide="triangle-alert" class="i"></i><p>Secure mode lowers what the interface exposes. It does not make a script undetectable, and it cannot cover what your own code does. Because errors are swallowed, build with it off and turn it on for release.</p></div>
+      <p>For console silence and asset hardening, see <a href="#security">Security</a>.</p>
     </article>
 
     <article class="pg" id="p-tabs" data-t="Tabs">
@@ -307,7 +286,7 @@ end, "Fetching...")
 Api.SetLoading(true, "Syncing...")
 Api.SetLoading(false)</pre></div>
       <div class="pr" data-d="loading"></div>
-      <p>If the function passed to <code>Load</code> errors, the error is printed with <code>warn</code> (unless <code>Silent = true</code>) and loading still stops. See <a href="#window">Silent mode</a>.</p>
+      <p>If the function passed to <code>Load</code> errors, the error is printed with <code>warn</code> (unless <code>Silent = true</code>) and loading still stops. See <a href="#security">Silent mode</a>.</p>
     </article>
 
     <article class="pg" id="p-notifications" data-t="Notifications">
@@ -353,6 +332,40 @@ Api.SetLoading(false)</pre></div>
       <h2>Saved</h2>
       <ul><li>Toggles, sliders, textboxes, dropdowns, keybinds, color pickers</li><li>The theme and the window size</li></ul>
       <p>Without file functions, saving is skipped and everything else works. Use <code>Save = false</code> to leave an element out, or <code>Flag</code> to name its value.</p>
+    </article>
+
+    <article class="pg" id="p-security" data-t="Security">
+      <h1>Security</h1>
+      <p class="lead">Keep the console quiet and the interface free of traceable assets. Both are options of <code>Mx.Create</code>.</p>
+      <table class="tb">
+        <tr><th>Option</th><th>Use it to</th></tr>
+        <tr><td><code>Silent</code></td><td>Swallow errors from your callbacks and stop the library printing.</td></tr>
+        <tr><td><code>Secure</code></td><td>Block raw asset ids on icons. Includes everything <code>Silent</code> does.</td></tr>
+      </table>
+      <h2>Silent mode</h2>
+      <p>Set <code>Silent = true</code> and the library leaves no trace in the console. It prints nothing itself, and errors thrown by your callbacks are swallowed instead of being printed.</p>
+      <div class="code"><pre>local Window = Mx.Create({ Title = "My Hub", Silent = true })</pre></div>
+      <table class="tb">
+        <tr><th>Where</th><th>Silent off</th><th>Silent on</th></tr>
+        <tr><td>Element callbacks</td><td>An error is printed to the console.</td><td>Swallowed, no message and no traceback.</td></tr>
+        <tr><td><code>OnClose</code> callbacks</td><td>An error is printed to the console.</td><td>Swallowed.</td></tr>
+        <tr><td><code>Load(Function)</code></td><td>The library prints <code>warn("[Title] message")</code>. Loading stops.</td><td>No warning. Loading still stops.</td></tr>
+        <tr><td>Key screen</td><td colspan="2">Never prints. An error in <code>Validate</code> counts as an invalid key in both modes.</td></tr>
+        <tr><td>Your own <code>print</code> and <code>warn</code></td><td colspan="2">Not affected. They still print until the error happens, so remove them for a fully quiet script.</td></tr>
+      </table>
+      <p>Element callbacks are the ones of Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker. The option only counts when it is exactly <code>true</code>.</p>
+      <div class="nt"><i data-lucide="info" class="i"></i><p>A failing callback shows nothing while Silent is on. Turn it off when you debug. Silent only concerns the console: the window itself is hidden from the game by <code>gethui()</code>, not by this option.</p></div>
+      <h2>Secure mode</h2>
+      <p>Set <code>Secure = true</code> when you ship a build. It keeps the interface from referencing any Roblox asset that could be traced back to your menu, and it includes everything <code>Silent</code> does.</p>
+      <div class="code"><pre>local Window = Mx.Create({ Title = "My Hub", Secure = true })</pre></div>
+      <ul>
+        <li><b>No asset ids.</b> M-x64 draws everything with plain frames and text, and its font is a file that ships with the Roblox client. The only thing that can load an asset is a tab <code>Icon</code>.</li>
+        <li><b>Icons.</b> With Secure on, an <code>Icon</code> that is a raw id (<code>rbxassetid://</code>, <code>rbxthumb://</code>, a web link) is dropped and the tab shows no icon. A local file is kept: cache the image yourself and pass what <code>getcustomasset</code> returns.</li>
+        <li><b>Quiet.</b> Secure turns <code>Silent</code> on, so the library prints nothing and callback errors are swallowed.</li>
+      </ul>
+      <div class="code"><pre>Window.Tab({ Name = "Main", Icon = getcustomasset("my-icons/home.png") })</pre></div>
+      <div class="nt"><i data-lucide="triangle-alert" class="i"></i><p>Secure mode lowers what the interface exposes. It does not make a script undetectable, and it cannot cover what your own code does. Because errors are swallowed, build with it off and turn it on for release.</p></div>
+      <p>Keys and servers are covered in <a href="#key-system">Key system</a>.</p>
     </article>
 
     <article class="pg" id="p-themes" data-t="Themes">
@@ -435,8 +448,8 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
         <li><b>Resize.</b> Drag the bottom-right grip. Minimum 380 by 260.</li>
         <li><b>Close.</b> The red square asks for confirmation.</li>
         <li><b>Names.</b> The window and its blur effect get a random name on every run, so other scripts cannot find them by name. Running the script again closes the previous window first.</li>
-        <li><b>Secure.</b> <code>Secure = true</code> blocks raw asset ids on tab icons and turns on Silent. See <a href="#window">Secure mode</a>.</li>
-        <li><b>Errors.</b> With <code>Silent = true</code>, errors in your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Your own <code>print</code> still shows. See <a href="#window">Silent mode</a>.</li>
+        <li><b>Secure.</b> <code>Secure = true</code> blocks raw asset ids on tab icons and turns on Silent. See <a href="#security">Secure mode</a>.</li>
+        <li><b>Errors.</b> With <code>Silent = true</code>, errors in your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Your own <code>print</code> still shows. See <a href="#security">Silent mode</a>.</li>
         <li><b>Platform.</b> PC executors only.</li>
       </ul>
       <h2>FAQ</h2>
@@ -464,7 +477,7 @@ $("#th").onclick=()=>{const n=R.dataset.theme==="light"?"dark":"light";R.dataset
 /Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)&&($("#sk").textContent="\u2318 K");
 
 const D={
-window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["Silent","boolean","","Leaves no trace in the console: errors from your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Must be exactly <code>true</code>. Turn it off while debugging."],["Secure","boolean","","Secure mode. Blocks tab icons that use a raw asset id and turns on <code>Silent</code>. See <a href=\"#window\">Secure mode</a>."],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
+window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["Silent","boolean","","Leaves no trace in the console: errors from your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Must be exactly <code>true</code>. Turn it off while debugging."],["Secure","boolean","","Secure mode. Blocks tab icons that use a raw asset id and turns on <code>Silent</code>. See <a href=\"#security\">Secure mode</a>."],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
 tab:[["Name","string","","Sidebar label. Also used in default flags.",1],["Icon","string","",'Image asset id, e.g. <code>"rbxassetid://123"</code>.'],["Loading","boolean","","Start in the loading state."],["LoadingText","string",'"Loading..."',"Message shown while loading."]],
 loading:[["Load(Function, Message)","method","","Starts loading, runs the function, stops when it ends."],["SetLoading(State, Message)","method","","Turns loading on or off by hand."],["IsLoading()","method","","Returns <code>true</code> while loading."]],
 notify:[["Title","string","window title","Toast heading."],["Text","string","","Message body."],["Duration","number","3","Seconds. A bar shows the time left."],["Type","string","",'<code>"Success"</code> or <code>"Error"</code>. Anything else uses the accent.']],
