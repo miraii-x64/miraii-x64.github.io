@@ -1,711 +1,164 @@
-<!doctype html>
-<html>
-
-<head>
-  <meta charset=utf8>
-  <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <style>
-    :root {
-      color-scheme: light;
-      box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px)
-    }
-
-    html {
-      scroll-padding-top: env(safe-area-inset-top, 0px)
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #fff;
-      color: #000
-    }
-
-    img {
-      max-width: 100%
-    }
-
-    [hidden]:not([hidden=until-found i]) {
-      display: none !important
-    }
-  </style>
-</head>
-
-<body>
-  <title>M-x64 docs</title>
-  <meta name="claude:search"
-    content="Single-page documentation for M-x64, a Roblox UI library written in Luau. Covers install, window options, tabs, every element (toggle, slider, dropdown, keybind, color picker), loading states, notifications, key system, config saving and themes. Dark, compact reference with a sidebar and copyable code. Similar to a library API reference or README site.">
-  <meta name="claude:viewport-fit-sides" content="cover">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <style>
-    :root {
-      --bg: #0b0b0d;
-      --panel: #111114;
-      --raised: #18181c;
-      --line: #222227;
-      --fg: #e7e5e7;
-      --muted: #97939a;
-      --accent: #d63a5c;
-      --code: #cfcbd1;
-      --k: #d9708a;
-      --s: #a6c48a;
-      --n: #e0b072;
-      --c: #6b676e;
-      --f: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --m: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      color-scheme: dark;
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root:not([data-theme="dark"]) {
-        --bg: #fbfafb;
-        --panel: #f3f1f3;
-        --raised: #ebe8ec;
-        --line: #e0dce1;
-        --fg: #1a181b;
-        --muted: #6a666d;
-        --accent: #b3203f;
-        --code: #2c292e;
-        --k: #b3203f;
-        --s: #3d7a2c;
-        --n: #96610f;
-        --c: #9a959c;
-        color-scheme: light;
-      }
-    }
-
-    :root[data-theme="light"] {
-      --bg: #fbfafb;
-      --panel: #f3f1f3;
-      --raised: #ebe8ec;
-      --line: #e0dce1;
-      --fg: #1a181b;
-      --muted: #6a666d;
-      --accent: #b3203f;
-      --code: #2c292e;
-      --k: #b3203f;
-      --s: #3d7a2c;
-      --n: #96610f;
-      --c: #9a959c;
-      color-scheme: light;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 20px;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font: 400 14px/1.6 var(--f);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    code,
-    pre,
-    kbd {
-      font-family: var(--m);
-    }
-
-    .i {
-      width: 15px;
-      height: 15px;
-      stroke-width: 1.75;
-      flex: none;
-    }
-
-    .shell {
-      display: grid;
-      grid-template-columns: 232px minmax(0, 1fr);
-      min-height: 100vh;
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-
-    .rail {
-      position: sticky;
-      top: env(safe-area-inset-top, 0px);
-      height: 100vh;
-      padding: 22px 14px;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      overflow-y: auto;
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      padding: 0 8px;
-    }
-
-    .brand b {
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      font-size: 15px;
-    }
-
-    .brand span {
-      font: 400 11px var(--m);
-      color: var(--muted);
-    }
-
-    .find {
-      position: relative;
-    }
-
-    .find .i {
-      position: absolute;
-      left: 10px;
-      top: 9px;
-      color: var(--muted);
-    }
-
-    .find input {
-      width: 100%;
-      height: 33px;
-      padding: 0 34px 0 31px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--fg);
-      font: 400 13px var(--f);
-      border-radius: 4px;
-      outline: none;
-    }
-
-    .find input:focus {
-      border-color: var(--muted);
-    }
-
-    .find kbd {
-      position: absolute;
-      right: 8px;
-      top: 7px;
-      font-size: 10px;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      padding: 0 5px;
-      border-radius: 3px;
-      line-height: 18px;
-    }
-
-    nav {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    nav h6 {
-      margin: 12px 8px 4px;
-      font: 500 10.5px var(--f);
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    nav h6:first-child {
-      margin-top: 0;
-    }
-
-    nav a {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 5px 8px;
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: none;
-      border-radius: 4px;
-    }
-
-    nav a:hover {
-      color: var(--fg);
-      background: var(--panel);
-    }
-
-    nav a.on {
-      color: var(--fg);
-      background: var(--raised);
-    }
-
-    nav a.on .i {
-      color: var(--accent);
-    }
-
-    nav a[hidden] {
-      display: none;
-    }
-
-    main {
-      padding: 40px max(24px, env(safe-area-inset-right, 0px)) 120px 40px;
-      min-width: 0;
-    }
-
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 40px;
-    }
-
-    .top p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .tools {
-      display: flex;
-      gap: 6px;
-    }
-
-    .tools button,
-    .tools a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 30px;
-      padding: 0 10px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      font: 500 12px var(--f);
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .tools button:hover,
-    .tools a:hover {
-      color: var(--fg);
-      border-color: var(--muted);
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font: 600 30px/1.15 var(--f);
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-    }
-
-    .lead {
-      margin: 0;
-      max-width: 56ch;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    section {
-      margin-top: 56px;
-      max-width: 720px;
-    }
-
-    section:first-of-type {
-      margin-top: 0;
-    }
-
-    h2 {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 14px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
-      font: 600 17px var(--f);
-      letter-spacing: -0.01em;
-    }
-
-    section.hero h2 {
-      border: 0;
-      padding: 0;
-    }
-
-    h3 {
-      margin: 28px 0 8px;
-      font: 600 13.5px var(--f);
-    }
-
-    h3 code {
-      font-weight: 500;
-    }
-
-    p {
-      margin: 0 0 12px;
-      max-width: 64ch;
-    }
-
-    p,
-    li {
-      color: var(--fg);
-    }
-
-    .mut {
-      color: var(--muted);
-    }
-
-    :not(pre)>code {
-      font-size: 12px;
-      padding: 1px 5px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      color: var(--code);
-    }
-
-    ul {
-      margin: 0 0 12px;
-      padding-left: 18px;
-      max-width: 64ch;
-    }
-
-    li {
-      margin: 3px 0;
-    }
-
-    .code {
-      position: relative;
-      margin: 0 0 16px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-    }
-
-    .code pre {
-      margin: 0;
-      padding: 14px 16px;
-      overflow-x: auto;
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: var(--code);
-      tab-size: 2;
-    }
-
-    .code .cp {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 24px;
-      padding: 0 7px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      border-radius: 3px;
-      font: 500 11px var(--f);
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity .12s;
-    }
-
-    .code:hover .cp,
-    .code .cp:focus-visible {
-      opacity: 1;
-    }
-
-    .code .cp:hover {
-      color: var(--fg);
-    }
-
-    @media (hover: none) {
-      .code .cp {
-        opacity: 1;
-      }
-    }
-
-    .k {
-      color: var(--k);
-    }
-
-    .s {
-      color: var(--s);
-    }
-
-    .n {
-      color: var(--n);
-    }
-
-    .c {
-      color: var(--c);
-    }
-
-    .tbl {
-      margin: 0 0 16px;
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th {
-      text-align: left;
-      padding: 7px 12px;
-      font: 500 10.5px var(--f);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: var(--panel);
-      border-bottom: 1px solid var(--line);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 7px 12px;
-      vertical-align: top;
-      border-bottom: 1px solid var(--line);
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    td:first-child {
-      white-space: nowrap;
-    }
-
-    td:nth-child(2) {
-      color: var(--muted);
-      font-family: var(--m);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .note {
-      display: flex;
-      gap: 10px;
-      padding: 10px 12px;
-      margin: 0 0 16px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      color: var(--muted);
-      font-size: 13px;
-      max-width: 64ch;
-    }
-
-    .note .i {
-      margin-top: 3px;
-      color: var(--accent);
-    }
-
-    .note p {
-      margin: 0;
-      color: inherit;
-    }
-
-    .sw {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 0 0 16px;
-    }
-
-    .sw div {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 11px 7px 8px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      font-size: 13px;
-    }
-
-    .sw i {
-      display: block;
-      width: 16px;
-      height: 16px;
-      border-radius: 2px;
-    }
-
-    .sw span {
-      display: inline-flex;
-    }
-
-    .sw span i {
-      width: 10px;
-      height: 16px;
-      border-radius: 0;
-    }
-
-    .sw span i:first-child {
-      border-radius: 2px 0 0 2px;
-    }
-
-    .sw span i:last-child {
-      border-radius: 0 2px 2px 0;
-    }
-
-    .empty {
-      display: none;
-      padding: 40px 0;
-      color: var(--muted);
-    }
-
-    @media (max-width: 760px) {
-      .shell {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .rail {
-        position: static;
-        height: auto;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-        padding: 16px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px));
-      }
-
-      nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 4px;
-      }
-
-      nav h6 {
-        display: none;
-      }
-
-      nav a {
-        border: 1px solid var(--line);
-      }
-
-      .find kbd {
-        display: none;
-      }
-
-      main {
-        padding: 28px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px));
-      }
-
-      h1 {
-        font-size: 26px;
-      }
-
-      .top {
-        margin-bottom: 28px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .code .cp {
-        transition: none;
-      }
-    }
-  </style>
-
-  <div class="shell">
-    <aside class="rail">
-      <div class="brand"><b>M-x64</b><span id="ver">v0.20.2</span></div>
-      <label class="find">
-        <i data-lucide="search" class="i"></i>
-        <input id="q" type="search" placeholder="Search docs" autocomplete="off" aria-label="Search docs">
-        <kbd>/</kbd>
-      </label>
-      <nav id="nav" aria-label="Sections">
-        <h6>Start</h6>
-        <a href="#install" data-k="install load loadstring raw github"><i data-lucide="download"
-            class="i"></i>Install</a>
-        <a href="#quick" data-k="quick start example window tab"><i data-lucide="zap" class="i"></i>Quick start</a>
-        <a href="#window" data-k="window options create title subtitle version theme config latestversion"><i
-            data-lucide="app-window" class="i"></i>Window</a>
-        <h6>Build</h6>
-        <a href="#tabs" data-k="tab tabs icon select"><i data-lucide="panels-top-left" class="i"></i>Tabs</a>
-        <a href="#elements"
-          data-k="elements section divider label button confirm toggle slider dropdown textbox keybind progress colorpicker"><i
-            data-lucide="blocks" class="i"></i>Elements</a>
-        <a href="#loading" data-k="loading load setloading skeleton"><i data-lucide="loader" class="i"></i>Loading
-          states</a>
-        <a href="#notify" data-k="notify notification toast success error duration"><i data-lucide="bell"
-            class="i"></i>Notifications</a>
-        <h6>Systems</h6>
-        <a href="#keys" data-k="key system keys url api validate getkey remember"><i data-lucide="key-round"
-            class="i"></i>Key system</a>
-        <a href="#config" data-k="config save flag autosave writefile"><i data-lucide="save" class="i"></i>Config
-          saving</a>
-        <a href="#themes" data-k="theme themes presets red velvet gold emerald color"><i data-lucide="palette"
-            class="i"></i>Themes</a>
-        <h6>Reference</h6>
-        <a href="#interface" data-k="interface api returned onclose setvisible destroy screen"><i data-lucide="braces"
-            class="i"></i>Interface API</a>
-        <a href="#behavior" data-k="behavior studio executor gethui shortcut rightshift resize pc mobile"><i
-            data-lucide="info" class="i"></i>Behavior</a>
-      </nav>
-    </aside>
-
-    <main>
-      <div class="top">
-        <p>Roblox UI library for Luau</p>
-        <div class="tools">
-          <button id="theme" type="button" aria-label="Toggle theme"><i data-lucide="sun-moon"
-              class="i"></i>Theme</button>
-          <a href="https://github.com/miraii-x64/M-x64" target="_blank" rel="noopener"><i data-lucide="github"
-              class="i"></i>GitHub</a>
-        </div>
-      </div>
-
-      <section class="hero" id="top">
-        <h1>M-x64</h1>
-        <p class="lead">A flat, square UI library for Roblox executors. One file, one call, and you get a window with
-          tabs, elements, themes, config saving and a key system.</p>
-      </section>
-
-      <section id="install" data-s="install load loadstring raw github executor">
-        <h2><i data-lucide="download" class="i"></i>Install</h2>
-        <p>Load the library with <code>loadstring</code>. It is a single file hosted on GitHub.</p>
-        <div class="code">
-          <pre>local M = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/index.lua"))()</pre>
-        </div>
-        <div class="note"><i data-lucide="monitor" class="i"></i>
-          <p>Built for PC executors. Mobile is not supported for now.</p>
-        </div>
-      </section>
-
-      <section id="quick" data-s="quick start example window tab button toggle slider notify">
-        <h2><i data-lucide="zap" class="i"></i>Quick start</h2>
-        <p>Create a window, add a tab, add elements. Every element takes one table of properties.</p>
-        <div class="code">
-          <pre>local Window = M.Create({
-	Title = "My Hub",
-	Config = true,
-})
-
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>M-x64 docs</title>
+<meta name="description" content="Documentation for M-x64, a UI library for Roblox written in Luau. Install, window, tabs, elements, loading states, notifications, key system, config saving, themes and API reference, with a script generator and Ctrl K search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#0a0a0a;--b2:#111;--b3:#181818;--ln:#1c1c1c;--ln2:#2a2a2a;--fg:#ededed;--tx:#a8a8a8;--mu:#6f6f6f;--ac:#e5405e;--k:#e8758c;--s:#9fcf8a;--n:#e3b36f;--c:#585858;--fn:#8fb4e8;--ease:cubic-bezier(.22,.8,.2,1);--f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+:root[data-theme=light]{--bg:#fff;--b2:#f8f8f8;--b3:#f0f0f0;--ln:#ececec;--ln2:#dcdcdc;--fg:#141414;--tx:#4a4a4a;--mu:#8a8a8a;--ac:#c42848;--k:#c42848;--s:#3d7a2c;--n:#96610f;--c:#a8a8a8;--fn:#2c62b3;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 13.5px/1.65 var(--f);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px;transition:text-decoration-color .2s}
+a:hover{text-decoration-color:var(--ac)}
+code,pre,kbd{font-family:var(--m)}
+button{font:inherit;color:inherit}
+.i{width:15px;height:15px;stroke-width:1.75;flex:none}
+:focus-visible{outline:1.5px solid var(--ac);outline-offset:2px;border-radius:4px}
+::selection{background:color-mix(in srgb,var(--ac) 30%,transparent)}
+
+.bar{position:sticky;top:0;z-index:20;height:46px;display:flex;align-items:center;gap:10px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:8px;width:184px;color:var(--fg);text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.logo:before{content:"";width:8px;height:8px;background:var(--ac);border-radius:2px}
+.logo small{font:400 11px var(--m);color:var(--mu)}
+.sb{flex:1;max-width:320px;margin:0 auto;height:30px;display:flex;align-items:center;gap:8px;padding:0 6px 0 10px;background:none;border:1px solid var(--ln);border-radius:8px;color:var(--mu);cursor:pointer;transition:border-color .2s,background .2s}
+.sb:hover{border-color:var(--ln2);background:var(--b2)}
+.sb span{flex:1;text-align:left}
+.kb{font:500 10px var(--m);color:var(--mu);border:1px solid var(--ln);border-radius:4px;padding:0 5px;line-height:17px}
+.ib{display:grid;place-items:center;width:30px;height:30px;border:0;background:none;color:var(--mu);border-radius:7px;cursor:pointer;transition:background .2s,color .2s}
+.ib:hover{background:var(--b3);color:var(--fg)}
+.mn{display:none}
+
+.wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:184px minmax(0,1fr);padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));gap:44px}
+.side{position:sticky;top:46px;height:calc(100vh - 46px);overflow-y:auto;padding:22px 0;scrollbar-width:none}
+.nv{position:relative}
+.pill{position:absolute;left:0;right:0;top:0;height:26px;border-radius:6px;background:var(--b3);opacity:0;transition:transform .32s var(--ease),opacity .2s}
+.side h6{margin:18px 0 4px 8px;font:500 11px var(--f);color:var(--mu);position:relative}
+.side h6:first-child{margin-top:0}
+.side a{position:relative;display:block;height:26px;line-height:26px;padding:0 8px;color:var(--mu);text-decoration:none;border-radius:6px;transition:color .2s}
+.side a:hover,.side a.on{color:var(--fg)}
+.side a.on:after{content:"";position:absolute;right:8px;top:11px;width:4px;height:4px;border-radius:9px;background:var(--ac)}
+
+main{min-width:0;padding:30px 0 80px}
+.pg{display:none;max-width:620px}
+.pg.on{display:block;animation:up .4s var(--ease)}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+h1{margin:0 0 6px;font:600 24px/1.2 var(--f);color:var(--fg);letter-spacing:-.025em}
+.lead{margin:0 0 22px;color:var(--mu);font-size:14px}
+h2{margin:30px 0 8px;font:600 14px var(--f);color:var(--fg);letter-spacing:-.01em}
+h2:first-of-type{margin-top:0}
+p{margin:0 0 10px}
+ul{margin:0 0 12px;padding-left:16px}
+li{margin:3px 0}
+b{color:var(--fg);font-weight:500}
+:not(pre)>code{font-size:11.5px;padding:1px 5px;background:var(--b3);border-radius:4px;color:var(--fg)}
+kbd{font-size:10.5px;padding:0 5px;line-height:17px;border:1px solid var(--ln2);border-radius:4px;color:var(--tx)}
+
+.code{position:relative;margin:0 0 14px;background:var(--b2);border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.code pre{margin:0;padding:12px 14px;overflow-x:auto;font-size:12px;line-height:1.7;color:var(--tx);tab-size:2;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent}
+.cp{position:absolute;top:6px;right:6px;display:flex;align-items:center;gap:5px;height:24px;padding:0 7px;background:var(--b2);border:1px solid var(--ln);color:var(--mu);border-radius:6px;font:500 11px var(--f);cursor:pointer;opacity:0;transition:opacity .2s,color .2s}
+.code:hover .cp,.cp:focus-visible,.cp.ok{opacity:1}
+.cp:hover{color:var(--fg)}
+.cp.ok{color:var(--s)}
+@media(hover:none){.cp{opacity:1}}
+.k{color:var(--k)}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c)}.fc{color:var(--fn)}
+.cg{margin:0 0 14px}
+.cg .code{display:none;margin:0}
+.cg .code.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.ct{display:flex;gap:14px;margin-bottom:8px}
+.ct button{position:relative;padding:2px 0;background:none;border:0;color:var(--mu);cursor:pointer;font-size:12.5px;transition:color .2s}
+.ct button:hover,.ct button.on{color:var(--fg)}
+.ct button:after{content:"";position:absolute;left:0;right:100%;bottom:-1px;height:1px;background:var(--ac);transition:right .3s var(--ease)}
+.ct button.on:after{right:0}
+
+.pr{margin:0 0 14px;border-top:1px solid var(--ln)}
+.pf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.pf code.pn{align-self:start;justify-self:start;background:none;padding:0;font-weight:500;overflow-wrap:anywhere}
+.pf div{font-size:13px}
+.pf em{display:block;font:400 11px var(--m);color:var(--mu);font-style:normal}
+.pf em i{color:var(--ac);font-style:normal}
+.nt{display:flex;gap:9px;margin:0 0 14px;padding:9px 12px;border:1px solid var(--ln);border-radius:8px;color:var(--mu);font-size:13px}
+.nt .i{margin-top:3px;color:var(--ac)}
+.nt p{margin:0}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sw div{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 6px;border:1px solid var(--ln);border-radius:8px;color:var(--fg)}
+.sw span{display:flex;border-radius:3px;overflow:hidden}
+.sw i{width:10px;height:16px}
+.acc{margin:0 0 14px;border-top:1px solid var(--ln)}
+.acc details{border-bottom:1px solid var(--ln)}
+.acc summary{display:flex;justify-content:space-between;align-items:center;padding:9px 0;cursor:pointer;list-style:none;color:var(--fg);font-weight:500}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .i{color:var(--mu);transition:transform .25s var(--ease)}
+.acc details[open] summary .i{transform:rotate(180deg)}
+.acc details p{padding-bottom:10px;margin:0}
+.gen{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;margin:0 0 14px;align-items:start}
+.gen .ctl{display:flex;flex-direction:column;gap:10px}
+.gen label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--mu)}
+.gen input[type=text],.gen select{height:30px;padding:0 8px;background:var(--bg);border:1px solid var(--ln);border-radius:7px;color:var(--fg);font:400 12.5px var(--f);outline:0;width:100%;transition:border-color .2s}
+.gen input[type=text]:focus,.gen select:focus{border-color:var(--ac)}
+.gen .ck{flex-direction:row;align-items:center;gap:7px;color:var(--tx);font-size:12.5px;cursor:pointer}
+.gen .ck input{accent-color:var(--ac);margin:0}
+.gen .code{margin:0;min-width:0}
+
+.pal{position:fixed;inset:0;z-index:50;display:none;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;background:color-mix(in srgb,#000 50%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pal.on{display:flex;animation:fade .15s}
+.pb{width:min(500px,100%);max-height:66vh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--ln2);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:hidden;animation:pop .25s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(-6px)}}
+.pi{display:flex;align-items:center;gap:9px;padding:0 13px;height:44px;border-bottom:1px solid var(--ln);color:var(--mu)}
+.pi input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--fg);font:400 14px var(--f)}
+.pl{overflow-y:auto;padding:5px}
+.pl a{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:7px;text-decoration:none;color:var(--tx)}
+.pl a.on{background:var(--b3);color:var(--fg)}
+.pl a small{margin-left:auto;font-size:11.5px;color:var(--mu)}
+.pe{padding:22px;text-align:center;color:var(--mu)}
+.sc{display:none}
+
+@media(max-width:760px){
+.logo{width:auto}.logo small,.sb .kb{display:none}.sb{max-width:none}.mn{display:grid}
+.wrap{display:block}
+.side{position:fixed;z-index:40;top:0;bottom:0;left:0;width:min(250px,80vw);height:auto;padding:68px 16px 24px max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-right:1px solid var(--ln);transform:translateX(-102%);transition:transform .35s var(--ease)}
+.side.on{transform:none}
+.sc{display:block;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.sc.on{opacity:1;pointer-events:auto}
+.gen{grid-template-columns:minmax(0,1fr)}.pf{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="bar">
+  <button class="ib mn" id="mn" type="button" aria-label="Menu"><i data-lucide="menu" class="i"></i></button>
+  <a class="logo" href="#intro">M-x64 <small>0.20.2</small></a>
+  <button class="sb" id="os" type="button" aria-label="Search"><i data-lucide="search" class="i"></i><span>Search</span><kbd class="kb" id="sk">Ctrl K</kbd></button>
+  <a class="ib" href="https://github.com/miraii-x64/M-x64" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github" class="i"></i></a>
+  <button class="ib" id="th" type="button" aria-label="Theme"><i data-lucide="sun-moon" class="i"></i></button>
+</header>
+<div class="sc" id="sc"></div>
+<div class="wrap">
+  <aside class="side" id="side"><nav class="nv" id="nv"><i class="pill" id="pill"></i>
+    <h6>Start</h6><a href="#intro">Introduction</a><a href="#quick-start">Quick start</a>
+    <h6>Guides</h6><a href="#window">Window</a><a href="#tabs">Tabs</a><a href="#loading">Loading</a><a href="#notifications">Notifications</a><a href="#key-system">Key system</a><a href="#config">Config</a><a href="#themes">Themes</a>
+    <h6>Components</h6><a href="#elements">Elements</a>
+    <h6>Reference</h6><a href="#interface">Interface</a><a href="#behavior">Behavior</a>
+  </nav></aside>
+  <main>
+    <article class="pg" id="p-intro" data-t="Introduction">
+      <h1>M-x64</h1>
+      <p class="lead">A flat, square UI library for Roblox executors. One file, one call: window, tabs, elements, themes, config saving and a key system.</p>
+      <h2>Install</h2>
+      <div class="code"><pre>local M = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/index.lua"))()</pre></div>
+      <div class="nt"><i data-lucide="monitor" class="i"></i><p>PC executors only for now. In Roblox Studio the library does nothing.</p></div>
+      <p>Next: <a href="#quick-start">Quick start</a>, <a href="#elements">Elements</a>, <a href="#key-system">Key system</a>, <a href="#themes">Themes</a>.</p>
+    </article>
+
+    <article class="pg" id="p-quick-start" data-t="Quick start">
+      <h1>Quick start</h1>
+      <p class="lead">Create a window, add a tab, add elements. Each element takes one table of props.</p>
+      <div class="code"><pre>local M = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/index.lua"))()
+
+local Window = M.Create({ Title = "My Hub", Config = true })
 local Tab = Window.Tab({ Name = "Main" })
-
-Tab.Section({ Text = "Player" })
 
 Tab.Toggle({
 	Text = "God mode",
@@ -715,225 +168,143 @@ Tab.Toggle({
 	end,
 })
 
-Tab.Slider({
-	Text = "Speed",
-	Min = 16,
-	Max = 120,
-	Default = 16,
-	Step = 2,
-	Callback = function(Value)
-		print(Value)
-	end,
-})
+Tab.Slider({ Text = "Speed", Min = 16, Max = 120, Default = 16, Step = 2 })
 
-Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre>
+Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre></div>
+      <p>The splash plays first, then the window opens. An Info tab is added at the end.</p>
+      <h2>Generator</h2>
+      <div class="gen">
+        <div class="ctl">
+          <label for="g-t">Title<input id="g-t" type="text" value="My Hub" maxlength="40"></label>
+          <label for="g-h">Theme<select id="g-h"><option>Red Velvet</option><option>Gold</option><option>Emerald Green</option></select></label>
+          <label for="g-k">Key system<select id="g-k"><option value="">None</option><option value="url">Online list</option><option value="api">API with {Key}</option><option value="fn">Custom function</option><option value="keys">Keys in script</option></select></label>
+          <label class="ck" for="g-c"><input id="g-c" type="checkbox" checked>Save settings</label>
+          <label class="ck" for="g-e"><input id="g-e" type="checkbox" checked>Example elements</label>
         </div>
-        <p class="mut">The splash screen plays first, then the window opens. A built-in Info tab is added at the end.
-        </p>
-      </section>
+        <div class="code" id="go"><pre></pre></div>
+      </div>
+    </article>
 
-      <section id="window" data-s="window options create title subtitle version theme config latestversion keysystem">
-        <h2><i data-lucide="app-window" class="i"></i>Window</h2>
-        <p><code>M.Create(Options)</code> returns the <a href="#interface">Interface</a>. Every option is optional.</p>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Option</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Title</td>
-              <td>string</td>
-              <td>Name in the title bar. Default <code>"M-x64"</code>.</td>
-            </tr>
-            <tr>
-              <td>Subtitle</td>
-              <td>string | false</td>
-              <td>Tag next to the title. Default <code>"BETA"</code>. <code>false</code> hides it.</td>
-            </tr>
-            <tr>
-              <td>Version</td>
-              <td>string | false</td>
-              <td>Version label. Defaults to the library version. <code>false</code> hides it.</td>
-            </tr>
-            <tr>
-              <td>Theme</td>
-              <td>table</td>
-              <td>Starting colors as <code>Color3</code> values. See <a href="#themes">Themes</a>.</td>
-            </tr>
-            <tr>
-              <td>Config</td>
-              <td>true | string</td>
-              <td>Turns on config saving. <code>true</code> uses the PlaceId as the file name.</td>
-            </tr>
-            <tr>
-              <td>KeySystem</td>
-              <td>table</td>
-              <td>Asks for a key before the window opens. See <a href="#keys">Key system</a>.</td>
-            </tr>
-            <tr>
-              <td>LatestVersion</td>
-              <td>string</td>
-              <td>If it differs from the library version, the Info tab shows an update notice.</td>
-            </tr>
-          </table>
-        </div>
-        <div class="code">
-          <pre>local Window = M.Create({
+    <article class="pg" id="p-window" data-t="Window">
+      <h1>Window</h1>
+      <p class="lead"><code>M.Create(Options)</code> opens the window and returns the <a href="#interface">interface</a>. All options are optional.</p>
+      <div class="pr" data-d="window"></div>
+      <div class="code"><pre>local Window = M.Create({
 	Title = "My Hub",
 	Subtitle = "v2",
 	Version = false,
 	Config = "MyHub",
 	Theme = { Accent = Color3.fromRGB(184, 140, 28) },
-})</pre>
-        </div>
-      </section>
+})</pre></div>
+    </article>
 
-      <section id="tabs" data-s="tab tabs icon select loading">
-        <h2><i data-lucide="panels-top-left" class="i"></i>Tabs</h2>
-        <p><code>Window.Tab(Props)</code> adds a page to the sidebar and returns a tab with every element method.</p>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Prop</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Name</td>
-              <td>string</td>
-              <td>Label in the sidebar. Also used in default flags.</td>
-            </tr>
-            <tr>
-              <td>Icon</td>
-              <td>string</td>
-              <td>Optional image asset id, for example <code>"rbxassetid://123"</code>.</td>
-            </tr>
-            <tr>
-              <td>Loading</td>
-              <td>boolean</td>
-              <td>Starts the tab in its loading state.</td>
-            </tr>
-            <tr>
-              <td>LoadingText</td>
-              <td>string</td>
-              <td>Message shown while loading.</td>
-            </tr>
-          </table>
-        </div>
-        <p>The sidebar has a search box. It filters tabs and elements by their text, and <kbd>Ctrl</kbd> + <kbd>F</kbd>
-          focuses it.</p>
-        <p><code>Window.Section</code>, <code>Window.Button</code> and the other element methods also exist directly on
-          the window. They create or reuse a tab named <code>Main</code>.</p>
-      </section>
+    <article class="pg" id="p-tabs" data-t="Tabs">
+      <h1>Tabs</h1>
+      <p class="lead"><code>Window.Tab(Props)</code> adds a page to the sidebar and returns a tab with every element method.</p>
+      <div class="pr" data-d="tab"></div>
+      <p>The sidebar search filters tabs and elements by text. <kbd>Ctrl</kbd> <kbd>F</kbd> focuses it.</p>
+      <p>The element methods also exist on the window itself. They create or reuse a tab named <code>Main</code>.</p>
+    </article>
 
-      <section id="elements"
-        data-s="elements section divider label button confirm toggle slider dropdown textbox keybind progress colorpicker callback default flag save">
-        <h2><i data-lucide="blocks" class="i"></i>Elements</h2>
-        <p>All methods are called on a tab, for example <code>Tab.Toggle({ ... })</code>.</p>
+    <article class="pg" id="p-loading" data-t="Loading">
+      <h1>Loading</h1>
+      <p class="lead">A loading tab pulses next to its name. Its page is covered by a skeleton and clicks are blocked until it ends.</p>
+      <div class="code"><pre>local Api = Window.Tab({ Name = "API", Loading = true, LoadingText = "Fetching..." })
 
-        <h3><code>Section</code> and <code>Divider</code></h3>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Prop</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Text</td>
-              <td>string</td>
-              <td>Section title, shown in capitals.</td>
-            </tr>
-            <tr>
-              <td>Collapsible</td>
-              <td>boolean</td>
-              <td>Click the title to fold the elements below it.</td>
-            </tr>
-            <tr>
-              <td>Open</td>
-              <td>boolean</td>
-              <td>Initial state when collapsible. Default <code>true</code>.</td>
-            </tr>
-          </table>
-        </div>
-        <p>Returns <code>Set(Text)</code>, <code>Get()</code> and <code>SetOpen(Boolean)</code>.
-          <code>Tab.Divider()</code> adds a thin rule.
-        </p>
+Api.Load(function()
+	local Body = game:HttpGet("https://example.com/data.json")
+	Api.Label({ Text = Body })
+end, "Fetching...")
 
-        <h3><code>Label</code></h3>
-        <p>Muted wrapped text. Props: <code>Text</code>. Returns <code>Set(Text)</code> and <code>Get()</code>.</p>
+Api.SetLoading(true, "Syncing...")
+Api.SetLoading(false)</pre></div>
+      <div class="pr" data-d="loading"></div>
+      <p>If the function passed to <code>Load</code> errors, the error is printed with <code>warn</code> and loading still stops.</p>
+    </article>
 
-        <h3><code>Button</code> and <code>ConfirmButton</code></h3>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Prop</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Text</td>
-              <td>string</td>
-              <td>Button label.</td>
-            </tr>
-            <tr>
-              <td>Description</td>
-              <td>string</td>
-              <td>Optional second line. Button only.</td>
-            </tr>
-            <tr>
-              <td>Callback</td>
-              <td>function</td>
-              <td>Runs on click. Errors are caught and do not break the UI.</td>
-            </tr>
-          </table>
-        </div>
-        <p><code>ConfirmButton</code> changes to "Click again to confirm" on the first click and runs the callback on
-          the second.</p>
+    <article class="pg" id="p-notifications" data-t="Notifications">
+      <h1>Notifications</h1>
+      <p class="lead">Toasts grow to fit their text and close on their own.</p>
+      <div class="code"><pre>Window.Notify({ Title = "Saved", Text = "Config written", Duration = 3, Type = "Success" })</pre></div>
+      <div class="pr" data-d="notify"></div>
+    </article>
 
-        <h3><code>Toggle</code></h3>
-        <div class="code">
-          <pre>local Godmode = Tab.Toggle({
-	Text = "God mode",
-	Default = false,
-	Callback = function(State) end,
-})
+    <article class="pg" id="p-key-system" data-t="Key system">
+      <h1>Key system</h1>
+      <p class="lead">M-x64 only draws the key screen. You bring the keys and the server. The window opens once a key is accepted.</p>
+      <div class="cg">
+        <div class="ct"><button class="on" type="button">Online list</button><button type="button">API</button><button type="button">Validate</button><button type="button">In script</button></div>
+        <div class="code on"><pre>M.Create({
+	KeySystem = { Url = "https://my-server.com/keys.txt", Remember = true },
+})</pre></div>
+        <div class="code"><pre>M.Create({
+	KeySystem = { Url = "https://my-server.com/check?key={Key}", Timeout = 8 },
+})</pre></div>
+        <div class="code"><pre>M.Create({
+	KeySystem = {
+		Validate = function(Key)
+			return Key == "my-key"
+		end,
+	},
+})</pre></div>
+        <div class="code"><pre>M.Create({
+	KeySystem = { Keys = { "KEY-1", "KEY-2" } },
+})</pre></div>
+      </div>
+      <div class="pr" data-d="keys"></div>
+      <h2>API answers</h2>
+      <p>With <code>{Key}</code> in the link, answer <code>{ "valid": true }</code> or plain text <code>true</code> / <code>valid</code>. A list link can return one key per line or a JSON array.</p>
+      <div class="nt"><i data-lucide="triangle-alert" class="i"></i><p>Keys written in the script can be read by anyone with the script. Use <code>Url</code> or <code>Validate</code> for anything that matters.</p></div>
+    </article>
 
-Godmode.Set(true)
-print(Godmode.Get())</pre>
-        </div>
+    <article class="pg" id="p-config" data-t="Config">
+      <h1>Config</h1>
+      <p class="lead">Set <code>Config = true</code> or a name to keep settings between runs.</p>
+      <div class="code"><pre>M.Create({ Config = "MyHub" })</pre></div>
+      <p>Saved to <code>M-x64/&lt;name&gt;.json</code> with the executor file functions. Restored on the next run, written every second when something changed, and once on close. <code>true</code> uses the PlaceId as the name.</p>
+      <h2>Saved</h2>
+      <ul><li>Toggles, sliders, textboxes, dropdowns, keybinds, color pickers</li><li>The theme and the window size</li></ul>
+      <p>Without file functions, saving is skipped and everything else works. Use <code>Save = false</code> to leave an element out, or <code>Flag</code> to name its value.</p>
+    </article>
 
-        <h3><code>Slider</code></h3>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Prop</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Min / Max</td>
-              <td>number</td>
-              <td>Range. Defaults <code>0</code> and <code>100</code>.</td>
-            </tr>
-            <tr>
-              <td>Default</td>
-              <td>number</td>
-              <td>Starting value.</td>
-            </tr>
-            <tr>
-              <td>Step</td>
-              <td>number</td>
-              <td>Increment. Default <code>1</code>.</td>
-            </tr>
-          </table>
-        </div>
+    <article class="pg" id="p-themes" data-t="Themes">
+      <h1>Themes</h1>
+      <p class="lead">The Info tab has a preset menu, a color picker per color and a reset. Changes are live and saved with the config.</p>
+      <div class="sw">
+        <div><span><i style="background:#0a090b"></i><i style="background:#2e272b"></i><i style="background:#8e1430"></i><i style="background:#b01c3c"></i></span>Red Velvet</div>
+        <div><span><i style="background:#0c0b08"></i><i style="background:#302a1b"></i><i style="background:#b88c1c"></i><i style="background:#e0b034"></i></span>Gold</div>
+        <div><span><i style="background:#080c0a"></i><i style="background:#1c2d24"></i><i style="background:#108054"></i><i style="background:#20a870"></i></span>Emerald Green</div>
+      </div>
+      <p>Red Velvet is the default. Pass any key below to <code>Theme</code> as a <code>Color3</code>.</p>
+      <div class="pr" data-d="colors"></div>
+      <div class="code"><pre>M.Create({
+	Theme = {
+		Accent = Color3.fromRGB(16, 128, 84),
+		Danger = Color3.fromRGB(32, 168, 112),
+	},
+})</pre></div>
+    </article>
 
-        <h3><code>Dropdown</code></h3>
-        <div class="code">
-          <pre>local Mode = Tab.Dropdown({
+    <article class="pg" id="p-elements" data-t="Elements">
+      <h1>Elements</h1>
+      <p class="lead">Called on a tab: <code>Tab.Toggle({ ... })</code>.</p>
+      <h2>Section</h2>
+      <div class="pr" data-d="section"></div>
+      <p>Returns <code>Set</code>, <code>Get</code>, <code>SetOpen</code>. <code>Tab.Divider()</code> adds a thin rule.</p>
+      <h2>Label</h2>
+      <p>Muted wrapped text. Returns <code>Set</code> and <code>Get</code>.</p>
+      <h2>Button</h2>
+      <div class="pr" data-d="button"></div>
+      <p><code>ConfirmButton</code> asks "Click again to confirm" before it runs. Same props, no <code>Description</code>.</p>
+      <h2>Toggle</h2>
+      <div class="code"><pre>local God = Tab.Toggle({ Text = "God mode", Default = false, Callback = function(State) end })
+
+God.Set(true)
+print(God.Get())</pre></div>
+      <h2>Slider</h2>
+      <div class="pr" data-d="slider"></div>
+      <h2>Dropdown</h2>
+      <div class="code"><pre>local Mode = Tab.Dropdown({
 	Text = "Mode",
 	Options = { "Legit", "Rage", "Off" },
 	Default = "Off",
@@ -941,374 +312,128 @@ print(Godmode.Get())</pre>
 	Callback = function(Value) end,
 })
 
-Mode.SetOptions({ "A", "B", "C" })</pre>
-        </div>
-        <p>The list floats above the window and closes when you click outside it. With more than 6 options a search
-          field appears. With <code>Multi = true</code> the value is a table of selected options.</p>
+Mode.SetOptions({ "A", "B", "C" })</pre></div>
+      <p>The list floats above the window and closes on outside click. Over 6 options adds a search field. With <code>Multi = true</code> the value is a table.</p>
+      <h2>Textbox</h2>
+      <div class="pr" data-d="textbox"></div>
+      <h2>Keybind</h2>
+      <div class="pr" data-d="keybind"></div>
+      <p>Click to rebind, right-click to unbind. Typing in chat never triggers a bind.</p>
+      <h2>Progress</h2>
+      <p><code>Text</code> and <code>Default</code> (0 to 100). Returns <code>Set</code> and <code>Get</code>.</p>
+      <h2>ColorPicker</h2>
+      <p>Swatch, hex field and R, G, B sliders. Props: <code>Text</code>, <code>Default</code> (<code>Color3</code>), <code>Callback</code>.</p>
+      <h2>Flag and Save</h2>
+      <p>Accepted by Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker.</p>
+      <div class="pr" data-d="flag"></div>
+    </article>
 
-        <h3><code>Textbox</code></h3>
-        <p>Props: <code>Text</code>, <code>Placeholder</code>, <code>Default</code>, <code>Callback(Text)</code>.</p>
+    <article class="pg" id="p-interface" data-t="Interface">
+      <h1>Interface</h1>
+      <p class="lead">What <code>M.Create</code> returns.</p>
+      <div class="pr" data-d="interface"></div>
+      <p>Every saved element returns <code>Set</code> and <code>Get</code>. A tab also has <code>Select()</code>.</p>
+    </article>
 
-        <h3><code>Keybind</code></h3>
-        <p>Props: <code>Text</code>, <code>Default</code> (an <code>Enum.KeyCode</code>), <code>Callback</code>. Click
-          to rebind, right-click to unbind. Typing in chat does not trigger or capture a bind.</p>
+    <article class="pg" id="p-behavior" data-t="Behavior">
+      <h1>Behavior</h1>
+      <p class="lead">How the library acts at runtime.</p>
+      <ul>
+        <li><b>Studio.</b> Does nothing and returns an inert object, so scripts do not error.</li>
+        <li><b>Parent.</b> <code>gethui()</code> when available, otherwise PlayerGui.</li>
+        <li><b>Toggle key.</b> <kbd>Right Shift</kbd>. Rebind it in the Info tab.</li>
+        <li><b>Resize.</b> Drag the bottom-right grip. Minimum 380 by 260.</li>
+        <li><b>Close.</b> The red square asks for confirmation.</li>
+        <li><b>Platform.</b> PC executors only.</li>
+      </ul>
+      <h2>FAQ</h2>
+      <div class="acc">
+        <details><summary>Nothing shows in Studio<i data-lucide="chevron-down" class="i"></i></summary><p>On purpose. Run the script in an executor.</p></details>
+        <details><summary>Settings are not saved<i data-lucide="chevron-down" class="i"></i></summary><p>Set <code>Config</code>. The executor needs <code>writefile</code>, <code>readfile</code>, <code>isfile</code>, <code>makefolder</code> and <code>isfolder</code>.</p></details>
+        <details><summary>My key is rejected<i data-lucide="chevron-down" class="i"></i></summary><p>With <code>Url</code>, open the link in a browser and check the answer format. Raise <code>Timeout</code> for a slow server. Errors in <code>Validate</code> count as invalid.</p></details>
+        <details><summary>How do I hide the window?<i data-lucide="chevron-down" class="i"></i></summary><p>Press <kbd>Right Shift</kbd> or call <code>Window.SetVisible(false)</code>.</p></details>
+      </div>
+      <p class="lead">M-x64 0.20.2, beta. The API may change.</p>
+    </article>
+  </main>
+</div>
 
-        <h3><code>Progress</code></h3>
-        <p>Props: <code>Text</code>, <code>Default</code> (0 to 100). Returns <code>Set(Value)</code> and
-          <code>Get()</code>.
-        </p>
+<div class="pal" id="pal">
+  <div class="pb"><div class="pi"><i data-lucide="search" class="i"></i><input id="pq" type="text" placeholder="Search" autocomplete="off" aria-label="Search"><kbd class="kb">Esc</kbd></div><div class="pl" id="pl"></div></div>
+</div>
 
-        <h3><code>ColorPicker</code></h3>
-        <p>Props: <code>Text</code>, <code>Default</code> (<code>Color3</code>), <code>Callback(Color)</code>. A swatch,
-          a hex field and R, G, B sliders.</p>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],R=document.documentElement,ic=()=>window.lucide&&lucide.createIcons();
+try{const t=localStorage.getItem("mx");if(t)R.dataset.theme=t}catch(e){}
+$("#th").onclick=()=>{const n=R.dataset.theme==="light"?"dark":"light";R.dataset.theme=n;try{localStorage.setItem("mx",n)}catch(e){}};
+/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)&&($("#sk").textContent="\u2318 K");
 
-        <h3>Flag and Save</h3>
-        <p>Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker accept two more props. <code>Flag</code> names the
-          saved value; it defaults to <code>"TabName/Text"</code>. <code>Save = false</code> keeps that element out of
-          the config.</p>
-      </section>
+const D={
+window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
+tab:[["Name","string","","Sidebar label. Also used in default flags.",1],["Icon","string","",'Image asset id, e.g. <code>"rbxassetid://123"</code>.'],["Loading","boolean","","Start in the loading state."],["LoadingText","string",'"Loading..."',"Message shown while loading."]],
+loading:[["Load(Function, Message)","method","","Starts loading, runs the function, stops when it ends."],["SetLoading(State, Message)","method","","Turns loading on or off by hand."],["IsLoading()","method","","Returns <code>true</code> while loading."]],
+notify:[["Title","string","window title","Toast heading."],["Text","string","","Message body."],["Duration","number","3","Seconds. A bar shows the time left."],["Type","string","",'<code>"Success"</code> or <code>"Error"</code>. Anything else uses the accent.']],
+keys:[["Key","string","","One key in the script."],["Keys","{string}","","Several keys in the script."],["Url","string","","Online list (one key per line or JSON array). With <code>{Key}</code> in the link it is called as an API."],["Timeout","number","10","Seconds to wait for the Url."],["Validate","function","","<code>function(Key) return true end</code>. Errors count as invalid."],["GetKey","function","","Shows a get-key button that calls it."],["Note","string","","Text under the heading."],["Remember","boolean","","Stores an accepted key in a file and reuses it."]],
+colors:[["Background","Color3","","Window."],["Surface","Color3","","Cards and rows."],["Raised","Color3","","Buttons, inputs, hover."],["Border","Color3","","Hairlines."],["Text","Color3","","Main text."],["Muted","Color3","","Secondary text."],["Accent","Color3","","Buttons, active states."],["Danger","Color3","","Close button, warnings."],["Success","Color3","","Success toasts."],["Error","Color3","","Error toasts."]],
+section:[["Text","string","","Title, shown in capitals.",1],["Collapsible","boolean","","Click the title to fold what is below."],["Open","boolean","true","Initial state when collapsible."]],
+button:[["Text","string","","Label.",1],["Description","string","","Optional second line."],["Callback","function","","Runs on click. Errors are caught."]],
+slider:[["Text","string","","Label.",1],["Min","number","0","Lowest value."],["Max","number","100","Highest value."],["Default","number","","Start value."],["Step","number","1","Increment."],["Callback","function","","Receives the value."]],
+textbox:[["Text","string","","Label.",1],["Placeholder","string","","Hint when empty."],["Default","string","","Start text."],["Callback","function","","Receives the text."]],
+keybind:[["Text","string","","Label.",1],["Default","Enum.KeyCode","","Start key."],["Callback","function","","Runs when the key is pressed."]],
+flag:[["Flag","string",'"TabName/Text"',"Name of the saved value."],["Save","boolean","true","<code>false</code> keeps it out of the config."]],
+interface:[["Tab(Props)","method","",'Adds a tab. See <a href="#tabs">Tabs</a>.'],["Notify(Props)","method","",'Shows a toast. See <a href="#notifications">Notifications</a>.'],["OnClose(Callback)","method","","Runs on close. Runs at once if already closed."],["SetVisible(Boolean)","method","","Shows or hides the window."],["Destroy()","method","","Closes the window and cleans up."],["Screen","ScreenGui","","The GUI instance."],["Version","string","","Library version."],["Section, Label, Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind, Progress, ColorPicker, Divider","methods","","Shortcuts that add to the Main tab."]]};
+$$(".pr").forEach(b=>b.innerHTML=D[b.dataset.d].map(r=>`<div class="pf"><code class="pn">${r[0].replace(/</g,"&lt;")}</code><div><em>${r[1]}${r[2]?` &middot; ${r[2].replace(/"/g,"&quot;")}`:""}${r[4]?" &middot; <i>required</i>":""}</em>${r[3]}</div></div>`).join(""));
 
-      <section id="loading" data-s="loading load setloading isloading skeleton spinner">
-        <h2><i data-lucide="loader" class="i"></i>Loading states</h2>
-        <p>A loading tab shows a pulsing square next to its name in the sidebar. Its page is covered by a skeleton with
-          a message, and clicks on the page are blocked until loading ends.</p>
-        <div class="code">
-          <pre>local Api = Window.Tab({ Name = "API", Loading = true, LoadingText = "Fetching data..." })
+const hl=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/(--[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(local|function|end|if|then|else|elseif|for|in|do|while|return|not|and|or|nil|true|false)\b|\b([A-Za-z_]\w*)(?=\()|\b(\d+(?:\.\d+)?)\b/g,(m,c,s,k,f,n)=>c?`<span class=c>${c}</span>`:s?`<span class=s>${s}</span>`:k?`<span class=k>${k}</span>`:f?`<span class=fc>${f}</span>`:n?`<span class=n>${n}</span>`:m);
+const raw=new WeakMap();
+const copy=(b,p)=>{const l=$("span",b),t=raw.get(p)||p.textContent,ok=()=>{b.classList.add("ok");l.textContent="Copied";setTimeout(()=>{b.classList.remove("ok");l.textContent="Copy"},1400)},fb=()=>{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);l.textContent="Selected"};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
+$$(".code").forEach(c=>{const p=$("pre",c);p.id||(p.innerHTML=hl(p.textContent));const b=document.createElement("button");b.type="button";b.className="cp";b.ariaLabel="Copy code";b.innerHTML='<i data-lucide="copy" class="i"></i><span>Copy</span>';b.onclick=()=>copy(b,p);c.append(b)});
 
-Api.Load(function()
-	local Body = game:HttpGet("https://example.com/data.json")
-	Api.Label({ Text = Body })
-end, "Fetching data...")
+const gen=()=>{
+const t=$("#g-t").value.replace(/\\/g,"\\\\").replace(/"/g,'\\"')||"My Hub",h=$("#g-h").value,k=$("#g-k").value,o=[`\tTitle = "${t}",`];
+$("#g-c").checked&&o.push("\tConfig = true,");
+const T={Gold:[[184,140,28],[224,176,52]],"Emerald Green":[[16,128,84],[32,168,112]]}[h];
+T&&o.push(`\tTheme = {\n\t\tAccent = Color3.fromRGB(${T[0]}),\n\t\tDanger = Color3.fromRGB(${T[1]}),\n\t},`.replace(/\((\d+),(\d+),(\d+)\)/g,"($1, $2, $3)"));
+const K={url:'Url = "https://example.com/keys.txt",',api:'Url = "https://example.com/check?key={Key}",',fn:'Validate = function(Key)\n\t\t\treturn Key == "your-key"\n\t\tend,',keys:'Keys = { "KEY-1", "KEY-2" },'};
+k&&o.push(`\tKeySystem = {\n\t\t${K[k]}\n\t\tRemember = true,\n\t},`);
+let s=`local M = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/index.lua"))()\n\nlocal Window = M.Create({\n${o.join("\n")}\n})\n`;
+$("#g-e").checked&&(s+='\nlocal Tab = Window.Tab({ Name = "Main" })\n\nTab.Toggle({\n\tText = "Enabled",\n\tDefault = false,\n\tCallback = function(State)\n\t\tprint(State)\n\tend,\n})\n\nWindow.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })\n');
+const p=$("#go pre");raw.set(p,s);p.innerHTML=hl(s)};
+$$(".gen input,.gen select").forEach(e=>e.oninput=gen);
+$("#go pre").id="gp";gen();
 
-Api.SetLoading(true, "Syncing...")
-Api.SetLoading(false)
-print(Api.IsLoading())</pre>
-        </div>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Method</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Load(Function, Message)</td>
-              <td>Starts loading, runs the function, stops loading when it ends. An error is printed with
-                <code>warn</code> and loading still stops.
-              </td>
-            </tr>
-            <tr>
-              <td>SetLoading(State, Message)</td>
-              <td>Turns loading on or off by hand.</td>
-            </tr>
-            <tr>
-              <td>IsLoading()</td>
-              <td>Returns <code>true</code> while loading.</td>
-            </tr>
-          </table>
-        </div>
-      </section>
+$$(".cg").forEach(g=>{const b=$$(".ct button",g),c=$$(".code",g);b.forEach((x,i)=>x.onclick=()=>b.forEach((y,j)=>{y.classList.toggle("on",i==j);c[j].classList.toggle("on",i==j)}))});
 
-      <section id="notify" data-s="notify notification toast success error duration type">
-        <h2><i data-lucide="bell" class="i"></i>Notifications</h2>
-        <div class="code">
-          <pre>Window.Notify({
-	Title = "Saved",
-	Text = "Config written",
-	Duration = 3,
-	Type = "Success",
-})</pre>
-        </div>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Prop</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Title</td>
-              <td>string</td>
-              <td>Defaults to the window title.</td>
-            </tr>
-            <tr>
-              <td>Text</td>
-              <td>string</td>
-              <td>Message body. The toast grows to fit it.</td>
-            </tr>
-            <tr>
-              <td>Duration</td>
-              <td>number</td>
-              <td>Seconds. Default <code>3</code>. A bar shows the time left.</td>
-            </tr>
-            <tr>
-              <td>Type</td>
-              <td>string</td>
-              <td><code>"Success"</code> or <code>"Error"</code>. Anything else uses the accent color.</td>
-            </tr>
-          </table>
-        </div>
-      </section>
+const pg=$$(".pg"),ids=pg.map(p=>p.id.slice(2)),ln=$$("#nv a"),pill=$("#pill"),side=$("#side"),sc=$("#sc");
+let cur,movePill=a=>{pill.style.transform=`translateY(${a.offsetTop}px)`;pill.style.opacity=1};
+const close=()=>{side.classList.remove("on");sc.classList.remove("on")};
+const show=(id,h)=>{
+ids.includes(id)||(id="intro");
+if(cur!==id){pg.forEach(p=>p.classList.toggle("on",p.id==="p-"+id));ln.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);on&&movePill(a)});cur=id;scrollTo(0,0);document.title=$("#p-"+id).dataset.t+" - M-x64 docs";ic()}
+if(h){const e=document.getElementById(h);e&&e.scrollIntoView()}close()};
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+$("#mn").onclick=()=>{side.classList.toggle("on");sc.classList.toggle("on")};sc.onclick=close;
 
-      <section id="keys" data-s="key system keys url api validate getkey note remember timeout">
-        <h2><i data-lucide="key-round" class="i"></i>Key system</h2>
-        <p>M-x64 only draws the key screen. You bring your own keys and your own server. The window opens after a key is
-          accepted.</p>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Option</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Key</td>
-              <td>string</td>
-              <td>One key written in the script.</td>
-            </tr>
-            <tr>
-              <td>Keys</td>
-              <td>{string}</td>
-              <td>Several keys written in the script.</td>
-            </tr>
-            <tr>
-              <td>Url</td>
-              <td>string</td>
-              <td>A link to an online list: one key per line, or a JSON array. If the link contains <code>{Key}</code>,
-                it is called as an API with the typed key. The server answers <code>{"valid": true}</code>, or plain
-                text <code>true</code> or <code>valid</code>.</td>
-            </tr>
-            <tr>
-              <td>Timeout</td>
-              <td>number</td>
-              <td>Seconds to wait for the Url. Default <code>10</code>.</td>
-            </tr>
-            <tr>
-              <td>Validate</td>
-              <td>function</td>
-              <td><code>function(Key) return true end</code>. Your own check. Errors count as invalid.</td>
-            </tr>
-            <tr>
-              <td>GetKey</td>
-              <td>function</td>
-              <td>If set, the screen shows a get-key button that calls it.</td>
-            </tr>
-            <tr>
-              <td>Note</td>
-              <td>string</td>
-              <td>Text under the heading.</td>
-            </tr>
-            <tr>
-              <td>Remember</td>
-              <td>boolean</td>
-              <td>Stores an accepted key in a file and reuses it next time.</td>
-            </tr>
-          </table>
-        </div>
-        <div class="code">
-          <pre>M.Create({
-	Title = "My Hub",
-	KeySystem = {
-		Url = "https://my-server.com/check?key={Key}",
-		Timeout = 8,
-		Remember = true,
-		Note = "Get a key on the Discord",
-		GetKey = function()
-			setclipboard("https://discord.gg/example")
-		end,
-	},
-})</pre>
-        </div>
-        <div class="note"><i data-lucide="triangle-alert" class="i"></i>
-          <p>Keys written in the script can be read by anyone with the script. Prefer <code>Url</code> or
-            <code>Validate</code> for anything that matters.
-          </p>
-        </div>
-      </section>
+const ix=[];pg.forEach(p=>{const id=p.id.slice(2),t=p.dataset.t;ix.push({id,l:t,s:"",x:p.textContent.toLowerCase(),i:"file-text"});$$("h2",p).forEach((h,n)=>{h.id=`h-${id}-${n}`;ix.push({id,h:h.id,l:h.textContent,s:t,x:"",i:"hash"})})});
+const pal=$("#pal"),pq=$("#pq"),pl=$("#pl");let res=[],sel=0;
+const mark=i=>{sel=i;$$("a",pl).forEach((a,j)=>a.classList.toggle("on",i===j))};
+const go=i=>{const r=res[i];if(!r)return;pal.classList.remove("on");cur=null;location.hash.slice(1)!==r.id&&history.pushState(null,"","#"+r.id);show(r.id,r.h)};
+const render=()=>{const q=pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+res=q.length?ix.map(e=>{const l=e.l.toLowerCase();return[e,q.every(t=>l.includes(t))?100-(l.startsWith(q[0])?0:10)+(e.h?0:5):!e.h&&q.every(t=>e.x.includes(t))?20:0]}).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(r=>r[0]):ix.filter(e=>!e.h);
+sel=0;pl.innerHTML=res.length?res.map((r,i)=>`<a href="#${r.id}" data-i="${i}"${i?"":' class="on"'}><i data-lucide="${r.i}" class="i"></i>${r.l.replace(/</g,"&lt;")}<small>${r.s}</small></a>`).join(""):'<div class="pe">No result.</div>';
+ic();$$("a",pl).forEach(a=>{a.onclick=e=>{e.preventDefault();go(+a.dataset.i)};a.onmousemove=()=>mark(+a.dataset.i)})};
+const open=()=>{pal.classList.add("on");pq.value="";render();pq.focus()},shut=()=>pal.classList.remove("on");
+$("#os").onclick=open;pal.onclick=e=>e.target===pal&&shut();pq.oninput=render;
+const step=d=>{mark(Math.max(0,Math.min(res.length-1,sel+d)));const a=$$("a",pl)[sel];a&&a.scrollIntoView({block:"nearest"})};
+addEventListener("keydown",e=>{const t=e.target.tagName;
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal.classList.contains("on")?shut():open();return}
+if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(t)){e.preventDefault();open();return}
+if(!pal.classList.contains("on"))return;
+if(e.key==="Escape")shut();else if(e.key==="ArrowDown"){e.preventDefault();step(1)}else if(e.key==="ArrowUp"){e.preventDefault();step(-1)}else if(e.key==="Enter"){e.preventDefault();go(sel)}});
+addEventListener("resize",()=>{const a=$("#nv a.on");a&&movePill(a)});
+ic();show(location.hash.slice(1));
+})();
+</script>
 
-      <section id="config" data-s="config save flag autosave writefile readfile">
-        <h2><i data-lucide="save" class="i"></i>Config saving</h2>
-        <p>Set <code>Config = true</code> or a name. Values are saved to <code>M-x64/&lt;name&gt;.json</code> through
-          the executor file functions, restored on the next run, written every second when something changed, and once
-          more on close.</p>
-        <p>Saved: toggles, sliders, textboxes, dropdowns, keybinds, color pickers, the theme and the window size. If the
-          executor has no file functions, config saving is skipped and everything else works.</p>
-      </section>
-
-      <section id="themes" data-s="theme themes presets red velvet gold emerald green color accent background surface">
-        <h2><i data-lucide="palette" class="i"></i>Themes</h2>
-        <p>The Info tab has a Theme section with a preset menu, a color picker for each color and a reset button.
-          Changes apply live and are saved with the config.</p>
-        <div class="sw">
-          <div><span><i style="background:#0a090b"></i><i style="background:#2e272b"></i><i
-                style="background:#8e1430"></i><i style="background:#b01c3c"></i></span>Red Velvet</div>
-          <div><span><i style="background:#0c0b08"></i><i style="background:#302a1b"></i><i
-                style="background:#b88c1c"></i><i style="background:#e0b034"></i></span>Gold</div>
-          <div><span><i style="background:#080c0a"></i><i style="background:#1c2d24"></i><i
-                style="background:#108054"></i><i style="background:#20a870"></i></span>Emerald Green</div>
-        </div>
-        <p>Red Velvet is the default. To start with your own colors, pass any of these keys to <code>Theme</code>:</p>
-        <div class="code">
-          <pre>Background  Surface  Raised  Border  Text
-Muted  Accent  Danger  Success  Error</pre>
-        </div>
-        <div class="code">
-          <pre>M.Create({
-	Theme = {
-		Accent = Color3.fromRGB(16, 128, 84),
-		Danger = Color3.fromRGB(32, 168, 112),
-	},
-})</pre>
-        </div>
-      </section>
-
-      <section id="interface" data-s="interface api returned onclose setvisible destroy screen version notify tab">
-        <h2><i data-lucide="braces" class="i"></i>Interface API</h2>
-        <p>What <code>M.Create</code> returns.</p>
-        <div class="tbl">
-          <table>
-            <tr>
-              <th>Member</th>
-              <th>Description</th>
-            </tr>
-            <tr>
-              <td>Tab(Props)</td>
-              <td>Adds a tab. See <a href="#tabs">Tabs</a>.</td>
-            </tr>
-            <tr>
-              <td>Notify(Props)</td>
-              <td>Shows a toast. See <a href="#notify">Notifications</a>.</td>
-            </tr>
-            <tr>
-              <td>OnClose(Callback)</td>
-              <td>Runs when the window is closed. Runs at once if it is already closed.</td>
-            </tr>
-            <tr>
-              <td>SetVisible(Boolean)</td>
-              <td>Shows or hides the window.</td>
-            </tr>
-            <tr>
-              <td>Destroy()</td>
-              <td>Closes the window and cleans up its connections.</td>
-            </tr>
-            <tr>
-              <td>Screen</td>
-              <td>The <code>ScreenGui</code>.</td>
-            </tr>
-            <tr>
-              <td>Version</td>
-              <td>Library version string.</td>
-            </tr>
-            <tr>
-              <td>Section, Label, Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind, Progress,
-                ColorPicker, Divider</td>
-              <td>Shortcuts that add the element to the Main tab.</td>
-            </tr>
-          </table>
-        </div>
-        <p>Every saved element returns <code>Set</code> and <code>Get</code>. A tab also has <code>Select()</code>, to
-          switch to it from code.</p>
-      </section>
-
-      <section id="behavior" data-s="behavior studio executor gethui shortcut rightshift resize pc mobile">
-        <h2><i data-lucide="info" class="i"></i>Behavior</h2>
-        <ul>
-          <li><b>Roblox Studio:</b> the library does nothing and returns an inert object, so scripts do not error.</li>
-          <li><b>Parent:</b> the GUI goes in <code>gethui()</code> when the executor has it, otherwise in PlayerGui.
-          </li>
-          <li><b>Toggle key:</b> <kbd>Right Shift</kbd> shows and hides the window. Rebind it in the Info tab.</li>
-          <li><b>Resize:</b> drag the grip in the bottom-right corner. Minimum size is 380 by 260.</li>
-          <li><b>Close:</b> the red square in the title bar asks for confirmation first.</li>
-          <li><b>Platform:</b> PC executors only for now.</li>
-        </ul>
-        <p class="mut">Version <span id="ver2">0.20.2</span>. The library is in beta and the API may change.</p>
-      </section>
-
-      <p class="empty" id="empty">No result for this search.</p>
-    </main>
-  </div>
-
-  <script>
-    (function () {
-      var root = document.documentElement;
-      try { var t = localStorage.getItem("mx-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) { }
-
-      document.getElementById("theme").addEventListener("click", function () {
-        var cur = root.getAttribute("data-theme");
-        if (!cur) cur = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        var next = cur === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        try { localStorage.setItem("mx-theme", next); } catch (e) { }
-      });
-
-      var KW = /\b(local|function|end|if|then|else|elseif|for|in|do|while|return|not|and|or|nil|true|false)\b/g;
-      document.querySelectorAll(".code pre").forEach(function (pre) {
-        var raw = pre.textContent;
-        var esc = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        var out = esc.replace(/(&quot;|"[^"\n]*")|(--[^\n]*)|\b(\d+(?:\.\d+)?)\b|\b(local|function|end|if|then|else|elseif|for|in|do|while|return|not|and|or|nil|true|false)\b/g, function (m, s, c, n, k) {
-          if (s) return '<span class="s">' + s + "</span>";
-          if (c) return '<span class="c">' + c + "</span>";
-          if (n) return '<span class="n">' + n + "</span>";
-          if (k) return '<span class="k">' + k + "</span>";
-          return m;
-        });
-        if (!/^(Background|local M =)/.test(raw) || /^local M =/.test(raw)) pre.innerHTML = out;
-        var btn = document.createElement("button");
-        btn.type = "button"; btn.className = "cp"; btn.setAttribute("aria-label", "Copy code");
-        btn.innerHTML = '<i data-lucide="copy" class="i"></i><span>Copy</span>';
-        pre.parentNode.appendChild(btn);
-        btn.addEventListener("click", function () {
-          var done = function () {
-            btn.querySelector("span").textContent = "Copied";
-            setTimeout(function () { btn.querySelector("span").textContent = "Copy"; }, 1400);
-          };
-          var fallback = function () {
-            var r = document.createRange(); r.selectNodeContents(pre);
-            var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-            btn.querySelector("span").textContent = "Selected";
-          };
-          try { navigator.clipboard.writeText(raw).then(done, fallback); } catch (e) { fallback(); }
-        });
-      });
-
-      if (window.lucide) lucide.createIcons();
-
-      var links = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
-      var secs = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
-      var byId = {};
-      links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-
-      var spy = function () {
-        var y = window.scrollY + 120, cur = null;
-        secs.forEach(function (s) { if (s.offsetTop <= y && byId[s.id]) cur = s.id; });
-        links.forEach(function (a) { a.classList.toggle("on", cur && a === byId[cur]); });
-      };
-      addEventListener("scroll", spy, { passive: true });
-      spy();
-
-      var q = document.getElementById("q"), empty = document.getElementById("empty");
-      var filter = function () {
-        var v = q.value.trim().toLowerCase(), shown = 0;
-        secs.forEach(function (s) {
-          if (s.id === "top") return;
-          var hay = ((s.getAttribute("data-s") || "") + " " + s.textContent).toLowerCase();
-          var hit = !v || hay.indexOf(v) !== -1;
-          s.hidden = !hit;
-          if (hit) shown++;
-          if (byId[s.id]) byId[s.id].hidden = !hit;
-        });
-        document.getElementById("top").hidden = !!v;
-        empty.style.display = v && !shown ? "block" : "none";
-      };
-      q.addEventListener("input", filter);
-
-      addEventListener("keydown", function (e) {
-        var tag = (e.target.tagName || "").toLowerCase();
-        if (e.key === "/" && tag !== "input" && tag !== "textarea") { e.preventDefault(); q.focus(); }
-        if (e.key === "Escape" && document.activeElement === q) { q.value = ""; filter(); q.blur(); }
-      });
-    })();
-  </script>
-
-</body>
-
-</html>
+</body></html>
