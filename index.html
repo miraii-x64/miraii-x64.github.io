@@ -262,18 +262,18 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre></div
 })</pre></div>
       <p>The title bar shows the <b>Mx</b> mark, with the x in the accent color, then your <code>Title</code>, the version and the subtitle. The mark follows the theme.</p>
       <h2>Silent mode</h2>
-      <p><code>Silent = true</code> changes one thing: what happens when <b>your</b> code errors. It is a debugging switch, not a security feature. It does not hide the window or anything else from the game.</p>
+      <p>Set <code>Silent = true</code> and the library leaves no trace in the console. It prints nothing itself, and errors thrown by your callbacks are swallowed instead of being printed.</p>
       <div class="code"><pre>local Window = M.Create({ Title = "My Hub", Silent = true })</pre></div>
       <table class="tb">
         <tr><th>Where</th><th>Silent off</th><th>Silent on</th></tr>
-        <tr><td>Element callbacks</td><td>An error is printed to the console.</td><td>The error is swallowed, with no message and no traceback.</td></tr>
+        <tr><td>Element callbacks</td><td>An error is printed to the console.</td><td>Swallowed, no message and no traceback.</td></tr>
+        <tr><td><code>OnClose</code> callbacks</td><td>An error is printed to the console.</td><td>Swallowed.</td></tr>
         <tr><td><code>Load(Function)</code></td><td>The library prints <code>warn("[Title] message")</code>. Loading stops.</td><td>No warning. Loading still stops.</td></tr>
-        <tr><td><code>OnClose</code> callbacks</td><td colspan="2">Not affected. An error is printed in both modes.</td></tr>
-        <tr><td>Key screen</td><td colspan="2">Not affected. An error in <code>Validate</code> counts as an invalid key in both modes.</td></tr>
-        <tr><td>Your own <code>print</code> and <code>warn</code></td><td colspan="2">Not affected. They still print until the error happens.</td></tr>
+        <tr><td>Key screen</td><td colspan="2">Never prints. An error in <code>Validate</code> counts as an invalid key in both modes.</td></tr>
+        <tr><td>Your own <code>print</code> and <code>warn</code></td><td colspan="2">Not affected. They still print until the error happens, so remove them for a fully quiet script.</td></tr>
       </table>
-      <p>Element callbacks are the ones of Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker. The option only counts when it is exactly <code>true</code>. There is no other mode.</p>
-      <div class="nt"><i data-lucide="info" class="i"></i><p>A failing callback shows nothing while Silent is on. Turn it off when you debug.</p></div>
+      <p>Element callbacks are the ones of Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker. The option only counts when it is exactly <code>true</code>.</p>
+      <div class="nt"><i data-lucide="info" class="i"></i><p>A failing callback shows nothing while Silent is on. Turn it off when you debug. Silent only concerns the console: the window itself is hidden from the game by <code>gethui()</code>, not by this option.</p></div>
     </article>
 
     <article class="pg" id="p-tabs" data-t="Tabs">
@@ -424,7 +424,7 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
         <li><b>Move.</b> Drag the title bar. The window follows the cursor smoothly and stays on screen.</li>
         <li><b>Resize.</b> Drag the bottom-right grip. Minimum 380 by 260.</li>
         <li><b>Close.</b> The red square asks for confirmation.</li>
-        <li><b>Errors.</b> With <code>Silent = true</code>, errors in element callbacks are swallowed and a failed <code>Load</code> prints no warning. <code>OnClose</code> errors and your own <code>print</code> still show. See <a href="#window">Silent mode</a>.</li>
+        <li><b>Errors.</b> With <code>Silent = true</code>, errors in your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Your own <code>print</code> still shows. See <a href="#window">Silent mode</a>.</li>
         <li><b>Platform.</b> PC executors only.</li>
       </ul>
       <h2>FAQ</h2>
@@ -432,7 +432,7 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
         <details><summary>Nothing shows in Studio<i data-lucide="chevron-down" class="i"></i></summary><p>On purpose. Run the script in an executor.</p></details>
         <details><summary>Settings are not saved<i data-lucide="chevron-down" class="i"></i></summary><p>Set <code>Config</code>. The executor needs <code>writefile</code>, <code>readfile</code>, <code>isfile</code>, <code>makefolder</code> and <code>isfolder</code>.</p></details>
         <details><summary>My key is rejected<i data-lucide="chevron-down" class="i"></i></summary><p>With <code>Url</code>, open the link in a browser and check the answer format. Raise <code>Timeout</code> for a slow server. Errors in <code>Validate</code> count as invalid.</p></details>
-        <details><summary>My callback does nothing and shows no error<i data-lucide="chevron-down" class="i"></i></summary><p>Check <code>Silent</code>. When it is <code>true</code>, errors inside element callbacks are swallowed. Remove it while you debug.</p></details>
+        <details><summary>My callback does nothing and shows no error<i data-lucide="chevron-down" class="i"></i></summary><p>Check <code>Silent</code>. When it is <code>true</code>, errors inside your callbacks are swallowed. Remove it while you debug.</p></details>
         <details><summary>How do I hide the window?<i data-lucide="chevron-down" class="i"></i></summary><p>Press <kbd>Right Shift</kbd> or call <code>Window.SetVisible(false)</code>.</p></details>
       </div>
       <p class="lead">M-x64 0.20.3, beta. The API may change.</p>
@@ -452,7 +452,7 @@ $("#th").onclick=()=>{const n=R.dataset.theme==="light"?"dark":"light";R.dataset
 /Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)&&($("#sk").textContent="\u2318 K");
 
 const D={
-window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["Silent","boolean","","Swallows errors thrown by element callbacks and mutes the <code>warn</code> of a failed <code>Load</code>. Not a security option. Must be exactly <code>true</code>. Turn it off while debugging."],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
+window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["Silent","boolean","","Leaves no trace in the console: errors from your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Must be exactly <code>true</code>. Turn it off while debugging."],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
 tab:[["Name","string","","Sidebar label. Also used in default flags.",1],["Icon","string","",'Image asset id, e.g. <code>"rbxassetid://123"</code>.'],["Loading","boolean","","Start in the loading state."],["LoadingText","string",'"Loading..."',"Message shown while loading."]],
 loading:[["Load(Function, Message)","method","","Starts loading, runs the function, stops when it ends."],["SetLoading(State, Message)","method","","Turns loading on or off by hand."],["IsLoading()","method","","Returns <code>true</code> while loading."]],
 notify:[["Title","string","window title","Toast heading."],["Text","string","","Message body."],["Duration","number","3","Seconds. A bar shows the time left."],["Type","string","",'<code>"Success"</code> or <code>"Error"</code>. Anything else uses the accent.']],
