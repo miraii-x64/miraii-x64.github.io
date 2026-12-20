@@ -365,6 +365,9 @@ Api.SetLoading(false)</pre></div>
       </ul>
       <div class="code"><pre>Window.Tab({ Name = "Main", Icon = getcustomasset("my-icons/home.png") })</pre></div>
       <div class="nt"><i data-lucide="triangle-alert" class="i"></i><p>Secure mode lowers what the interface exposes. It does not make a script undetectable, and it cannot cover what your own code does. Because errors are swallowed, build with it off and turn it on for release.</p></div>
+      <h2>Service references</h2>
+      <p>M-x64 never calls <code>game:GetService</code> directly. Every Roblox service it uses goes through one helper that returns a <code>cloneref</code> copy when the executor has it, and the normal reference when it does not. The <code>game</code> object itself is handled the same way. This is on by default and has no option.</p>
+      <div class="nt"><i data-lucide="info" class="i"></i><p>This only avoids simple checks, like a game hooking <code>GetService</code> or tracking a reference to a service. It does not hide anything from a determined anti-cheat.</p></div>
       <p>Keys and servers are covered in <a href="#key-system">Key system</a>.</p>
     </article>
 
