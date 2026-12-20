@@ -162,7 +162,7 @@ main{padding-top:28px}
       <h1>M-x64</h1>
       <p class="lead">A flat, square UI library for Roblox executors. One file, one call: window, tabs, elements, themes, config saving and a key system.</p>
       <h2>Install</h2>
-      <div class="code"><pre>local M = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/Src.lua", true))()</pre></div>
+      <div class="code"><pre>local Mx = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/Src.lua", true))()</pre></div>
       <div class="nt"><i data-lucide="monitor" class="i"></i><p>PC executors only for now. In Roblox Studio the library does nothing.</p></div>
       <p>New here? Read <a href="#why">Why M-x64</a> and <a href="#how">How it works</a>, then jump to <a href="#quick-start">Quick start</a>.</p>
     </article>
@@ -194,8 +194,8 @@ main{padding-top:28px}
       <p class="lead">The whole library is one call that builds a window, and a few methods that add to it.</p>
       <h2>Lifecycle</h2>
       <ol class="tl">
-        <li><b>Load</b>The <code>loadstring</code> line returns the module <code>M</code>.</li>
-        <li><b>Create</b><code>M.Create(Options)</code> builds the GUI in <code>gethui()</code>, or in PlayerGui if the executor has no such function. In Roblox Studio it returns an inert object instead.</li>
+        <li><b>Load</b>The <code>loadstring</code> line returns the module <code>Mx</code>.</li>
+        <li><b>Create</b><code>Mx.Create(Options)</code> builds the GUI in <code>gethui()</code>, or in PlayerGui if the executor has no such function. In Roblox Studio it returns an inert object instead.</li>
         <li><b>Splash and key</b>The splash plays. If you set <code>KeySystem</code>, the key screen checks the key with your source before anything else opens.</li>
         <li><b>Window</b>The window opens with its built-in Info tab (theme, show or hide key, version).</li>
         <li><b>Build</b>You call <code>Window.Tab</code>, then element methods on the tab. Each call returns a handle.</li>
@@ -205,11 +205,11 @@ main{padding-top:28px}
       <h2>Three levels</h2>
       <table class="tb">
         <tr><th>Level</th><th>You call</th><th>You get</th></tr>
-        <tr><td><b>Window</b></td><td><code>M.Create(Options)</code></td><td>Notify, Tab, OnClose, SetVisible, Destroy</td></tr>
+        <tr><td><b>Window</b></td><td><code>Mx.Create(Options)</code></td><td>Notify, Tab, OnClose, SetVisible, Destroy</td></tr>
         <tr><td><b>Tab</b></td><td><code>Window.Tab(Props)</code></td><td>Every element method, plus Load and Select</td></tr>
         <tr><td><b>Element</b></td><td><code>Tab.Toggle(Props)</code></td><td>A handle with Set and Get</td></tr>
       </table>
-      <div class="code"><pre>local Window = M.Create({ Title = "My Hub" })
+      <div class="code"><pre>local Window = Mx.Create({ Title = "My Hub" })
 local Tab = Window.Tab({ Name = "Main" })
 
 local God = Tab.Toggle({ Text = "God mode", Default = false, Callback = function(State)
@@ -230,9 +230,9 @@ print(God.Get())</pre></div>
     <article class="pg" id="p-quick-start" data-t="Quick start">
       <h1>Quick start</h1>
       <p class="lead">Create a window, add a tab, add elements. Each element takes one table of props.</p>
-      <div class="code"><pre>local M = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/Src.lua", true))()
+      <div class="code"><pre>local Mx = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/Src.lua", true))()
 
-local Window = M.Create({ Title = "My Hub", Config = true })
+local Window = Mx.Create({ Title = "My Hub", Config = true })
 local Tab = Window.Tab({ Name = "Main" })
 
 Tab.Toggle({
@@ -251,9 +251,9 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre></div
 
     <article class="pg" id="p-window" data-t="Window">
       <h1>Window</h1>
-      <p class="lead"><code>M.Create(Options)</code> opens the window and returns the <a href="#interface">interface</a>. All options are optional.</p>
+      <p class="lead"><code>Mx.Create(Options)</code> opens the window and returns the <a href="#interface">interface</a>. All options are optional.</p>
       <div class="pr" data-d="window"></div>
-      <div class="code"><pre>local Window = M.Create({
+      <div class="code"><pre>local Window = Mx.Create({
 	Title = "My Hub",
 	Subtitle = "v2",
 	Version = false,
@@ -263,7 +263,7 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre></div
       <p>The title bar shows the <b>Mx</b> mark, with the x in the accent color, then your <code>Title</code>, the version and the subtitle. The mark follows the theme.</p>
       <h2>Silent mode</h2>
       <p>Set <code>Silent = true</code> and the library leaves no trace in the console. It prints nothing itself, and errors thrown by your callbacks are swallowed instead of being printed.</p>
-      <div class="code"><pre>local Window = M.Create({ Title = "My Hub", Silent = true })</pre></div>
+      <div class="code"><pre>local Window = Mx.Create({ Title = "My Hub", Silent = true })</pre></div>
       <table class="tb">
         <tr><th>Where</th><th>Silent off</th><th>Silent on</th></tr>
         <tr><td>Element callbacks</td><td>An error is printed to the console.</td><td>Swallowed, no message and no traceback.</td></tr>
@@ -276,7 +276,7 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre></div
       <div class="nt"><i data-lucide="info" class="i"></i><p>A failing callback shows nothing while Silent is on. Turn it off when you debug. Silent only concerns the console: the window itself is hidden from the game by <code>gethui()</code>, not by this option.</p></div>
       <h2>Secure mode</h2>
       <p>Set <code>Secure = true</code> when you ship a build. It keeps the interface from referencing any Roblox asset that could be traced back to your menu, and it includes everything <code>Silent</code> does.</p>
-      <div class="code"><pre>local Window = M.Create({ Title = "My Hub", Secure = true })</pre></div>
+      <div class="code"><pre>local Window = Mx.Create({ Title = "My Hub", Secure = true })</pre></div>
       <ul>
         <li><b>No asset ids.</b> M-x64 draws everything with plain frames and text, and its font is a file that ships with the Roblox client. The only thing that can load an asset is a tab <code>Icon</code>.</li>
         <li><b>Icons.</b> With Secure on, an <code>Icon</code> that is a raw id (<code>rbxassetid://</code>, <code>rbxthumb://</code>, a web link) is dropped and the tab shows no icon. A local file is kept: cache the image yourself and pass what <code>getcustomasset</code> returns.</li>
@@ -322,20 +322,20 @@ Api.SetLoading(false)</pre></div>
       <p class="lead">M-x64 only draws the key screen. You bring the keys and the server. The window opens once a key is accepted.</p>
       <div class="cg">
         <div class="ct"><button class="on" type="button">Online list</button><button type="button">API</button><button type="button">Validate</button><button type="button">In script</button></div>
-        <div class="code on"><pre>M.Create({
+        <div class="code on"><pre>Mx.Create({
 	KeySystem = { Url = "https://my-server.com/keys.txt", Remember = true },
 })</pre></div>
-        <div class="code"><pre>M.Create({
+        <div class="code"><pre>Mx.Create({
 	KeySystem = { Url = "https://my-server.com/check?key={Key}", Timeout = 8 },
 })</pre></div>
-        <div class="code"><pre>M.Create({
+        <div class="code"><pre>Mx.Create({
 	KeySystem = {
 		Validate = function(Key)
 			return Key == "my-key"
 		end,
 	},
 })</pre></div>
-        <div class="code"><pre>M.Create({
+        <div class="code"><pre>Mx.Create({
 	KeySystem = { Keys = { "KEY-1", "KEY-2" } },
 })</pre></div>
       </div>
@@ -348,7 +348,7 @@ Api.SetLoading(false)</pre></div>
     <article class="pg" id="p-config" data-t="Config">
       <h1>Config</h1>
       <p class="lead">Set <code>Config = true</code> or a name to keep settings between runs.</p>
-      <div class="code"><pre>M.Create({ Config = "MyHub" })</pre></div>
+      <div class="code"><pre>Mx.Create({ Config = "MyHub" })</pre></div>
       <p>Saved to <code>M-x64/&lt;name&gt;.json</code> with the executor file functions. Restored on the next run, written every second when something changed, and once on close. <code>true</code> uses the PlaceId as the name.</p>
       <h2>Saved</h2>
       <ul><li>Toggles, sliders, textboxes, dropdowns, keybinds, color pickers</li><li>The theme and the window size</li></ul>
@@ -365,7 +365,7 @@ Api.SetLoading(false)</pre></div>
       </div>
       <p>Red Velvet is the default. Pass any key below to <code>Theme</code> as a <code>Color3</code>.</p>
       <div class="pr" data-d="colors"></div>
-      <div class="code"><pre>M.Create({
+      <div class="code"><pre>Mx.Create({
 	Theme = {
 		Accent = Color3.fromRGB(16, 128, 84),
 		Danger = Color3.fromRGB(32, 168, 112),
@@ -419,7 +419,7 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
 
     <article class="pg" id="p-interface" data-t="Interface">
       <h1>Interface</h1>
-      <p class="lead">What <code>M.Create</code> returns.</p>
+      <p class="lead">What <code>Mx.Create</code> returns.</p>
       <div class="pr" data-d="interface"></div>
       <p>Every saved element returns <code>Set</code> and <code>Get</code>. A tab also has <code>Select()</code>.</p>
     </article>
@@ -434,6 +434,7 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
         <li><b>Move.</b> Drag the title bar. The window follows the cursor smoothly and stays on screen.</li>
         <li><b>Resize.</b> Drag the bottom-right grip. Minimum 380 by 260.</li>
         <li><b>Close.</b> The red square asks for confirmation.</li>
+        <li><b>Names.</b> The window and its blur effect get a random name on every run, so other scripts cannot find them by name. Running the script again closes the previous window first.</li>
         <li><b>Secure.</b> <code>Secure = true</code> blocks raw asset ids on tab icons and turns on Silent. See <a href="#window">Secure mode</a>.</li>
         <li><b>Errors.</b> With <code>Silent = true</code>, errors in your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Your own <code>print</code> still shows. See <a href="#window">Silent mode</a>.</li>
         <li><b>Platform.</b> PC executors only.</li>
