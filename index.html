@@ -509,7 +509,7 @@ let cur,movePill=a=>{pill.style.transform=`translateY(${a.offsetTop}px)`;pill.st
 const close=()=>{side.classList.remove("on");sc.classList.remove("on")};
 const show=(id,h)=>{
 ids.includes(id)||(id="intro");
-if(cur!==id){pg.forEach(p=>p.classList.toggle("on",p.id==="p-"+id));ln.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);on&&movePill(a)});cur=id;scrollTo(0,0);document.title=$("#p-"+id).dataset.t+" - M-x64 docs";ic()}
+if(cur!==id){pg.forEach(p=>p.classList.toggle("on",p.id==="p-"+id));ln.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);on&&movePill(a)});cur=id;scrollTo(0,0);document.title=$("#p-"+id).dataset.t+" | M-x64";ic()}
 if(h){const e=document.getElementById(h);e&&e.scrollIntoView()}close()};
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 $("#mn").onclick=()=>{side.classList.toggle("on");sc.classList.toggle("on")};sc.onclick=close;
