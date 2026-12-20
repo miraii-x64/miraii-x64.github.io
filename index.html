@@ -1,6 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>M-x64 docs</title>
-<meta name="description" content="Documentation for M-x64, a UI library for Roblox written in Luau. Install, window, tabs, elements, loading states, notifications, key system, config saving, themes and API reference, with a script generator and Ctrl K search.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -11,6 +10,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 13.5px/1.7 var(--f);font-feature-settings:"cv11","ss03";font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .3s,color .3s}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(40% 40% at 85% 20%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 70%),radial-gradient(35% 35% at 10% 80%,color-mix(in srgb,var(--pu) 8%,transparent),transparent 70%)}
 body:before{content:"";position:fixed;inset:0 0 auto;height:380px;pointer-events:none;background:radial-gradient(60% 100% at 50% 0,color-mix(in srgb,var(--ac) 9%,transparent),transparent 70%)}
 a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s}
 a:hover{text-decoration-color:var(--ac)}
@@ -46,7 +46,7 @@ button{font:inherit;color:inherit}
 .side a:hover,.side a.on{color:var(--fg)}
 .side a .i{width:14px;height:14px}
 .side a.on .i{color:var(--ac)}
-.side a.on:after{content:"";position:absolute;right:10px;top:12px;width:4px;height:4px;border-radius:9px;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.side a.on:after{content:">";position:absolute;right:10px;top:0;font:500 11px/28px var(--m);color:var(--ac)}
 
 main{min-width:0;padding:38px 0 100px}
 .pg{display:none;max-width:640px}
@@ -56,9 +56,9 @@ h1{margin:0 0 8px;font:600 28px/1.15 var(--f);color:var(--fg);letter-spacing:-.0
 h2{margin:36px 0 10px;font:600 14.5px var(--f);color:var(--fg);letter-spacing:-.015em}
 h2:first-of-type{margin-top:0}
 p{margin:0 0 11px}
-ul{margin:0 0 14px;padding-left:17px}
-li{margin:4px 0}
-li::marker{color:var(--ln2)}
+ul{margin:0 0 14px;padding-left:16px;list-style:none}
+li{margin:4px 0;position:relative}
+ul>li:before{content:"-";position:absolute;left:-14px;color:var(--ac);font-family:var(--m)}
 b{color:var(--fg);font-weight:500}
 :not(pre)>code{font-size:11.5px;padding:2px 6px;background:var(--b3);border:1px solid var(--ln);border-radius:5px;color:var(--fg)}
 kbd{font-size:10.5px;padding:0 5px;line-height:17px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:5px;color:var(--tx);background:var(--b2)}
@@ -110,7 +110,7 @@ kbd{font-size:10.5px;padding:0 5px;line-height:17px;border:1px solid var(--ln2);
 
 .tl{margin:0 0 16px 7px;padding:0;list-style:none;border-left:1px solid var(--ln2)}
 .tl li{position:relative;margin:0;padding:0 0 14px 18px}
-.tl li:before{content:"";position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--ac)}
+.tl li:before{content:"-";position:absolute;left:-5px;top:0;width:9px;text-align:center;font:600 13px/20px var(--m);color:var(--ac);background:var(--bg)}
 .tl b{display:block}
 .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
 .gr div{padding:12px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--b2);font-size:13px}
@@ -131,6 +131,12 @@ kbd{font-size:10.5px;padding:0 5px;line-height:17px;border:1px solid var(--ln2);
 .pe{padding:24px;text-align:center;color:var(--mu)}
 .sc{display:none}
 
+.code,.pr,.acc,.gr div,.nt,.sb,.pb,.ct,.sw div{background:color-mix(in srgb,var(--b2) 55%,transparent)!important;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-color:color-mix(in srgb,var(--fg) 9%,transparent)!important;box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 8%,transparent) inset,0 10px 30px -14px rgba(0,0,0,.55)}
+.nt{background:color-mix(in srgb,var(--ac) 7%,transparent)!important}
+.pf{border-color:color-mix(in srgb,var(--fg) 7%,transparent)}
+.pal{background:color-mix(in srgb,#000 40%,transparent)}
+.bar{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.code,.pr,.acc,.gr div{border-radius:12px}
 @media(max-width:760px){
 .logo{width:auto}.logo small,.sb .kb{display:none}.sb{max-width:none}.mn{display:grid}
 .wrap{display:block}
@@ -144,7 +150,7 @@ main{padding-top:28px}
 
 <header class="bar">
   <button class="ib mn" id="mn" type="button" aria-label="Menu"><i data-lucide="menu" class="i"></i></button>
-  <a class="logo" href="#intro"><span class="mk" aria-hidden="true">M<i>x</i></span><span class="nm">M-x64</span> <small>0.20.4</small></a>
+  <a class="logo" href="#intro"><span class="mk" aria-hidden="true">M<i>x</i></span><span class="nm">M-x64</span> <small>0.21.0</small></a>
   <button class="sb" id="os" type="button" aria-label="Search"><i data-lucide="search" class="i"></i><span>Search</span><kbd class="kb" id="sk">Ctrl K</kbd></button>
   <a class="ib" href="https://github.com/miraii-x64/M-x64" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github" class="i"></i></a>
   <button class="ib" id="th" type="button" aria-label="Theme"><i data-lucide="sun-moon" class="i"></i></button>
@@ -156,21 +162,21 @@ main{padding-top:28px}
     <h6>Build</h6><a href="#window"><i data-lucide="app-window" class="i"></i>Window</a><a href="#tabs"><i data-lucide="panels-top-left" class="i"></i>Tabs</a><a href="#elements"><i data-lucide="blocks" class="i"></i>Elements</a><a href="#loading"><i data-lucide="loader" class="i"></i>Loading</a><a href="#notifications"><i data-lucide="bell" class="i"></i>Notifications</a>
     <h6>Customize</h6><a href="#themes"><i data-lucide="palette" class="i"></i>Themes</a><a href="#config"><i data-lucide="save" class="i"></i>Config</a>
     <h6>Protect</h6><a href="#key-system"><i data-lucide="key-round" class="i"></i>Key system</a><a href="#security"><i data-lucide="shield-check" class="i"></i>Security</a>
-    <h6>Reference</h6><a href="#interface"><i data-lucide="braces" class="i"></i>Interface</a><a href="#behavior"><i data-lucide="info" class="i"></i>Behavior</a>
+    <h6>Reference</h6><a href="#interface"><i data-lucide="braces" class="i"></i>Interface</a><a href="#behavior"><i data-lucide="info" class="i"></i>Behavior</a><a href="#compat"><i data-lucide="plug" class="i"></i>Compatibility</a>
   </nav></aside>
   <main>
     <article class="pg" id="p-intro" data-t="Introduction">
       <h1>M-x64</h1>
-      <p class="lead">A flat, square UI library for Roblox executors. One file, one call: window, tabs, elements, themes, config saving and a key system.</p>
+      <p class="lead">A flat, square UI library for Roblox scripts, made to run from an executor. One file, one call: window, tabs, elements, themes, config saving and a key system.</p>
       <h2>Install</h2>
       <div class="code"><pre>local Mx = loadstring(game:HttpGet("https://raw.githubusercontent.com/miraii-x64/M-x64/refs/heads/main/Src.lua", true))()</pre></div>
-      <div class="nt"><i data-lucide="monitor" class="i"></i><p>PC executors only for now. In Roblox Studio the library does nothing.</p></div>
+      <div class="nt"><i data-lucide="monitor" class="i"></i><p>Made for scripts run with a PC executor. It is not a library for building games in Roblox Studio.</p></div>
       <p>New here? Read <a href="#why">Why M-x64</a> and <a href="#how">How it works</a>, then jump to <a href="#quick-start">Quick start</a>.</p>
     </article>
 
     <article class="pg" id="p-why" data-t="Why M-x64">
       <h1>Why M-x64</h1>
-      <p class="lead">A small UI library that covers what a script hub needs, with one predictable way to write everything.</p>
+      <p class="lead">A small UI library that covers what a Roblox script needs for its menu, with one predictable way to write everything.</p>
       <div class="gr">
         <div><b><i data-lucide="file" class="i"></i>One file</b>One <code>loadstring</code> line. No dependencies, no folder to host, nothing to keep in sync.</div>
         <div><b><i data-lucide="table-properties" class="i"></i>One pattern</b>Every method takes a single props table. Once you know one element, you know them all.</div>
@@ -178,12 +184,12 @@ main{padding-top:28px}
         <div><b><i data-lucide="save" class="i"></i>Saving in one option</b><code>Config = true</code> keeps toggles, sliders, textboxes, dropdowns, keybinds, colors, theme and window size.</div>
         <div><b><i data-lucide="palette" class="i"></i>Live themes</b>Three presets, a color picker per color, and your own colors at startup. Changes repaint the whole window at once.</div>
         <div><b><i data-lucide="loader" class="i"></i>Loading states</b>A tab can show a skeleton while your data loads, and blocks clicks until it is ready.</div>
-        <div><b><i data-lucide="shield-check" class="i"></i>Safe defaults</b>Inert in Roblox Studio, parented to <code>gethui()</code> when it exists, a <code>Silent</code> option, and clean teardown with <code>Destroy</code>.</div>
+        <div><b><i data-lucide="shield-check" class="i"></i>Safe defaults</b>Parented to <code>gethui()</code> when it exists, a <code>Silent</code> option, and clean teardown with <code>Destroy</code>.</div>
         <div><b><i data-lucide="square" class="i"></i>Flat and compact</b>A square, flat window that you can resize, search and rebind, without extra setup.</div>
       </div>
       <h2>When it is not the right fit</h2>
       <ul>
-        <li>You need mobile or touch support. M-x64 targets PC executors for now.</li>
+        <li>You need mobile or touch support. M-x64 is made for PC executors for now.</li>
         <li>You need a server. M-x64 draws the key screen only; keys, accounts and limits are yours to run.</li>
         <li>Your executor has no file functions. Everything works except config saving.</li>
         <li>The library is in beta, so the API may still change between versions.</li>
@@ -196,7 +202,7 @@ main{padding-top:28px}
       <h2>Lifecycle</h2>
       <ol class="tl">
         <li><b>Load</b>The <code>loadstring</code> line returns the module <code>Mx</code>.</li>
-        <li><b>Create</b><code>Mx.Create(Options)</code> builds the GUI in <code>gethui()</code>, or in PlayerGui if the executor has no such function. In Roblox Studio it returns an inert object instead.</li>
+        <li><b>Create</b><code>Mx.Create(Options)</code> builds the GUI in <code>gethui()</code>, or in PlayerGui if the executor has no such function.</li>
         <li><b>Splash and key</b>The splash plays. If you set <code>KeySystem</code>, the key screen checks the key with your source before anything else opens.</li>
         <li><b>Window</b>The window opens with its built-in Info tab (theme, show or hide key, version).</li>
         <li><b>Build</b>You call <code>Window.Tab</code>, then element methods on the tab. Each call returns a handle.</li>
@@ -226,6 +232,20 @@ print(God.Get())</pre></div>
         <li><b>One theme table.</b> Every color comes from it, so a theme change repaints everything live.</li>
         <li><b>You own the server.</b> The key screen asks, your list, API or function answers.</li>
       </ul>
+    </article>
+
+    <article class="pg" id="p-compat" data-t="Compatibility">
+      <h1>Compatibility</h1>
+      <p class="lead">M-x64 targets PC executors. It uses a few executor functions and works around the ones that are missing.</p>
+      <table class="tb">
+        <tr><th>Function</th><th>Used for</th><th>If missing</th></tr>
+        <tr><td><code>gethui</code></td><td>The container of the window.</td><td>PlayerGui is used.</td></tr>
+        <tr><td><code>cloneref</code></td><td>Holding service references.</td><td>The plain services are used.</td></tr>
+        <tr><td><code>getgenv</code></td><td>Closing a previous window when the script runs again.</td><td><code>_G</code> is used.</td></tr>
+        <tr><td><code>writefile</code>, <code>readfile</code>, <code>isfile</code>, <code>makefolder</code>, <code>isfolder</code></td><td>Config saving and <code>Remember</code>.</td><td>Saving is skipped, everything else works.</td></tr>
+        <tr><td><code>game:HttpGet</code></td><td>The key system <code>Url</code>.</td><td>The online key check fails.</td></tr>
+      </table>
+      <p>Mobile is not supported for now.</p>
     </article>
 
     <article class="pg" id="p-quick-start" data-t="Quick start">
@@ -291,7 +311,7 @@ Api.SetLoading(false)</pre></div>
 
     <article class="pg" id="p-notifications" data-t="Notifications">
       <h1>Notifications</h1>
-      <p class="lead">Toasts grow to fit their text and close on their own.</p>
+      <p class="lead">Toasts grow to fit their text and close on their own. Click one to dismiss it. At most 4 show at once, and the oldest closes first.</p>
       <div class="code"><pre>Window.Notify({ Title = "Saved", Text = "Config written", Duration = 3, Type = "Success" })</pre></div>
       <div class="pr" data-d="notify"></div>
     </article>
@@ -365,9 +385,6 @@ Api.SetLoading(false)</pre></div>
       </ul>
       <div class="code"><pre>Window.Tab({ Name = "Main", Icon = getcustomasset("my-icons/home.png") })</pre></div>
       <div class="nt"><i data-lucide="triangle-alert" class="i"></i><p>Secure mode lowers what the interface exposes. It does not make a script undetectable, and it cannot cover what your own code does. Because errors are swallowed, build with it off and turn it on for release.</p></div>
-      <h2>Service references</h2>
-      <p>M-x64 never calls <code>game:GetService</code> directly. Every Roblox service it uses goes through one helper that returns a <code>cloneref</code> copy when the executor has it, and the normal reference when it does not. The <code>game</code> object itself is handled the same way. This is on by default and has no option.</p>
-      <div class="nt"><i data-lucide="info" class="i"></i><p>This only avoids simple checks, like a game hooking <code>GetService</code> or tracking a reference to a service. It does not hide anything from a determined anti-cheat.</p></div>
       <p>Keys and servers are covered in <a href="#key-system">Key system</a>.</p>
     </article>
 
@@ -387,20 +404,33 @@ Api.SetLoading(false)</pre></div>
 		Danger = Color3.fromRGB(32, 168, 112),
 	},
 })</pre></div>
+      <h2>Share a theme</h2>
+      <p><code>ExportTheme()</code> returns the theme as one line of text. Paste it into <code>ImportTheme</code> to restore it.</p>
+      <div class="code"><pre>local Text = Window.ExportTheme()
+
+Window.ImportTheme(Text)</pre></div>
     </article>
 
     <article class="pg" id="p-elements" data-t="Elements">
       <h1>Elements</h1>
       <p class="lead">Called on a tab: <code>Tab.Toggle({ ... })</code>.</p>
+      <h2>Conventions</h2>
+      <p>Props are written in PascalCase. The same names mean the same thing on every element: <code>Text</code> is the label, <code>Default</code> the start value, <code>Callback</code> the function called on change, <code>Flag</code> and <code>Save</code> control saving. Every element handle has <code>Set</code> and <code>Get</code> when it holds a value.</p>
+      <div class="pr" data-d="common"></div>
+      <div class="code"><pre>local Fly = Tab.Toggle({ Text = "Fly", Tooltip = "Hold space to rise", Disabled = true })
+
+Fly.SetDisabled(false)</pre></div>
       <h2>Section</h2>
       <div class="pr" data-d="section"></div>
       <p>Returns <code>Set</code>, <code>Get</code>, <code>SetOpen</code>. <code>Tab.Divider()</code> adds a thin rule.</p>
       <h2>Label</h2>
+      <div class="pr" data-d="label"></div>
       <p>Muted wrapped text. Returns <code>Set</code> and <code>Get</code>.</p>
       <h2>Button</h2>
       <div class="pr" data-d="button"></div>
       <p><code>ConfirmButton</code> asks "Click again to confirm" before it runs. Same props, no <code>Description</code>.</p>
       <h2>Toggle</h2>
+      <div class="pr" data-d="toggle"></div>
       <div class="code"><pre>local God = Tab.Toggle({ Text = "God mode", Default = false, Callback = function(State) end })
 
 God.Set(true)
@@ -409,6 +439,7 @@ print(God.Get())</pre></div>
       <div class="pr" data-d="slider"></div>
       <p>Drag the bar, or click the number and type one. The handle glides to the cursor and the value snaps to <code>Step</code>. Returns <code>Set</code> and <code>Get</code>.</p>
       <h2>Dropdown</h2>
+      <div class="pr" data-d="dropdown"></div>
       <div class="code"><pre>local Mode = Tab.Dropdown({
 	Text = "Mode",
 	Options = { "Legit", "Rage", "Off" },
@@ -425,9 +456,11 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
       <div class="pr" data-d="keybind"></div>
       <p>Click to rebind, right-click to unbind. Typing in chat never triggers a bind.</p>
       <h2>Progress</h2>
-      <p><code>Text</code> and <code>Default</code> (0 to 100). Returns <code>Set</code> and <code>Get</code>.</p>
+      <div class="pr" data-d="progress"></div>
+      <p>Returns <code>Set</code> and <code>Get</code>.</p>
       <h2>ColorPicker</h2>
-      <p>Swatch, hex field and R, G, B sliders. Props: <code>Text</code>, <code>Default</code> (<code>Color3</code>), <code>Callback</code>.</p>
+      <div class="pr" data-d="colorpicker"></div>
+      <p>Swatch, hex field and R, G, B sliders.</p>
       <h2>Flag and Save</h2>
       <p>Accepted by Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker.</p>
       <div class="pr" data-d="flag"></div>
@@ -444,7 +477,7 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
       <h1>Behavior</h1>
       <p class="lead">How the library acts at runtime.</p>
       <ul>
-        <li><b>Studio.</b> Does nothing and returns an inert object, so scripts do not error.</li>
+        
         <li><b>Parent.</b> <code>gethui()</code> when available, otherwise PlayerGui.</li>
         <li><b>Toggle key.</b> <kbd>Right Shift</kbd>. Rebind it in the Info tab.</li>
         <li><b>Move.</b> Drag the title bar. The window follows the cursor smoothly and stays on screen.</li>
@@ -455,15 +488,28 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
         <li><b>Errors.</b> With <code>Silent = true</code>, errors in your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Your own <code>print</code> still shows. See <a href="#security">Silent mode</a>.</li>
         <li><b>Platform.</b> PC executors only.</li>
       </ul>
+      <h2>Shortcuts</h2>
+      <table class="tb">
+        <tr><th>Input</th><th>Action</th></tr>
+        <tr><td><kbd>Right Shift</kbd></td><td>Show or hide the window. Rebind it in the Info tab.</td></tr>
+        <tr><td><kbd>Ctrl</kbd> <kbd>F</kbd></td><td>Focus the sidebar search.</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Close an open dropdown.</td></tr>
+        <tr><td>Right-click a keybind</td><td>Unbind it.</td></tr>
+        <tr><td>Drag the title bar</td><td>Move the window.</td></tr>
+        <tr><td>Drag the bottom-right grip</td><td>Resize the window.</td></tr>
+        <tr><td>Minimize square</td><td>Collapse the window to its title bar.</td></tr>
+      </table>
       <h2>FAQ</h2>
       <div class="acc">
-        <details><summary>Nothing shows in Studio<i data-lucide="chevron-down" class="i"></i></summary><p>On purpose. Run the script in an executor.</p></details>
+        <details><summary>Nothing shows<i data-lucide="chevron-down" class="i"></i></summary><p>Run the script with a PC executor while you are in a game. M-x64 is not made for Roblox Studio.</p></details>
         <details><summary>Settings are not saved<i data-lucide="chevron-down" class="i"></i></summary><p>Set <code>Config</code>. The executor needs <code>writefile</code>, <code>readfile</code>, <code>isfile</code>, <code>makefolder</code> and <code>isfolder</code>.</p></details>
         <details><summary>My key is rejected<i data-lucide="chevron-down" class="i"></i></summary><p>With <code>Url</code>, open the link in a browser and check the answer format. Raise <code>Timeout</code> for a slow server. Errors in <code>Validate</code> count as invalid.</p></details>
         <details><summary>My callback does nothing and shows no error<i data-lucide="chevron-down" class="i"></i></summary><p>Check <code>Silent</code>. When it is <code>true</code>, errors inside your callbacks are swallowed. Remove it while you debug.</p></details>
+        <details><summary>HttpGet fails or is blocked<i data-lucide="chevron-down" class="i"></i></summary><p>Some executors block certain hosts. Open the link in a browser, then try it again. A key check that cannot reach its <code>Url</code> within <code>Timeout</code> fails.</p></details>
+        <details><summary>The window opened twice<i data-lucide="chevron-down" class="i"></i></summary><p>It cannot. Running the script again closes the previous window first.</p></details>
         <details><summary>How do I hide the window?<i data-lucide="chevron-down" class="i"></i></summary><p>Press <kbd>Right Shift</kbd> or call <code>Window.SetVisible(false)</code>.</p></details>
       </div>
-      <p class="lead">M-x64 0.20.4, beta. The API may change.</p>
+      <p class="lead">M-x64 0.21.0, beta. The API may change.</p>
     </article>
   </main>
 </div>
@@ -480,7 +526,7 @@ $("#th").onclick=()=>{const n=R.dataset.theme==="light"?"dark":"light";R.dataset
 /Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)&&($("#sk").textContent="\u2318 K");
 
 const D={
-window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["Silent","boolean","","Leaves no trace in the console: errors from your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Must be exactly <code>true</code>. Turn it off while debugging."],["Secure","boolean","","Secure mode. Blocks tab icons that use a raw asset id and turns on <code>Silent</code>. See <a href=\"#security\">Secure mode</a>."],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
+window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["Animations","boolean","true","<code>false</code> makes every animation instant."],["Silent","boolean","","Leaves no trace in the console: errors from your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Must be exactly <code>true</code>. Turn it off while debugging."],["Secure","boolean","","Secure mode. Blocks tab icons that use a raw asset id and turns on <code>Silent</code>. See <a href=\"#security\">Secure mode</a>."],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
 tab:[["Name","string","","Sidebar label. Also used in default flags.",1],["Icon","string","",'Image asset id, e.g. <code>"rbxassetid://123"</code>.'],["Loading","boolean","","Start in the loading state."],["LoadingText","string",'"Loading..."',"Message shown while loading."]],
 loading:[["Load(Function, Message)","method","","Starts loading, runs the function, stops when it ends."],["SetLoading(State, Message)","method","","Turns loading on or off by hand."],["IsLoading()","method","","Returns <code>true</code> while loading."]],
 notify:[["Title","string","window title","Toast heading."],["Text","string","","Message body."],["Duration","number","3","Seconds. A bar shows the time left."],["Type","string","",'<code>"Success"</code> or <code>"Error"</code>. Anything else uses the accent.']],
@@ -491,8 +537,14 @@ button:[["Text","string","","Label.",1],["Description","string","","Optional sec
 slider:[["Text","string","","Label.",1],["Min","number","0","Lowest value."],["Max","number","100","Highest value."],["Default","number","","Start value."],["Step","number","1","Increment."],["Callback","function","","Receives the value."]],
 textbox:[["Text","string","","Label.",1],["Placeholder","string","","Hint when empty."],["Default","string","","Start text."],["Callback","function","","Receives the text."]],
 keybind:[["Text","string","","Label.",1],["Default","Enum.KeyCode","","Start key."],["Callback","function","","Runs when the key is pressed."]],
+common:[["Disabled","boolean","false","Dims the element and blocks input. Change it later with <code>SetDisabled(State)</code>."],["Tooltip","string","","A small tip that follows the cursor while you hover the element."]],
+label:[["Text","string","","The text.",1]],
+toggle:[["Text","string","","Label.",1],["Default","boolean","false","Start state."],["Callback","function","","Receives the new state."]],
+dropdown:[["Text","string","","Label.",1],["Options","{string}","","The choices."],["Default","string | {string}","","Start choice. A table of choices when <code>Multi</code> is on."],["Multi","boolean","false","Allow several choices."],["Callback","function","","Receives the value."]],
+progress:[["Text","string","","Label.",1],["Default","number","0","Start value, 0 to 100."]],
+colorpicker:[["Text","string","","Label.",1],["Default","Color3","","Start color."],["Callback","function","","Receives the color."]],
 flag:[["Flag","string",'"TabName/Text"',"Name of the saved value."],["Save","boolean","true","<code>false</code> keeps it out of the config."]],
-interface:[["Tab(Props)","method","",'Adds a tab. See <a href="#tabs">Tabs</a>.'],["Notify(Props)","method","",'Shows a toast. See <a href="#notifications">Notifications</a>.'],["OnClose(Callback)","method","","Runs on close. Runs at once if already closed."],["SetVisible(Boolean)","method","","Shows or hides the window."],["Destroy()","method","","Closes the window and cleans up."],["Screen","ScreenGui","","The GUI instance."],["Version","string","","Library version."],["Section, Label, Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind, Progress, ColorPicker, Divider","methods","","Shortcuts that add to the Main tab."]]};
+interface:[["Tab(Props)","method","",'Adds a tab. See <a href="#tabs">Tabs</a>.'],["Notify(Props)","method","",'Shows a toast. See <a href="#notifications">Notifications</a>.'],["OnClose(Callback)","method","","Runs on close. Runs at once if already closed."],["SetVisible(Boolean)","method","","Shows or hides the window."],["Destroy()","method","","Closes the window and cleans up."],["Group(Name)","method","","Adds a small heading in the sidebar. Call it before the tabs it groups."],["ExportTheme()","method","","Returns the current theme as a text you can save or share."],["ImportTheme(String)","method","","Applies a theme text from <code>ExportTheme</code>. Returns <code>true</code> if it read at least one color."],["Screen","ScreenGui","","The GUI instance."],["Version","string","","Library version."],["Section, Label, Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind, Progress, ColorPicker, Divider","methods","","Shortcuts that add to the Main tab."]]};
 const tc=t=>({string:"s",number:"n",boolean:"b",true:"b",false:"b",nil:"b","function":"f",table:"t"})[t]||(/^\{/.test(t)?"t":"o");
 const tags=t=>t.split(" | ").map(x=>`<span class="tg t-${tc(x)}">#${x.replace(/</g,"&lt;")}</span>`).join("");
 const vc=v=>/^"/.test(v)?"s":/^\d/.test(v)?"n":/^(true|false|nil)$/.test(v)?"b":"";
@@ -537,5 +589,4 @@ addEventListener("resize",()=>{const a=$("#nv a.on");a&&movePill(a)});
 ic();show(location.hash.slice(1));
 })();
 </script>
-
 </body></html>
