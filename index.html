@@ -274,6 +274,16 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre></div
       </table>
       <p>Element callbacks are the ones of Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker. The option only counts when it is exactly <code>true</code>.</p>
       <div class="nt"><i data-lucide="info" class="i"></i><p>A failing callback shows nothing while Silent is on. Turn it off when you debug. Silent only concerns the console: the window itself is hidden from the game by <code>gethui()</code>, not by this option.</p></div>
+      <h2>Secure mode</h2>
+      <p>Set <code>Secure = true</code> when you ship a build. It keeps the interface from referencing any Roblox asset that could be traced back to your menu, and it includes everything <code>Silent</code> does.</p>
+      <div class="code"><pre>local Window = M.Create({ Title = "My Hub", Secure = true })</pre></div>
+      <ul>
+        <li><b>No asset ids.</b> M-x64 draws everything with plain frames and text, and its font is a file that ships with the Roblox client. The only thing that can load an asset is a tab <code>Icon</code>.</li>
+        <li><b>Icons.</b> With Secure on, an <code>Icon</code> that is a raw id (<code>rbxassetid://</code>, <code>rbxthumb://</code>, a web link) is dropped and the tab shows no icon. A local file is kept: cache the image yourself and pass what <code>getcustomasset</code> returns.</li>
+        <li><b>Quiet.</b> Secure turns <code>Silent</code> on, so the library prints nothing and callback errors are swallowed.</li>
+      </ul>
+      <div class="code"><pre>Window.Tab({ Name = "Main", Icon = getcustomasset("my-icons/home.png") })</pre></div>
+      <div class="nt"><i data-lucide="triangle-alert" class="i"></i><p>Secure mode lowers what the interface exposes. It does not make a script undetectable, and it cannot cover what your own code does. Because errors are swallowed, build with it off and turn it on for release.</p></div>
     </article>
 
     <article class="pg" id="p-tabs" data-t="Tabs">
@@ -424,6 +434,7 @@ Mode.SetOptions({ "A", "B", "C" })</pre></div>
         <li><b>Move.</b> Drag the title bar. The window follows the cursor smoothly and stays on screen.</li>
         <li><b>Resize.</b> Drag the bottom-right grip. Minimum 380 by 260.</li>
         <li><b>Close.</b> The red square asks for confirmation.</li>
+        <li><b>Secure.</b> <code>Secure = true</code> blocks raw asset ids on tab icons and turns on Silent. See <a href="#window">Secure mode</a>.</li>
         <li><b>Errors.</b> With <code>Silent = true</code>, errors in your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Your own <code>print</code> still shows. See <a href="#window">Silent mode</a>.</li>
         <li><b>Platform.</b> PC executors only.</li>
       </ul>
@@ -452,7 +463,7 @@ $("#th").onclick=()=>{const n=R.dataset.theme==="light"?"dark":"light";R.dataset
 /Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)&&($("#sk").textContent="\u2318 K");
 
 const D={
-window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["Silent","boolean","","Leaves no trace in the console: errors from your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Must be exactly <code>true</code>. Turn it off while debugging."],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
+window:[["Title","string",'"M-x64"',"Name in the title bar."],["Subtitle","string | false",'"BETA"',"Tag next to the title. <code>false</code> hides it."],["Version","string | false","library version","Version label. <code>false</code> hides it."],["Theme","table","",'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],["Config","true | string","","Turns on config saving. <code>true</code> uses the PlaceId as file name."],["KeySystem","table","",'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],["Silent","boolean","","Leaves no trace in the console: errors from your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Must be exactly <code>true</code>. Turn it off while debugging."],["Secure","boolean","","Secure mode. Blocks tab icons that use a raw asset id and turns on <code>Silent</code>. See <a href=\"#window\">Secure mode</a>."],["LatestVersion","string","","If it differs from the library version, the Info tab shows an update notice."]],
 tab:[["Name","string","","Sidebar label. Also used in default flags.",1],["Icon","string","",'Image asset id, e.g. <code>"rbxassetid://123"</code>.'],["Loading","boolean","","Start in the loading state."],["LoadingText","string",'"Loading..."',"Message shown while loading."]],
 loading:[["Load(Function, Message)","method","","Starts loading, runs the function, stops when it ends."],["SetLoading(State, Message)","method","","Turns loading on or off by hand."],["IsLoading()","method","","Returns <code>true</code> while loading."]],
 notify:[["Title","string","window title","Toast heading."],["Text","string","","Message body."],["Duration","number","3","Seconds. A bar shows the time left."],["Type","string","",'<code>"Success"</code> or <code>"Error"</code>. Anything else uses the accent.']],
