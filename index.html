@@ -21,7 +21,7 @@ button{font:inherit;color:inherit}
 ::selection{background:color-mix(in srgb,var(--ac) 28%,transparent)}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--ln2);border-radius:9px;border:2px solid transparent;background-clip:content-box}
 
-.bar{position:sticky;top:0;z-index:20;height:48px;display:flex;align-items:center;gap:10px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--ln)}
+.bar{position:sticky;top:10px;z-index:20;height:48px;width:min(908px,calc(100% - 24px));margin:10px auto 0;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--ln2);border-radius:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.04) inset}
 .logo{display:flex;align-items:center;gap:9px;width:184px;color:var(--fg);text-decoration:none;font-weight:600;letter-spacing:-.015em;font-size:14px}
 .mk{font:700 17px/1 var(--f);letter-spacing:-.04em;color:var(--fg)}
 .mk i{font-style:normal;color:var(--ac);text-shadow:0 0 14px color-mix(in srgb,var(--ac) 60%,transparent)}
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 .mn{display:none}
 
 .wrap{position:relative;max-width:940px;margin:0 auto;display:grid;grid-template-columns:184px minmax(0,1fr);padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));gap:56px}
-.side{position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;padding:26px 0;scrollbar-width:none}
+.side{position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;padding:26px 0;scrollbar-width:none}
 .nv{position:relative}
 .pill{position:absolute;left:0;right:0;top:0;height:28px;border-radius:8px;background:var(--b3);box-shadow:0 0 0 1px var(--ln) inset;opacity:0;transition:transform .22s var(--ease),opacity .15s}
 .side h6{margin:20px 0 5px 9px;font:500 10.5px var(--f);letter-spacing:.07em;text-transform:uppercase;color:var(--mu);position:relative;opacity:.8}
