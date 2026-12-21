@@ -34,37 +34,16 @@
             --ease: cubic-bezier(.22, .8, .2, 1);
             --f: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
             --m: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-            color-scheme: dark;
-        }
-
-        :root[data-theme=light] {
-            --bg: #f7f7f8;
-            --b2: #fff;
-            --b3: #eeeef0;
-            --ln: #e5e5e8;
-            --ln2: #d2d2d7;
-            --fg: #121212;
-            --tx: #4c4c4c;
-            --mu: #8a8a8a;
-            --ac: #c42848;
-            --k: #c42848;
-            --s: #3d7a2c;
-            --n: #96610f;
-            --c: #a8a8a8;
-            --fn: #2c62b3;
-            --pu: #7048c4;
-            --te: #1c7c76;
-            --bl: #2c62b3;
-            color-scheme: light;
+            color-scheme: dark
         }
 
         * {
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         html {
             scroll-behavior: smooth;
-            scrollbar-gutter: stable;
+            scrollbar-gutter: stable
         }
 
         body {
@@ -75,7 +54,7 @@
             font: 400 13.5px/1.7 var(--f);
             font-variant-numeric: tabular-nums;
             -webkit-font-smoothing: antialiased;
-            transition: background .4s, color .4s;
+            transition: background .4s, color .4s
         }
 
         a {
@@ -83,51 +62,51 @@
             text-decoration: underline;
             text-decoration-color: var(--ln2);
             text-underline-offset: 3px;
-            transition: text-decoration-color .25s;
+            transition: text-decoration-color .25s
         }
 
         a:hover {
-            text-decoration-color: var(--ac);
+            text-decoration-color: var(--ac)
         }
 
         code,
         pre,
         kbd {
-            font-family: var(--m);
+            font-family: var(--m)
         }
 
         button {
             font: inherit;
-            color: inherit;
+            color: inherit
         }
 
         .i {
             width: 15px;
             height: 15px;
             stroke-width: 1.75;
-            flex: none;
+            flex: none
         }
 
         :focus-visible {
             outline: 2px solid color-mix(in srgb, var(--ac) 70%, transparent);
             outline-offset: 2px;
-            border-radius: 6px;
+            border-radius: 6px
         }
 
         ::selection {
-            background: color-mix(in srgb, var(--ac) 28%, transparent);
+            background: color-mix(in srgb, var(--ac) 28%, transparent)
         }
 
         ::-webkit-scrollbar {
             width: 8px;
-            height: 8px;
+            height: 8px
         }
 
         ::-webkit-scrollbar-thumb {
             background: var(--ln2);
             border-radius: 9px;
             border: 2px solid transparent;
-            background-clip: content-box;
+            background-clip: content-box
         }
 
         .bar {
@@ -146,7 +125,7 @@
             -webkit-backdrop-filter: blur(18px) saturate(1.5);
             border: 1px solid var(--ln2);
             border-radius: 14px;
-            box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .55);
+            box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .55)
         }
 
         .logo {
@@ -158,17 +137,17 @@
             text-decoration: none;
             font-weight: 600;
             letter-spacing: -.015em;
-            font-size: 14px;
+            font-size: 14px
         }
 
         .mk {
             font: 700 17px/1 var(--f);
-            letter-spacing: -.04em;
+            letter-spacing: -.04em
         }
 
         .mk i {
             font-style: normal;
-            color: var(--ac);
+            color: var(--ac)
         }
 
         .logo:after {
@@ -176,11 +155,11 @@
             order: 1;
             width: 1px;
             height: 14px;
-            background: var(--ln2);
+            background: var(--ln2)
         }
 
         .logo .nm {
-            order: 2;
+            order: 2
         }
 
         .logo small {
@@ -189,7 +168,7 @@
             color: var(--mu);
             padding: 1px 6px;
             border: 1px solid var(--ln);
-            border-radius: 99px;
+            border-radius: 99px
         }
 
         .sb {
@@ -203,16 +182,16 @@
             padding: 0 6px 0 11px;
             color: var(--mu);
             cursor: pointer;
-            transition: border-color .25s, background .25s;
+            transition: border-color .25s, background .25s
         }
 
         .sb:hover {
-            background: var(--b3);
+            background: var(--b3)
         }
 
         .sb span {
             flex: 1;
-            text-align: left;
+            text-align: left
         }
 
         .kb,
@@ -224,14 +203,14 @@
             border-radius: 5px;
             padding: 0 5px;
             line-height: 16px;
-            background: var(--bg);
+            background: var(--bg)
         }
 
         kbd {
             font-size: 10.5px;
             line-height: 17px;
             color: var(--tx);
-            background: var(--b2);
+            background: var(--b2)
         }
 
         .ib {
@@ -244,16 +223,16 @@
             color: var(--mu);
             border-radius: 8px;
             cursor: pointer;
-            transition: background .25s, color .25s;
+            transition: background .25s, color .25s
         }
 
         .ib:hover {
             background: var(--b3);
-            color: var(--fg);
+            color: var(--fg)
         }
 
         .mn {
-            display: none;
+            display: none
         }
 
         .wrap {
@@ -262,7 +241,7 @@
             display: grid;
             grid-template-columns: 184px minmax(0, 1fr);
             gap: 56px;
-            padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+            padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left))
         }
 
         .side {
@@ -271,11 +250,11 @@
             height: calc(100vh - 68px);
             overflow-y: auto;
             padding: 26px 0;
-            scrollbar-width: none;
+            scrollbar-width: none
         }
 
         .nv {
-            position: relative;
+            position: relative
         }
 
         .pill {
@@ -288,7 +267,7 @@
             background: var(--b3);
             box-shadow: 0 0 0 1px var(--ln) inset;
             opacity: 0;
-            transition: transform .35s var(--ease), opacity .2s;
+            transition: transform .35s var(--ease), opacity .2s
         }
 
         .side h6 {
@@ -298,11 +277,11 @@
             text-transform: uppercase;
             color: var(--mu);
             position: relative;
-            opacity: .8;
+            opacity: .8
         }
 
         .side h6:first-of-type {
-            margin-top: 0;
+            margin-top: 0
         }
 
         .side a {
@@ -315,43 +294,43 @@
             color: var(--mu);
             text-decoration: none;
             border-radius: 8px;
-            transition: color .25s;
+            transition: color .25s
         }
 
         .side a:hover,
         .side a.on {
-            color: var(--fg);
+            color: var(--fg)
         }
 
         .side a .i {
             width: 14px;
             height: 14px;
-            transition: color .25s;
+            transition: color .25s
         }
 
         .side a.on .i {
-            color: var(--ac);
+            color: var(--ac)
         }
 
         main {
             min-width: 0;
-            padding: 38px 0 100px;
+            padding: 38px 0 100px
         }
 
         .pg {
             display: none;
-            max-width: 640px;
+            max-width: 640px
         }
 
         .pg.on {
             display: block;
-            animation: in .45s var(--ease);
+            animation: in .45s var(--ease)
         }
 
         @keyframes in {
             from {
                 opacity: 0;
-                transform: translateY(8px);
+                transform: translateY(8px)
             }
         }
 
@@ -359,7 +338,7 @@
             margin: 0 0 8px;
             font: 600 28px/1.15 var(--f);
             letter-spacing: -.03em;
-            color: var(--fg);
+            color: var(--fg)
         }
 
         .lead {
@@ -368,33 +347,33 @@
             opacity: .8;
             font-size: 14.5px;
             line-height: 1.6;
-            max-width: 56ch;
+            max-width: 56ch
         }
 
         h2 {
             margin: 36px 0 10px;
             font: 600 14.5px var(--f);
             color: var(--fg);
-            letter-spacing: -.015em;
+            letter-spacing: -.015em
         }
 
         h2:first-of-type {
-            margin-top: 0;
+            margin-top: 0
         }
 
         p {
-            margin: 0 0 11px;
+            margin: 0 0 11px
         }
 
         ul {
             margin: 0 0 14px;
             padding-left: 16px;
-            list-style: none;
+            list-style: none
         }
 
         li {
             margin: 4px 0;
-            position: relative;
+            position: relative
         }
 
         ul>li:before {
@@ -405,12 +384,12 @@
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            background: var(--ac);
+            background: var(--ac)
         }
 
         b {
             color: var(--fg);
-            font-weight: 500;
+            font-weight: 500
         }
 
         :not(pre)>code {
@@ -419,7 +398,7 @@
             background: var(--b3);
             border: 1px solid var(--ln);
             border-radius: 5px;
-            color: var(--fg);
+            color: var(--fg)
         }
 
         .tag {
@@ -430,24 +409,23 @@
             border-radius: 5px;
             color: var(--n);
             background: color-mix(in srgb, var(--n) 13%, transparent);
-            vertical-align: middle;
+            vertical-align: middle
         }
 
         .code {
             position: relative;
             margin: 0 0 16px;
             overflow: hidden;
-            border-radius: 12px;
+            border-radius: 8px;
         }
 
         .code pre {
             margin: 0;
-            padding: 14px 16px;
+            padding: 12px 90px 12px 14px;
             overflow-x: auto;
-            font-size: 12px;
-            line-height: 1.75;
+            font: 12px/1.75 var(--m);
             color: var(--tx);
-            tab-size: 2;
+            tab-size: 4;
             scrollbar-width: thin;
             scrollbar-color: var(--ln2) transparent;
         }
@@ -461,20 +439,12 @@
             gap: 5px;
             height: 26px;
             padding: 0 9px;
-            background: color-mix(in srgb, var(--b3) 90%, transparent);
             border: 1px solid var(--ln2);
+            border-radius: 4px;
+            background: var(--b3);
             color: var(--mu);
-            border-radius: 7px;
-            font: 500 11px var(--f);
+            font-size: 12px;
             cursor: pointer;
-            opacity: 0;
-            transition: opacity .25s, color .25s;
-        }
-
-        .code:hover .cp,
-        .cp:focus-visible,
-        .cp.ok {
-            opacity: 1;
         }
 
         .cp:hover {
@@ -485,40 +455,34 @@
             color: var(--s);
         }
 
-        @media(hover:none) {
-            .cp {
-                opacity: 1;
-            }
-        }
-
         .k {
-            color: var(--k);
+            color: var(--k)
         }
 
         .s {
-            color: var(--s);
+            color: var(--s)
         }
 
         .n {
-            color: var(--n);
+            color: var(--n)
         }
 
         .c {
             color: var(--c);
-            font-style: italic;
+            font-style: italic
         }
 
         .fc {
-            color: var(--fn);
+            color: var(--fn)
         }
 
         .cg {
             margin: 0 0 16px;
-            display: grid;
+            display: grid
         }
 
         .cg>* {
-            grid-column: 1;
+            grid-column: 1
         }
 
         .cg .code {
@@ -527,14 +491,14 @@
             opacity: 0;
             visibility: hidden;
             transform: translateY(4px);
-            transition: opacity .3s, transform .4s var(--ease), visibility 0s .3s;
+            transition: opacity .3s, transform .4s var(--ease), visibility 0s .3s
         }
 
         .cg .code.on {
             opacity: 1;
             visibility: visible;
             transform: none;
-            transition: opacity .3s, transform .4s var(--ease);
+            transition: opacity .3s, transform .4s var(--ease)
         }
 
         .ct {
@@ -545,7 +509,7 @@
             width: max-content;
             max-width: 100%;
             overflow-x: auto;
-            border-radius: 10px;
+            border-radius: 10px
         }
 
         .ct button {
@@ -557,23 +521,23 @@
             cursor: pointer;
             font-size: 12.5px;
             white-space: nowrap;
-            transition: color .25s, background .25s;
+            transition: color .25s, background .25s
         }
 
         .ct button:hover {
-            color: var(--fg);
+            color: var(--fg)
         }
 
         .ct button.on {
             color: var(--fg);
             background: var(--b3);
-            box-shadow: 0 0 0 1px var(--ln2) inset;
+            box-shadow: 0 0 0 1px var(--ln2) inset
         }
 
         .pr {
             margin: 0 0 16px;
             border-radius: 12px;
-            overflow: hidden;
+            overflow: hidden
         }
 
         .pf {
@@ -582,15 +546,15 @@
             gap: 2px 16px;
             padding: 10px 14px;
             border-bottom: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
-            transition: background .25s;
+            transition: background .25s
         }
 
         .pf:last-child {
-            border-bottom: 0;
+            border-bottom: 0
         }
 
         .pf:hover {
-            background: var(--b3);
+            background: var(--b3)
         }
 
         .pf code.pn {
@@ -600,11 +564,11 @@
             border: 0;
             padding: 0;
             font-weight: 500;
-            overflow-wrap: anywhere;
+            overflow-wrap: anywhere
         }
 
         .pf div {
-            font-size: 13px;
+            font-size: 13px
         }
 
         .pf em {
@@ -613,7 +577,7 @@
             align-items: center;
             gap: 5px;
             margin-bottom: 3px;
-            font-style: normal;
+            font-style: normal
         }
 
         .tg,
@@ -623,84 +587,81 @@
             padding: 0 6px;
             line-height: 18px;
             border-radius: 5px;
-            background: color-mix(in srgb, currentColor 12%, transparent);
+            background: color-mix(in srgb, currentColor 12%, transparent)
         }
 
         .pf em i {
-            color: var(--ac);
+            color: var(--ac)
         }
 
         .df {
             font: 400 11px var(--m);
-            color: var(--mu);
+            color: var(--mu)
         }
 
         .t_s {
-            color: var(--s);
+            color: var(--s)
         }
 
         .t_n {
-            color: var(--n);
+            color: var(--n)
         }
 
         .t_b {
-            color: var(--k);
+            color: var(--k)
         }
 
         .t_f {
-            color: var(--fn);
+            color: var(--fn)
         }
 
         .t_t {
-            color: var(--pu);
+            color: var(--pu)
         }
 
         .t_o {
-            color: var(--te);
+            color: var(--te)
         }
 
         .nt {
-            --tone: var(--bl);
-            display: grid;
-            grid-template-columns: 26px minmax(0, 1fr);
-            gap: 12px;
+            --c: var(--bl);
             margin: 0 0 16px;
-            padding: 12px 14px 12px 12px;
-            border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
-            border-radius: 6px;
-            background: color-mix(in srgb, var(--tone) 7%, var(--bg));
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--b2);
+            overflow: hidden;
             font-size: 13px;
-            line-height: 1.6;
+        }
+
+        .nt_head {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--ln);
+            background: linear-gradient(90deg, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
+            color: var(--c);
+        }
+
+        .nt_head b {
+            font-weight: 600;
+            color: var(--fg);
+        }
+
+        .nt_body {
+            padding: 10px 14px;
         }
 
         .nt[data-k=w] {
-            --tone: var(--n);
+            --c: var(--n);
         }
 
         .nt[data-k=d] {
-            --tone: var(--ac);
+            --c: var(--ac);
         }
 
         .nt[data-k=t] {
-            --tone: var(--s);
-        }
-
-        .nt>.i {
-            box-sizing: content-box;
-            padding: 6px;
-            width: 14px;
-            height: 14px;
-            stroke-width: 2.25;
-            border-radius: 4px;
-            background: var(--tone);
-            color: var(--bg);
-        }
-
-        .nt b {
-            display: block;
-            margin: 2px 0 1px;
-            font-weight: 600;
-            font-size: 13px;
+            --c: var(--s);
         }
 
         .nt p {
@@ -708,18 +669,80 @@
         }
 
         .nt ul {
-            margin: 4px 0 0;
+            margin: 0;
         }
 
         .nt ul>li:before {
-            background: var(--tone);
+            background: var(--c);
+        }
+
+        .demo {
+            margin: 0 0 16px;
+            padding: 14px;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--b2);
+        }
+
+        .demo_head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            color: var(--fg);
+        }
+
+        .demo_head button {
+            padding: 4px 12px;
+            border: 1px solid var(--ln2);
+            border-radius: 4px;
+            background: var(--b3);
+            color: var(--fg);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .demo_head button:disabled {
+            opacity: .5;
+            cursor: wait;
+        }
+
+        .demo_row {
+            height: 32px;
+            margin-top: 8px;
+            padding: 0 10px;
+            border-radius: 4px;
+            background: var(--b3);
+            line-height: 32px;
+        }
+
+        .demo.busy .demo_row {
+            color: transparent;
+            background: linear-gradient(100deg, var(--b3) 40%, var(--ln2) 50%, var(--b3) 60%) 0 0 / 300% 100%;
+            animation: shimmer 1.2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from {
+                background-position: 100% 0;
+            }
+
+            to {
+                background-position: 0 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .demo.busy .demo_row {
+                animation: none;
+            }
         }
 
         .sw {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
-            margin: 0 0 14px;
+            margin: 0 0 14px
         }
 
         .sw div {
@@ -728,33 +751,33 @@
             gap: 9px;
             padding: 6px 12px 6px 7px;
             border-radius: 10px;
-            color: var(--fg);
+            color: var(--fg)
         }
 
         .sw span {
             display: flex;
             border-radius: 4px;
             overflow: hidden;
-            box-shadow: 0 0 0 1px var(--ln2);
+            box-shadow: 0 0 0 1px var(--ln2)
         }
 
         .sw i {
             width: 10px;
-            height: 18px;
+            height: 18px
         }
 
         .acc {
             margin: 0 0 16px;
             border-radius: 12px;
-            overflow: hidden;
+            overflow: hidden
         }
 
         .acc details {
-            border-bottom: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
+            border-bottom: 1px solid color-mix(in srgb, var(--fg) 7%, transparent)
         }
 
         .acc details:last-child {
-            border-bottom: 0;
+            border-bottom: 0
         }
 
         .acc summary {
@@ -766,46 +789,46 @@
             list-style: none;
             color: var(--fg);
             font-weight: 500;
-            transition: background .25s;
+            transition: background .25s
         }
 
         .acc summary:hover {
-            background: var(--b3);
+            background: var(--b3)
         }
 
         .acc summary::-webkit-details-marker {
-            display: none;
+            display: none
         }
 
         .acc summary .i {
             color: var(--mu);
-            transition: transform .35s var(--ease);
+            transition: transform .35s var(--ease)
         }
 
         .acc details[open] summary .i {
-            transform: rotate(180deg);
+            transform: rotate(180deg)
         }
 
         .acc details[open]>p {
-            animation: in .35s var(--ease);
+            animation: in .35s var(--ease)
         }
 
         .acc details p {
             padding: 0 14px 12px;
-            margin: 0;
+            margin: 0
         }
 
         .tl {
             margin: 0 0 16px 7px;
             padding: 0;
             list-style: none;
-            border-left: 1px solid var(--ln2);
+            border-left: 1px solid var(--ln2)
         }
 
         .tl li {
             position: relative;
             margin: 0;
-            padding: 0 0 14px 18px;
+            padding: 0 0 14px 18px
         }
 
         .tl li:before {
@@ -817,45 +840,48 @@
             height: 7px;
             border-radius: 50%;
             background: var(--ac);
-            box-shadow: 0 0 0 3px var(--bg);
+            box-shadow: 0 0 0 3px var(--bg)
         }
 
         .tl b {
-            display: block;
+            display: block
         }
 
         .gr {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
-            margin: 0 0 16px;
+            margin: 0 0 16px
         }
 
         .gr div {
             padding: 12px 14px;
             border-radius: 12px;
             font-size: 13px;
-            transition: border-color .3s, transform .35s var(--ease);
+            transition: border-color .3s, transform .35s var(--ease)
         }
 
         .gr div:hover {
-            transform: translateY(-2px);
+            transform: translateY(-2px)
         }
 
         .gr b {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 3px;
+            margin-bottom: 3px
         }
 
         .gr .i {
-            color: var(--ac);
+            color: var(--ac)
         }
 
         .tw {
             margin: 0 0 16px;
             overflow-x: auto;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--b2);
         }
 
         .tb {
@@ -866,25 +892,63 @@
 
         .tb th,
         .tb td {
-            padding: 8px 12px;
+            padding: 10px 14px;
             border-bottom: 1px solid var(--ln);
             text-align: left;
-            vertical-align: top;
+            vertical-align: middle;
         }
 
         .tb th {
-            font: 500 11px var(--f);
-            color: var(--mu);
-            letter-spacing: .05em;
-            text-transform: uppercase;
+            background: var(--b3);
+            color: var(--fg);
+            font-weight: 600;
+        }
+
+        .tb tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .tb tr:hover td {
+            background: color-mix(in srgb, var(--fg) 4%, transparent);
+        }
+
+        .tb td:first-child {
+            color: var(--fg);
+        }
+
+        .tb td.y,
+        .tb td.x {
+            white-space: nowrap;
+        }
+
+        .tb td.y::before,
+        .tb td.x::before {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            border-radius: 4px;
+            text-align: center;
+            line-height: 18px;
+            font-size: 11px;
         }
 
         .tb td.y {
             color: var(--s);
         }
 
+        .tb td.y::before {
+            content: "✓";
+            background: color-mix(in srgb, var(--s) 16%, transparent);
+        }
+
         .tb td.x {
             color: var(--mu);
+        }
+
+        .tb td.x::before {
+            content: "✕";
+            background: var(--b3);
         }
 
         .code,
@@ -899,12 +963,12 @@
             backdrop-filter: blur(18px) saturate(1.5);
             -webkit-backdrop-filter: blur(18px) saturate(1.5);
             border: 1px solid color-mix(in srgb, var(--fg) 11%, transparent);
-            box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 7%, transparent) inset, 0 8px 24px -16px rgba(0, 0, 0, .45);
+            box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 7%, transparent) inset, 0 8px 24px -16px rgba(0, 0, 0, .45)
         }
 
         .sb,
         .ct {
-            border-radius: 9px;
+            border-radius: 9px
         }
 
         .pal {
@@ -920,12 +984,12 @@
             -webkit-backdrop-filter: blur(5px);
             opacity: 0;
             pointer-events: none;
-            transition: opacity .25s;
+            transition: opacity .25s
         }
 
         .pal.on {
             opacity: 1;
-            pointer-events: auto;
+            pointer-events: auto
         }
 
         .pb {
@@ -937,11 +1001,11 @@
             overflow: hidden;
             background-color: color-mix(in srgb, var(--bg) 88%, transparent);
             transform: translateY(-8px);
-            transition: transform .35s var(--ease);
+            transition: transform .35s var(--ease)
         }
 
         .pal.on .pb {
-            transform: none;
+            transform: none
         }
 
         .pi {
@@ -951,7 +1015,7 @@
             padding: 0 14px;
             height: 48px;
             border-bottom: 1px solid var(--ln);
-            color: var(--mu);
+            color: var(--mu)
         }
 
         .pi input {
@@ -962,12 +1026,12 @@
             border: 0;
             outline: 0;
             color: var(--fg);
-            font: 400 14px var(--f);
+            font: 400 14px var(--f)
         }
 
         .pl {
             overflow-y: auto;
-            padding: 6px;
+            padding: 6px
         }
 
         .pl a {
@@ -978,54 +1042,54 @@
             border-radius: 8px;
             text-decoration: none;
             color: var(--tx);
-            transition: background .15s;
+            transition: background .15s
         }
 
         .pl a.on {
             background: var(--b3);
-            color: var(--fg);
+            color: var(--fg)
         }
 
         .pl a small {
             margin-left: auto;
             font-size: 11.5px;
-            color: var(--mu);
+            color: var(--mu)
         }
 
         .pe {
             padding: 24px;
             text-align: center;
-            color: var(--mu);
+            color: var(--mu)
         }
 
         .sc {
-            display: none;
+            display: none
         }
 
         @media(max-width:760px) {
             .logo {
-                width: auto;
+                width: auto
             }
 
             .logo small,
             .sb .kb {
-                display: none;
+                display: none
             }
 
             .sb {
-                max-width: none;
+                max-width: none
             }
 
             .mn {
-                display: grid;
+                display: grid
             }
 
             .wrap {
-                display: block;
+                display: block
             }
 
             main {
-                padding-top: 28px;
+                padding-top: 28px
             }
 
             .side {
@@ -1041,11 +1105,11 @@
                 border-right: 1px solid var(--ln);
                 box-shadow: 20px 0 60px rgba(0, 0, 0, .35);
                 transform: translateX(-104%);
-                transition: transform .45s var(--ease);
+                transition: transform .45s var(--ease)
             }
 
             .side.on {
-                transform: none;
+                transform: none
             }
 
             .sc {
@@ -1057,20 +1121,20 @@
                 backdrop-filter: blur(2px);
                 opacity: 0;
                 pointer-events: none;
-                transition: opacity .3s;
+                transition: opacity .3s
             }
 
             .sc.on {
                 opacity: 1;
-                pointer-events: auto;
+                pointer-events: auto
             }
 
             .gr {
-                grid-template-columns: minmax(0, 1fr);
+                grid-template-columns: minmax(0, 1fr)
             }
 
             .pf {
-                grid-template-columns: minmax(0, 1fr);
+                grid-template-columns: minmax(0, 1fr)
             }
         }
 
@@ -1080,8 +1144,106 @@
             *:before {
                 animation: none !important;
                 transition: none !important;
-                scroll-behavior: auto !important;
+                scroll-behavior: auto !important
             }
+        }
+
+        .flow {
+            margin: 0 0 16px;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--b2);
+        }
+
+        .flow_steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 8px;
+            border-bottom: 1px solid var(--ln);
+        }
+
+        .flow_steps button {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            border: 0;
+            border-radius: 4px;
+            background: none;
+            color: var(--mu);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .flow_steps span {
+            color: var(--ac);
+        }
+
+        .flow_steps button.on {
+            background: var(--b3);
+            color: var(--fg);
+        }
+
+        .flow_text {
+            display: none;
+            min-height: 74px;
+            margin: 0;
+            padding: 14px;
+        }
+
+        .flow_text.on {
+            display: block;
+        }
+
+        .level {
+            margin: 0 0 16px;
+            padding: 12px;
+            border: 1px solid var(--ln2);
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--ac) 5%, transparent);
+        }
+
+        .level .level {
+            margin: 10px 0 0;
+        }
+
+        .level>div {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--fg);
+        }
+
+        .level p {
+            margin: 4px 0 0;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 8px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .facts li {
+            margin: 0;
+            padding: 12px;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            background: var(--b2);
+        }
+
+        .facts li:before {
+            display: none;
+        }
+
+        .facts b {
+            display: block;
+            color: var(--fg);
         }
     </style>
 </head>
@@ -1095,14 +1257,13 @@
                 class="i"></i><span>Search</span><kbd class="kb" id="sk">Ctrl K</kbd></button>
         <a class="ib" href="https://github.com/miraii-x64/M-x64" target="_blank" rel="noopener" aria-label="GitHub"><i
                 data-lucide="github" class="i"></i></a>
-        <button class="ib" id="th" type="button" aria-label="Theme"><i data-lucide="sun-moon" class="i"></i></button>
     </header>
     <div class="sc" id="sc"></div>
     <div class="wrap">
         <aside class="side" id="side">
             <nav class="nv" id="nv"><i class="pill" id="pill"></i>
                 <h6>Start</h6><a href="#intro"><i data-lucide="house" class="i"></i>Introduction</a><a href="#why"><i
-                        data-lucide="circle-check" class="i"></i>Why M-x64</a><a href="#quick_start"><i
+                        data-lucide="circle-check" class="i"></i>Why M-x64</a><a href="#quick-start"><i
                         data-lucide="rocket" class="i"></i>Quick start</a><a href="#how"><i data-lucide="workflow"
                         class="i"></i>How it works</a>
                 <h6>Build</h6><a href="#window"><i data-lucide="app-window" class="i"></i>Window</a><a href="#tabs"><i
@@ -1111,7 +1272,7 @@
                     href="#notifications"><i data-lucide="bell" class="i"></i>Notifications</a>
                 <h6>Customize</h6><a href="#themes"><i data-lucide="palette" class="i"></i>Themes</a><a
                     href="#config"><i data-lucide="save" class="i"></i>Config</a>
-                <h6>Protect</h6><a href="#key_system"><i data-lucide="key-round" class="i"></i>Key system</a><a
+                <h6>Protect</h6><a href="#key-system"><i data-lucide="key-round" class="i"></i>Key system</a><a
                     href="#security"><i data-lucide="eye-off" class="i"></i>Silent &amp; Secure</a>
                 <h6>Reference</h6><a href="#interface"><i data-lucide="braces" class="i"></i>Interface</a><a
                     href="#behavior"><i data-lucide="info" class="i"></i>Behavior</a><a href="#compat"><i
@@ -1119,7 +1280,7 @@
             </nav>
         </aside>
         <main>
-            <article class="pg" id="p_intro" data-t="Introduction">
+            <article class="pg" id="p-intro" data-t="Introduction">
                 <h1>M-x64</h1>
                 <p class="lead">A flat, square UI library for Roblox scripts, made to run from an executor. One file,
                     one call:
@@ -1132,10 +1293,9 @@
                     library
                     for building games in Roblox Studio.</div>
                 <p>New here? Read <a href="#why">Why M-x64</a> and <a href="#how">How it works</a>, then jump to <a
-                        href="#quick_start">Quick start</a>.</p>
+                        href="#quick-start">Quick start</a>.</p>
             </article>
-
-            <article class="pg" id="p_why" data-t="Why M-x64">
+            <article class="pg" id="p-why" data-t="Why M-x64">
                 <h1>Why M-x64</h1>
                 <p class="lead">A small UI library that covers what a Roblox script needs for its menu, with one
                     predictable way
@@ -1176,56 +1336,50 @@
                     <li>The library is in beta, so the API may still change between versions.</li>
                 </ul>
             </article>
-
-            <article class="pg" id="p_how" data-t="How it works">
+            <article class="pg" id="p-how" data-t="How it works">
                 <h1>How it works</h1>
                 <p class="lead">The whole library is one call that builds a window, and a few methods that add to it.
                 </p>
                 <h2>Lifecycle</h2>
-                <ol class="tl">
-                    <li><b>Load</b>The <code>loadstring</code> line returns the module <code>Mx</code>.</li>
-                    <li><b>Create</b><code>Mx.Create(Options)</code> builds the GUI in <code>gethui()</code>, or in
-                        PlayerGui if
-                        the executor has no such function.</li>
-                    <li><b>Splash and key</b>The splash plays. If you set <code>KeySystem</code>, the key screen checks
-                        the key
-                        with your source before anything else opens.</li>
-                    <li><b>Window</b>The window opens with its built-in Info tab (theme, show or hide key, version).
-                    </li>
-                    <li><b>Build</b>You call <code>Window.Tab</code>, then element methods on the tab. Each call returns
-                        a handle.
-                    </li>
-                    <li><b>Run</b>Callbacks run in their own thread, so a slow or failing one does not freeze the UI.
-                        With
-                        <code>Config</code>, values are written every second.
-                    </li>
-                    <li><b>Close</b><code>OnClose</code> callbacks run, the config is saved and every connection is
-                        cleaned up.
-                    </li>
-                </ol>
+                <div class="flow">
+                    <div class="flow_steps">
+                        <button type="button" class="on"><span>1</span>Load</button>
+                        <button type="button"><span>2</span>Create</button>
+                        <button type="button"><span>3</span>Splash and key</button>
+                        <button type="button"><span>4</span>Window</button>
+                        <button type="button"><span>5</span>Build</button>
+                        <button type="button"><span>6</span>Run</button>
+                        <button type="button"><span>7</span>Close</button>
+                    </div>
+                    <p class="flow_text on">The <code>loadstring</code> line returns the module <code>Mx</code>.</p>
+                    <p class="flow_text"><code>Mx.Create(Options)</code> builds the GUI in <code>gethui()</code>, or in
+                        PlayerGui if the executor has no such function.</p>
+                    <p class="flow_text">The splash plays. If you set <code>KeySystem</code>, the key screen checks the
+                        key with your source before anything else opens.</p>
+                    <p class="flow_text">The window opens with its built-in Info tab (theme, show or hide key, version).
+                    </p>
+                    <p class="flow_text">You call <code>Window.Tab</code>, then element methods on the tab. Each call
+                        returns a handle.</p>
+                    <p class="flow_text">Callbacks run in their own thread, so a slow or failing one does not freeze the
+                        UI. With <code>Config</code>, values are written every second.</p>
+                    <p class="flow_text"><code>OnClose</code> callbacks run, the config is saved and every connection is
+                        cleaned up.</p>
+                </div>
                 <h2>Three levels</h2>
-                <table class="tb">
-                    <tr>
-                        <th>Level</th>
-                        <th>You call</th>
-                        <th>You get</th>
-                    </tr>
-                    <tr>
-                        <td><b>Window</b></td>
-                        <td><code>Mx.Create(Options)</code></td>
-                        <td>Notify, Tab, OnClose, SetVisible, Destroy, Flags</td>
-                    </tr>
-                    <tr>
-                        <td><b>Tab</b></td>
-                        <td><code>Window.Tab(Props)</code></td>
-                        <td>Every element method, plus Load and Select</td>
-                    </tr>
-                    <tr>
-                        <td><b>Element</b></td>
-                        <td><code>Tab.Toggle(Props)</code></td>
-                        <td>A handle with Set and Get</td>
-                    </tr>
-                </table>
+                <div class="levels">
+                    <div class="level">
+                        <div><b>Window</b><code>Mx.Create(Options)</code></div>
+                        <p>Notify, Tab, OnClose, SetVisible, Destroy, Flags</p>
+                        <div class="level">
+                            <div><b>Tab</b><code>Window.Tab(Props)</code></div>
+                            <p>Every element method, plus Load and Select</p>
+                            <div class="level">
+                                <div><b>Element</b><code>Tab.Toggle(Props)</code></div>
+                                <p>A handle with Set and Get</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="code">
                     <pre>local Window = Mx.Create({ Title = "My Hub" })
 local Tab = Window.Tab({ Name = "Main" })
@@ -1238,7 +1392,7 @@ God.Set(true)
 print(God.Get())</pre>
                 </div>
                 <h2>Good to know</h2>
-                <ul>
+                <ul class="facts">
                     <li><b>Props, not arguments.</b> Every method takes one table, so order never matters and optional
                         fields can
                         be left out.</li>
@@ -1251,8 +1405,7 @@ print(God.Get())</pre>
                     <li><b>You own the server.</b> The key screen asks, your list, API or function answers.</li>
                 </ul>
             </article>
-
-            <article class="pg" id="p_compat" data-t="Compatibility">
+            <article class="pg" id="p-compat" data-t="Compatibility">
                 <h1>Compatibility</h1>
                 <p class="lead">M-x64 targets PC executors. It uses a few executor functions and works around the ones
                     that are
@@ -1298,8 +1451,7 @@ print(God.Get())</pre>
                 </table>
                 <p>Mobile is not supported for now.</p>
             </article>
-
-            <article class="pg" id="p_quick_start" data-t="Quick start">
+            <article class="pg" id="p-quick-start" data-t="Quick start">
                 <h1>Quick start</h1>
                 <p class="lead">Create a window, add a tab, add elements. Each element takes one table of props.</p>
                 <div class="code">
@@ -1322,8 +1474,7 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre>
                 </div>
                 <p>The splash plays first, then the window opens. An Info tab is added at the end.</p>
             </article>
-
-            <article class="pg" id="p_window" data-t="Window">
+            <article class="pg" id="p-window" data-t="Window">
                 <h1>Window</h1>
                 <p class="lead"><code>Mx.Create(Options)</code> opens the window and returns the <a
                         href="#interface">interface</a>. All options are optional.</p>
@@ -1342,8 +1493,7 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre>
                     version and the subtitle. The mark follows the theme.</p>
                 <p>For console silence and asset hardening, see <a href="#security">Security</a>.</p>
             </article>
-
-            <article class="pg" id="p_tabs" data-t="Tabs">
+            <article class="pg" id="p-tabs" data-t="Tabs">
                 <h1>Tabs</h1>
                 <p class="lead"><code>Window.Tab(Props)</code> adds a page to the sidebar and returns a tab with every
                     element
@@ -1354,8 +1504,7 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre>
                     <code>Main</code>.
                 </p>
             </article>
-
-            <article class="pg" id="p_loading" data-t="Loading">
+            <article class="pg" id="p-loading" data-t="Loading">
                 <h1>Loading</h1>
                 <p class="lead">A loading tab pulses next to its name. Its page is covered by a skeleton and clicks are
                     blocked
@@ -1371,14 +1520,19 @@ end, "Fetching...")
 Api.SetLoading(true, "Syncing...")
 Api.SetLoading(false)</pre>
                 </div>
+                <div class="demo" aria-live="polite">
+                    <div class="demo_head"><b>API tab</b><button type="button">Reload</button></div>
+                    <div class="demo_row">Fly</div>
+                    <div class="demo_row">Walk speed</div>
+                    <div class="demo_row">Teleport</div>
+                </div>
                 <div class="pr" data-d="loading"></div>
                 <p>If the function passed to <code>Load</code> errors, the error is printed with <code>warn</code>
                     (unless
                     <code>Silent = true</code>) and loading still stops. See <a href="#security">Silent mode</a>.
                 </p>
             </article>
-
-            <article class="pg" id="p_notifications" data-t="Notifications">
+            <article class="pg" id="p-notifications" data-t="Notifications">
                 <h1>Notifications</h1>
                 <p class="lead">Toasts grow to fit their text and close on their own. Click one to dismiss it. At most 4
                     show at
@@ -1399,8 +1553,7 @@ Window.Notify({
                 </div>
                 <div class="pr" data-d="notify"></div>
             </article>
-
-            <article class="pg" id="p_key_system" data-t="Key system">
+            <article class="pg" id="p-key-system" data-t="Key system">
                 <h1>Key system</h1>
                 <p class="lead">M-x64 only draws the key screen. You bring the keys and the server. The window opens
                     once a key
@@ -1444,8 +1597,7 @@ Window.Notify({
                     written
                     in it. Use <code>Url</code> or <code>Validate</code> for anything that matters.</div>
             </article>
-
-            <article class="pg" id="p_config" data-t="Config">
+            <article class="pg" id="p-config" data-t="Config">
                 <h1>Config</h1>
                 <p class="lead">Set <code>Config = true</code> or a name to keep settings between runs.</p>
                 <div class="code">
@@ -1465,8 +1617,7 @@ Window.Notify({
                     leave
                     an element out, or <code>Flag</code> to name its value.</p>
             </article>
-
-            <article class="pg" id="p_security" data-t="Silent &amp; Secure">
+            <article class="pg" id="p-security" data-t="Silent &amp; Secure">
                 <h1>Silent &amp; Secure <span class="tag">Advanced</span></h1>
                 <p class="lead">Keep the console quiet and the interface free of traceable assets. Both are options of
                     <code>Mx.Create</code>.
@@ -1576,10 +1727,9 @@ Window.Notify({
                 <div class="nt" data-k="w" data-t="Build with it off">Errors are swallowed, so debug without Silent and
                     Secure
                     and turn them on for the release.</div>
-                <p>Keys and servers are covered in <a href="#key_system">Key system</a>.</p>
+                <p>Keys and servers are covered in <a href="#key-system">Key system</a>.</p>
             </article>
-
-            <article class="pg" id="p_themes" data-t="Themes">
+            <article class="pg" id="p-themes" data-t="Themes">
                 <h1>Themes</h1>
                 <p class="lead">The Info tab has a preset menu, a color picker per color and a reset. Changes are live
                     and saved
@@ -1614,8 +1764,7 @@ Window.Notify({
 Window.ImportTheme(Text)</pre>
                 </div>
             </article>
-
-            <article class="pg" id="p_elements" data-t="Elements">
+            <article class="pg" id="p-elements" data-t="Elements">
                 <h1>Elements</h1>
                 <p class="lead">Called on a tab: <code>Tab.Toggle({ ... })</code>.</p>
                 <h2>Conventions</h2>
@@ -1751,8 +1900,7 @@ Tab.Textbox({ Text = "Amount", Numeric = true, Default = 100 })</pre>
                 <p>Accepted by Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker.</p>
                 <div class="pr" data-d="flag"></div>
             </article>
-
-            <article class="pg" id="p_interface" data-t="Interface">
+            <article class="pg" id="p-interface" data-t="Interface">
                 <h1>Interface</h1>
                 <p class="lead">What <code>Mx.Create</code> returns.</p>
                 <div class="pr" data-d="interface"></div>
@@ -1769,12 +1917,10 @@ Tab.Textbox({ Text = "Amount", Numeric = true, Default = 100 })</pre>
 Window.Flags["Main/God mode"] = true</pre>
                 </div>
             </article>
-
-            <article class="pg" id="p_behavior" data-t="Behavior">
+            <article class="pg" id="p-behavior" data-t="Behavior">
                 <h1>Behavior</h1>
                 <p class="lead">How the library acts at runtime.</p>
                 <ul>
-
                     <li><b>Parent.</b> <code>gethui()</code> when available, otherwise PlayerGui.</li>
                     <li><b>Toggle key.</b> <kbd>Right Shift</kbd>. Rebind it in the Info tab.</li>
                     <li><b>Move.</b> Drag the title bar. The window follows the cursor smoothly and stays on screen.
@@ -1908,7 +2054,6 @@ Window.Flags["Main/God mode"] = true</pre>
             </article>
         </main>
     </div>
-
     <div class="pal" id="pal">
         <div class="pb">
             <div class="pi"><i data-lucide="search" class="i"></i><input id="pq" type="text" placeholder="Search"
@@ -1916,33 +2061,21 @@ Window.Flags["Main/God mode"] = true</pre>
             <div class="pl" id="pl"></div>
         </div>
     </div>
-
     <script>
         (() => {
             const $ = (s, r = document) => r.querySelector(s),
                 $$ = (s, r = document) => [...r.querySelectorAll(s)],
-                root = document.documentElement,
-                draw_icons = () => window.lucide && lucide.createIcons();
-            try {
-                const t = localStorage.getItem("mx");
-                if (t) root.dataset.theme = t
-            } catch (e) { }
-            $("#th").onclick = () => {
-                const n = root.dataset.theme === "light" ? "dark" : "light";
-                root.dataset.theme = n;
-                try {
-                    localStorage.setItem("mx", n)
-                } catch (e) { }
-            };
+                R = document.documentElement,
+                ic = () => window.lucide && lucide.createIcons();
             /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) && ($("#sk").textContent = "\u2318 K");
-            const prop_docs = {
+            const D = {
                 window: [
                     ["Title", "string", '"M-x64"', "Name in the title bar."],
                     ["Subtitle", "string | false", '"BETA"', "Tag next to the title. <code>false</code> hides it."],
                     ["Version", "string | false", "library version", "Version label. <code>false</code> hides it."],
                     ["Theme", "table", "", 'Starting colors as <code>Color3</code>. See <a href="#themes">Themes</a>.'],
                     ["Config", "true | string", "", "Turns on config saving. <code>true</code> uses the PlaceId as file name."],
-                    ["KeySystem", "table", "", 'Asks for a key before the window opens. See <a href="#key_system">Key system</a>.'],
+                    ["KeySystem", "table", "", 'Asks for a key before the window opens. See <a href="#key-system">Key system</a>.'],
                     ["Animations", "boolean", "true", "<code>false</code> makes every animation instant."],
                     ["Silent", "boolean", "", "Leaves no trace in the console: errors from your callbacks (elements, <code>OnClose</code>, <code>Load</code>) are swallowed and the library prints nothing. Must be exactly <code>true</code>. Turn it off while debugging."],
                     ["Secure", "boolean", "", "Secure mode. Blocks tab icons that use a raw asset id and turns on <code>Silent</code>. See <a href=\"#security\">Secure mode</a>."],
@@ -2072,7 +2205,7 @@ Window.Flags["Main/God mode"] = true</pre>
                     ["Section, Label, Paragraph, Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind, Progress, ColorPicker, Divider", "methods", "", "Shortcuts that add to the Main tab."]
                 ]
             };
-            const type_code = t => ({
+            const tc = t => ({
                 string: "s",
                 number: "n",
                 boolean: "b",
@@ -2082,28 +2215,28 @@ Window.Flags["Main/God mode"] = true</pre>
                 "function": "f",
                 table: "t"
             })[t] || (/^\{/.test(t) ? "t" : "o");
-            const type_tags = t => t.split(" | ").map(x => `<span class="tg t_${type_code(x)}">#${x.replace(/</g, "&lt;")}</span>`).join("");
-            const value_code = v => /^"/.test(v) ? "s" : /^\d/.test(v) ? "n" : /^(true|false|nil)$/.test(v) ? "b" : "";
-            const format_value = v => {
-                const c = value_code(v),
+            const tags = t => t.split(" | ").map(x => `<span class="tg t_${tc(x)}">#${x.replace(/</g, "&lt;")}</span>`).join("");
+            const vc = v => /^"/.test(v) ? "s" : /^\d/.test(v) ? "n" : /^(true|false|nil)$/.test(v) ? "b" : "";
+            const val = v => {
+                const c = vc(v),
                     e = v.replace(/"/g, "&quot;");
                 return c ? `<code class="t_${c}">${e}</code>` : e
             };
-            $$(".pr").forEach(b => b.innerHTML = prop_docs[b.dataset.d].map(r => `<div class="pf"><code class="pn">${r[0].replace(/</g, "&lt;")}</code><div><em>${type_tags(r[1])}${r[2] ? `<span class="df">default ${format_value(r[2])}</span>` : ""}${r[4] ? "<i>required</i>" : ""}</em>${r[3]}</div></div>`).join(""));
+            $$(".pr").forEach(b => b.innerHTML = D[b.dataset.d].map(r => `<div class="pf"><code class="pn">${r[0].replace(/</g, "&lt;")}</code><div><em>${tags(r[1])}${r[2] ? `<span class="df">default ${val(r[2])}</span>` : ""}${r[4] ? "<i>required</i>" : ""}</em>${r[3]}</div></div>`).join(""));
             $$(":not(pre)>code:not(.pn)").forEach(c => {
-                const k = value_code(c.textContent.trim());
-                k && c.classList.add("t-" + k)
+                const k = vc(c.textContent.trim());
+                k && c.classList.add("t_" + k)
             });
-            const note_kinds = {
+            const nt_kinds = {
                 w: ["triangle-alert", "Warning"],
                 d: ["octagon-alert", "Danger"],
                 i: ["info", "Note"],
                 t: ["lightbulb", "Tip"]
             };
             $$(".nt").forEach(n => {
-                const k = note_kinds[n.dataset.k || "i"],
+                const k = nt_kinds[n.dataset.k || "i"],
                     h = n.innerHTML;
-                n.innerHTML = `<i data-lucide="${k[0]}" class="i"></i><div><b>${n.dataset.t || k[1]}</b>${/^\s*<ul/.test(h) ? h : `<p>${h}</p>`}</div>`
+                n.innerHTML = `<div class="nt_head"><i data-lucide="${k[0]}" class="i"></i><b>${n.dataset.t || k[1]}</b></div><div class="nt_body">${/^\s*<ul/.test(h) ? h : `<p>${h}</p>`}</div>`
             });
             $$(".tb").forEach(t => {
                 const w = document.createElement("div");
@@ -2111,10 +2244,11 @@ Window.Flags["Main/God mode"] = true</pre>
                 t.before(w);
                 w.append(t)
             });
-            const highlight = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/(--[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(local|function|end|if|then|else|elseif|for|in|do|while|return|not|and|or|nil|true|false)\b|\b([A-Za-z_]\w*)(?=\()|\b(\d+(?:\.\d+)?)\b/g, (m, c, s, k, f, n) => c ? `<span class=c>${c}</span>` : s ? `<span class=s>${s}</span>` : k ? `<span class=k>${k}</span>` : f ? `<span class=fc>${f}</span>` : n ? `<span class=n>${n}</span>` : m);
+            const hl = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/(--[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(local|function|end|if|then|else|elseif|for|in|do|while|return|not|and|or|nil|true|false)\b|\b([A-Za-z_]\w*)(?=\()|\b(\d+(?:\.\d+)?)\b/g, (m, c, s, k, f, n) => c ? `<span class=c>${c}</span>` : s ? `<span class=s>${s}</span>` : k ? `<span class=k>${k}</span>` : f ? `<span class=fc>${f}</span>` : n ? `<span class=n>${n}</span>` : m);
+            const raw = new WeakMap();
             const copy = (b, p) => {
                 const l = $("span", b),
-                    t = p.textContent,
+                    t = raw.get(p) || p.textContent,
                     ok = () => {
                         b.classList.add("ok");
                         l.textContent = "Copied";
@@ -2123,7 +2257,7 @@ Window.Flags["Main/God mode"] = true</pre>
                             l.textContent = "Copy"
                         }, 1400)
                     },
-                    fallback = () => {
+                    fb = () => {
                         const r = document.createRange();
                         r.selectNodeContents(p);
                         const s = getSelection();
@@ -2132,21 +2266,21 @@ Window.Flags["Main/God mode"] = true</pre>
                         l.textContent = "Selected"
                     };
                 try {
-                    navigator.clipboard.writeText(t).then(ok, fallback)
+                    navigator.clipboard.writeText(t).then(ok, fb)
                 } catch (e) {
-                    fallback()
+                    fb()
                 }
             };
             $$(".code").forEach(c => {
                 const p = $("pre", c);
-                p.innerHTML = highlight(p.textContent);
+                p.innerHTML = hl(p.textContent);
                 const b = document.createElement("button");
                 b.type = "button";
                 b.className = "cp";
                 b.ariaLabel = "Copy code";
                 b.innerHTML = '<i data-lucide="copy" class="i"></i><span>Copy</span>';
                 b.onclick = () => copy(b, p);
-                c.append(b)
+                c.append(b);
             });
             $$(".cg").forEach(g => {
                 const b = $$(".ct button", g),
@@ -2156,34 +2290,51 @@ Window.Flags["Main/God mode"] = true</pre>
                     c[j].classList.toggle("on", i == j)
                 }))
             });
-            const pages = $$(".pg"),
-                ids = pages.map(p => p.id.slice(2)),
-                nav_links = $$("#nv a"),
+            const demo = $(".demo"),
+                demo_button = $("button", demo);
+            demo_button.onclick = () => {
+                demo.classList.add("busy");
+                demo_button.disabled = true;
+                setTimeout(() => {
+                    demo.classList.remove("busy");
+                    demo_button.disabled = false;
+                }, 2000);
+            };
+            $$(".flow").forEach(f => {
+                const steps = $$("button", f),
+                    texts = $$(".flow_text", f);
+                steps.forEach((step, i) => step.onclick = () => steps.forEach((other, j) => {
+                    other.classList.toggle("on", i === j);
+                    texts[j].classList.toggle("on", i === j);
+                }));
+            });
+            const pg = $$(".pg"),
+                ids = pg.map(p => p.id.slice(2)),
+                ln = $$("#nv a"),
                 pill = $("#pill"),
                 side = $("#side"),
-                scrim = $("#sc");
-            let current, move_pill = a => {
+                sc = $("#sc");
+            let cur, move_pill = a => {
                 pill.style.transform = `translateY(${a.offsetTop}px)`;
                 pill.style.opacity = 1
             };
             const close = () => {
                 side.classList.remove("on");
-                scrim.classList.remove("on")
+                sc.classList.remove("on")
             };
             const show = (id, h) => {
-                id = id.replace(/-/g, "_");
                 ids.includes(id) || (id = "intro");
-                if (current !== id) {
-                    pages.forEach(p => p.classList.toggle("on", p.id === "p_" + id));
-                    nav_links.forEach(a => {
+                if (cur !== id) {
+                    pg.forEach(p => p.classList.toggle("on", p.id === "p-" + id));
+                    ln.forEach(a => {
                         const on = a.getAttribute("href") === "#" + id;
                         a.classList.toggle("on", on);
                         on && move_pill(a)
                     });
-                    current = id;
+                    cur = id;
                     scrollTo(0, 0);
-                    document.title = $("#p_" + id).dataset.t + " | M-x64";
-                    draw_icons()
+                    document.title = $("#p-" + id).dataset.t + " | M-x64";
+                    ic()
                 }
                 if (h) {
                     const e = document.getElementById(h);
@@ -2194,14 +2345,14 @@ Window.Flags["Main/God mode"] = true</pre>
             addEventListener("hashchange", () => show(location.hash.slice(1)));
             $("#mn").onclick = () => {
                 side.classList.toggle("on");
-                scrim.classList.toggle("on")
+                sc.classList.toggle("on")
             };
-            scrim.onclick = close;
-            const search_index = [];
-            pages.forEach(p => {
+            sc.onclick = close;
+            const ix = [];
+            pg.forEach(p => {
                 const id = p.id.slice(2),
                     t = p.dataset.t;
-                search_index.push({
+                ix.push({
                     id,
                     l: t,
                     s: "",
@@ -2209,8 +2360,8 @@ Window.Flags["Main/God mode"] = true</pre>
                     i: "file-text"
                 });
                 $$("h2", p).forEach((h, n) => {
-                    h.id = `h_${id}_${n}`;
-                    search_index.push({
+                    h.id = `h-${id}-${n}`;
+                    ix.push({
                         id,
                         h: h.id,
                         l: h.textContent,
@@ -2220,33 +2371,33 @@ Window.Flags["Main/God mode"] = true</pre>
                     })
                 })
             });
-            const palette = $("#pal"),
-                palette_input = $("#pq"),
-                palette_list = $("#pl");
-            let results = [],
-                selected = 0;
+            const pal = $("#pal"),
+                pq = $("#pq"),
+                pl = $("#pl");
+            let res = [],
+                sel = 0;
             const mark = i => {
-                selected = i;
-                $$("a", palette_list).forEach((a, j) => a.classList.toggle("on", i === j))
+                sel = i;
+                $$("a", pl).forEach((a, j) => a.classList.toggle("on", i === j))
             };
             const go = i => {
-                const r = results[i];
+                const r = res[i];
                 if (!r) return;
-                palette.classList.remove("on");
-                current = null;
+                pal.classList.remove("on");
+                cur = null;
                 location.hash.slice(1) !== r.id && history.pushState(null, "", "#" + r.id);
                 show(r.id, r.h)
             };
             const render = () => {
-                const q = palette_input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-                results = q.length ? search_index.map(e => {
+                const q = pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+                res = q.length ? ix.map(e => {
                     const l = e.l.toLowerCase();
                     return [e, q.every(t => l.includes(t)) ? 100 - (l.startsWith(q[0]) ? 0 : 10) + (e.h ? 0 : 5) : !e.h && q.every(t => e.x.includes(t)) ? 20 : 0]
-                }).filter(r => r[1]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(r => r[0]) : search_index.filter(e => !e.h);
-                selected = 0;
-                palette_list.innerHTML = results.length ? results.map((r, i) => `<a href="#${r.id}" data-i="${i}"${i ? "" : ' class="on"'}>${r.l.replace(/</g, "&lt;")}<small>${r.s}</small></a>`).join("") : '<div class="pe">No result.</div>';
-                draw_icons();
-                $$("a", palette_list).forEach(a => {
+                }).filter(r => r[1]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(r => r[0]) : ix.filter(e => !e.h);
+                sel = 0;
+                pl.innerHTML = res.length ? res.map((r, i) => `<a href="#${r.id}" data-i="${i}"${i ? "" : ' class="on"'}>${r.l.replace(/</g, "&lt;")}<small>${r.s}</small></a>`).join("") : '<div class="pe">No result.</div>';
+                ic();
+                $$("a", pl).forEach(a => {
                     a.onclick = e => {
                         e.preventDefault();
                         go(+a.dataset.i)
@@ -2255,18 +2406,18 @@ Window.Flags["Main/God mode"] = true</pre>
                 })
             };
             const open = () => {
-                palette.classList.add("on");
-                palette_input.value = "";
+                pal.classList.add("on");
+                pq.value = "";
                 render();
-                palette_input.focus()
+                pq.focus()
             },
-                shut = () => palette.classList.remove("on");
+                shut = () => pal.classList.remove("on");
             $("#os").onclick = open;
-            palette.onclick = e => e.target === palette && shut();
-            palette_input.oninput = render;
+            pal.onclick = e => e.target === pal && shut();
+            pq.oninput = render;
             const step = d => {
-                mark(Math.max(0, Math.min(results.length - 1, selected + d)));
-                const a = $$("a", palette_list)[selected];
+                mark(Math.max(0, Math.min(res.length - 1, sel + d)));
+                const a = $$("a", pl)[sel];
                 a && a.scrollIntoView({
                     block: "nearest"
                 })
@@ -2275,7 +2426,7 @@ Window.Flags["Main/God mode"] = true</pre>
                 const t = e.target.tagName;
                 if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
                     e.preventDefault();
-                    palette.classList.contains("on") ? shut() : open();
+                    pal.classList.contains("on") ? shut() : open();
                     return
                 }
                 if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(t)) {
@@ -2283,7 +2434,7 @@ Window.Flags["Main/God mode"] = true</pre>
                     open();
                     return
                 }
-                if (!palette.classList.contains("on")) return;
+                if (!pal.classList.contains("on")) return;
                 if (e.key === "Escape") shut();
                 else if (e.key === "ArrowDown") {
                     e.preventDefault();
@@ -2293,14 +2444,14 @@ Window.Flags["Main/God mode"] = true</pre>
                     step(-1)
                 } else if (e.key === "Enter") {
                     e.preventDefault();
-                    go(selected)
+                    go(sel)
                 }
             });
             addEventListener("resize", () => {
                 const a = $("#nv a.on");
                 a && move_pill(a)
             });
-            draw_icons();
+            ic();
             show(location.hash.slice(1));
         })();
     </script>
