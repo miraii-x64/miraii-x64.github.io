@@ -1252,7 +1252,7 @@
 	<header class="bar">
 		<button class="ib mn" id="mn" type="button" aria-label="Menu"><i data-lucide="menu" class="i"></i></button>
 		<a class="logo" href="#intro"><span class="mk" aria-hidden="true">M<i>x</i></span><span class="nm">M-x64</span>
-			<small>0.24.0</small></a>
+			<small>0.25.0</small></a>
 		<button class="sb" id="os" type="button" aria-label="Search"><i data-lucide="search"
 				class="i"></i><span>Search</span><kbd class="kb" id="sk">Ctrl K</kbd></button>
 		<a class="ib" href="https://github.com/miraii-x64/M-x64" target="_blank" rel="noopener" aria-label="GitHub"><i
@@ -1552,6 +1552,27 @@ Window.Notify({
 })</pre>
 				</div>
 				<div class="pr" data-d="notify"></div>
+				<h2>Dialogs</h2>
+				<p><code>Window.Dialog(Props)</code> opens a modal box over the window. Dialogs queue, so a second one
+					waits
+					for the first. Keybinds are paused while one is open, and the call returns a handle with
+					<code>Close(Index?)</code>.
+				</p>
+				<div class="code">
+					<pre>Window.Dialog({
+	Title = "Delete profile?",
+	Text = "This cannot be undone.",
+	Type = "Danger",
+	Buttons = {
+		{ Text = "Cancel" },
+		{ Text = "Delete", Callback = function() end },
+	},
+	Callback = function(Index, Text)
+		print(Index, Text)
+	end,
+})</pre>
+				</div>
+				<div class="pr" data-d="dialog"></div>
 			</article>
 			<article class="pg" id="p-key-system" data-t="Key system">
 				<h1>Key system</h1>
@@ -1588,6 +1609,11 @@ Window.Notify({
 					</div>
 				</div>
 				<div class="pr" data-d="keys"></div>
+				<p>The side button of the field says <b>Paste</b> when it is empty and the executor has
+					<code>getclipboard</code>, and <b>Clear</b> once there is text. <kbd>Esc</kbd> leaves the field,
+					then
+					closes the screen. With <code>Remember</code> on, the screen says the key is kept on this device.
+				</p>
 				<h2>API answers</h2>
 				<p>With <code>{Key}</code> in the link, answer <code>{ "valid": true }</code> or plain text
 					<code>true</code> /
@@ -1862,6 +1888,22 @@ Mode.Refresh({ "X", "Y" })  -- same as SetOptions</pre>
 					<code>Refresh</code>, <code>Add</code>, <code>Remove</code>, <code>Clear</code>,
 					<code>GetOptions</code>.
 				</p>
+				<h2>PlayerDropdown</h2>
+				<div class="pr" data-d="playerdropdown"></div>
+				<div class="code">
+					<pre>local Target = Tab.PlayerDropdown({
+	Text = "Target",
+	Callback = function(Name) end,
+})
+
+print(Target.GetPlayer())</pre>
+				</div>
+				<p>A dropdown filled with the players in the server. It updates when someone joins or leaves, and
+					drops a player who left from the choice. It is not saved unless you pass <code>Save = true</code>.
+					Besides
+					the dropdown methods it has <code>GetPlayer()</code>, <code>GetPlayers()</code> and
+					<code>Refresh()</code>, which rebuilds the list.
+				</p>
 				<h2>Textbox</h2>
 				<div class="pr" data-d="textbox"></div>
 				<p>Single-line by default. Set <code>Multiline = true</code> for a taller multi-line field. Set
@@ -1898,7 +1940,7 @@ Tab.Textbox({ Text = "Amount", Numeric = true, Default = 100 })</pre>
 				<div class="pr" data-d="colorpicker"></div>
 				<p>Swatch, hex field and R, G, B sliders.</p>
 				<h2>Flag and Save</h2>
-				<p>Accepted by Toggle, Slider, Dropdown, Textbox, Keybind and ColorPicker.</p>
+				<p>Accepted by Toggle, Slider, Dropdown, PlayerDropdown, Textbox, Keybind and ColorPicker.</p>
 				<div class="pr" data-d="flag"></div>
 			</article>
 			<article class="pg" id="p-interface" data-t="Interface">
@@ -1994,7 +2036,7 @@ Window.Flags["Main/God mode"] = true</pre>
 					</tr>
 					<tr>
 						<td><kbd>Esc</kbd></td>
-						<td>Close an open dropdown, the confirm box, or clear the search.</td>
+						<td>Close an open dropdown, a dialog, the confirm box, or clear the search.</td>
 					</tr>
 					<tr>
 						<td>Right-click a keybind</td>
@@ -2064,7 +2106,7 @@ Window.Flags["Main/God mode"] = true</pre>
 						<p>Press <kbd>Right Shift</kbd> or call <code>Window.SetVisible(false)</code>.</p>
 					</details>
 				</div>
-				<p class="lead">M-x64 0.24.0, beta. The API may change.</p>
+				<p class="lead">M-x64 0.25.0, beta. The API may change.</p>
 			</article>
 		</main>
 	</div>
@@ -2110,6 +2152,21 @@ Window.Flags["Main/God mode"] = true</pre>
 					["SetText(Text)", "method", "", "Changes the label. Every element except Divider."],
 					["SetDisabled(Boolean)", "method", "", "Dims the element and blocks input."]
 				],
+				dialog: [
+					["Title", "string", "window title", "Heading."],
+					["Text", "string", "", "Body text."],
+					["Buttons", "{table}", "", "Up to 3. Each entry is a string or <code>{ Text, Callback, Type? }</code>. Without any, one OK button shows."],
+					["Type", "string", "", '<code>"Danger"</code> paints the top bar and the main button in the danger color. Anything else uses the accent.'],
+					["Dismissable", "boolean", "true", "Click outside or press <kbd>Esc</kbd> to close it without a choice."],
+					["Callback", "function", "", "<code>function(Index, Text)</code>. Both are <code>nil</code> when it was dismissed."]
+				],
+				playerdropdown: [
+					["Text", "string", "", "Label.", 1],
+					["Multi", "boolean", "false", "Allow several players."],
+					["IncludeLocal", "boolean", "false", "Also list yourself."],
+					["Default", "string | {string}", "", "Start player name, or names when <code>Multi</code> is on."],
+					["Callback", "function", "", "Receives the name, or a table of names."]
+				],
 				tab: [
 					["Name", "string", "", "Sidebar label. Also used in default flags.", 1],
 					["Icon", "string | number", "", 'Lucide name such as <code>"home"</code>, an asset id such as <code>"rbxassetid://123"</code> or a local <code>rbxasset://</code> path.'],
@@ -2136,6 +2193,7 @@ Window.Flags["Main/God mode"] = true</pre>
 					["Timeout", "number", "10", "Seconds to wait for the Url."],
 					["Validate", "function", "", "<code>function(Key) return true end</code>. Errors count as invalid."],
 					["GetKey", "function", "", "Shows a get-key button that calls it."],
+					["Title", "string", '"Access key"', "Heading of the key screen."],
 					["Note", "string", "", "Text under the heading."],
 					["Remember", "boolean", "", "Stores an accepted key in a file and reuses it."]
 				],
@@ -2235,9 +2293,10 @@ Window.Flags["Main/God mode"] = true</pre>
 					["ImportTheme(String)", "method", "", "Applies a theme text from <code>ExportTheme</code>. Returns <code>true</code> if it read at least one color."],
 					["OnChanged(Callback)", "method", "", 'Runs <code>function(Flag, Value, Element)</code> after any saved element changes. Returns a function that stops listening.'],
 					["GetElement(Flag)", "method", "", "Returns the element saved under that flag, or <code>nil</code>."],
+					["Dialog(Props)", "method", "", 'Opens a modal box with up to 3 buttons. See <a href="#notifications">Dialogs</a>.'],
 					["Screen", "ScreenGui", "", "The GUI instance."],
 					["Version", "string", "", "Library version."],
-					["Section, Label, Paragraph, Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind, Progress, ColorPicker, Divider", "methods", "", "Shortcuts that add to the Main tab."]
+					["Section, Label, Paragraph, Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind, Progress, PlayerDropdown, ColorPicker, Divider", "methods", "", "Shortcuts that add to the Main tab."]
 				]
 			};
 			const tc = t => ({
