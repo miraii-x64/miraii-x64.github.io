@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -36,16 +35,13 @@
 			--m: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 			color-scheme: dark
 		}
-
 		* {
 			box-sizing: border-box
 		}
-
 		html {
 			scroll-behavior: smooth;
 			scrollbar-gutter: stable
 		}
-
 		body {
 			margin: 0;
 			padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
@@ -56,7 +52,6 @@
 			-webkit-font-smoothing: antialiased;
 			transition: background .4s, color .4s
 		}
-
 		a {
 			color: var(--fg);
 			text-decoration: underline;
@@ -64,51 +59,42 @@
 			text-underline-offset: 3px;
 			transition: text-decoration-color .25s
 		}
-
 		a:hover {
 			text-decoration-color: var(--ac)
 		}
-
 		code,
 		pre,
 		kbd {
 			font-family: var(--m)
 		}
-
 		button {
 			font: inherit;
 			color: inherit
 		}
-
 		.i {
 			width: 15px;
 			height: 15px;
 			stroke-width: 1.75;
 			flex: none
 		}
-
 		:focus-visible {
 			outline: 2px solid color-mix(in srgb, var(--ac) 70%, transparent);
 			outline-offset: 2px;
 			border-radius: 6px
 		}
-
 		::selection {
 			background: color-mix(in srgb, var(--ac) 28%, transparent)
 		}
-
 		::-webkit-scrollbar {
 			width: 8px;
 			height: 8px
 		}
-
 		::-webkit-scrollbar-thumb {
 			background: var(--ln2);
 			border-radius: 9px;
 			border: 2px solid transparent;
 			background-clip: content-box
 		}
-
 		.bar {
 			position: sticky;
 			top: 10px;
@@ -127,7 +113,6 @@
 			border-radius: 14px;
 			box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .55)
 		}
-
 		.logo {
 			display: flex;
 			align-items: center;
@@ -139,17 +124,14 @@
 			letter-spacing: -.015em;
 			font-size: 14px
 		}
-
 		.mk {
 			font: 700 17px/1 var(--f);
 			letter-spacing: -.04em
 		}
-
 		.mk i {
 			font-style: normal;
 			color: var(--ac)
 		}
-
 		.logo:after {
 			content: "";
 			order: 1;
@@ -157,11 +139,9 @@
 			height: 14px;
 			background: var(--ln2)
 		}
-
 		.logo .nm {
 			order: 2
 		}
-
 		.logo small {
 			order: 3;
 			font: 400 10.5px var(--m);
@@ -170,7 +150,6 @@
 			border: 1px solid var(--ln);
 			border-radius: 99px
 		}
-
 		.sb {
 			flex: 1;
 			max-width: 340px;
@@ -184,16 +163,13 @@
 			cursor: pointer;
 			transition: border-color .25s, background .25s
 		}
-
 		.sb:hover {
 			background: var(--b3)
 		}
-
 		.sb span {
 			flex: 1;
 			text-align: left
 		}
-
 		.kb,
 		kbd {
 			font: 500 10px var(--m);
@@ -205,14 +181,12 @@
 			line-height: 16px;
 			background: var(--bg)
 		}
-
 		kbd {
 			font-size: 10.5px;
 			line-height: 17px;
 			color: var(--tx);
 			background: var(--b2)
 		}
-
 		.ib {
 			display: grid;
 			place-items: center;
@@ -225,16 +199,13 @@
 			cursor: pointer;
 			transition: background .25s, color .25s
 		}
-
 		.ib:hover {
 			background: var(--b3);
 			color: var(--fg)
 		}
-
 		.mn {
 			display: none
 		}
-
 		.wrap {
 			max-width: 940px;
 			margin: 0 auto;
@@ -243,7 +214,6 @@
 			gap: 56px;
 			padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left))
 		}
-
 		.side {
 			position: sticky;
 			top: 68px;
@@ -252,11 +222,9 @@
 			padding: 26px 0;
 			scrollbar-width: none
 		}
-
 		.nv {
 			position: relative
 		}
-
 		.pill {
 			position: absolute;
 			left: 0;
@@ -269,7 +237,6 @@
 			opacity: 0;
 			transition: transform .35s var(--ease), opacity .2s
 		}
-
 		.side h6 {
 			margin: 20px 0 5px 9px;
 			font: 500 10.5px var(--f);
@@ -279,11 +246,9 @@
 			position: relative;
 			opacity: .8
 		}
-
 		.side h6:first-of-type {
 			margin-top: 0
 		}
-
 		.side a {
 			position: relative;
 			display: flex;
@@ -296,51 +261,42 @@
 			border-radius: 8px;
 			transition: color .25s
 		}
-
 		.side a:hover,
 		.side a.on {
 			color: var(--fg)
 		}
-
 		.side a .i {
 			width: 14px;
 			height: 14px;
 			transition: color .25s
 		}
-
 		.side a.on .i {
 			color: var(--ac)
 		}
-
 		main {
 			min-width: 0;
 			padding: 38px 0 100px
 		}
-
 		.pg {
 			display: none;
 			max-width: 640px
 		}
-
 		.pg.on {
 			display: block;
 			animation: in .45s var(--ease)
 		}
-
 		@keyframes in {
 			from {
 				opacity: 0;
 				transform: translateY(8px)
 			}
 		}
-
 		h1 {
 			margin: 0 0 8px;
 			font: 600 28px/1.15 var(--f);
 			letter-spacing: -.03em;
 			color: var(--fg)
 		}
-
 		.lead {
 			margin: 0 0 26px;
 			color: var(--tx);
@@ -349,33 +305,27 @@
 			line-height: 1.6;
 			max-width: 56ch
 		}
-
 		h2 {
 			margin: 36px 0 10px;
 			font: 600 14.5px var(--f);
 			color: var(--fg);
 			letter-spacing: -.015em
 		}
-
 		h2:first-of-type {
 			margin-top: 0
 		}
-
 		p {
 			margin: 0 0 11px
 		}
-
 		ul {
 			margin: 0 0 14px;
 			padding-left: 16px;
 			list-style: none
 		}
-
 		li {
 			margin: 4px 0;
 			position: relative
 		}
-
 		ul>li:before {
 			content: "";
 			position: absolute;
@@ -386,12 +336,10 @@
 			border-radius: 50%;
 			background: var(--ac)
 		}
-
 		b {
 			color: var(--fg);
 			font-weight: 500
 		}
-
 		:not(pre)>code {
 			font-size: 11.5px;
 			padding: 2px 6px;
@@ -400,7 +348,6 @@
 			border-radius: 5px;
 			color: var(--fg)
 		}
-
 		.tag {
 			font: 500 10px/17px var(--m);
 			letter-spacing: .06em;
@@ -411,14 +358,12 @@
 			background: color-mix(in srgb, var(--n) 13%, transparent);
 			vertical-align: middle
 		}
-
 		.code {
 			position: relative;
 			margin: 0 0 16px;
 			overflow: hidden;
 			border-radius: 8px;
 		}
-
 		.code pre {
 			margin: 0;
 			padding: 12px 90px 12px 14px;
@@ -429,7 +374,6 @@
 			scrollbar-width: thin;
 			scrollbar-color: var(--ln2) transparent;
 		}
-
 		.cp {
 			position: absolute;
 			top: 8px;
@@ -446,45 +390,35 @@
 			font-size: 12px;
 			cursor: pointer;
 		}
-
 		.cp:hover {
 			color: var(--fg);
 		}
-
 		.cp.ok {
 			color: var(--s);
 		}
-
 		.k {
 			color: var(--k)
 		}
-
 		.s {
 			color: var(--s)
 		}
-
 		.n {
 			color: var(--n)
 		}
-
 		.c {
 			color: var(--c);
 			font-style: italic
 		}
-
 		.fc {
 			color: var(--fn)
 		}
-
 		.cg {
 			margin: 0 0 16px;
 			display: grid
 		}
-
 		.cg>* {
 			grid-column: 1
 		}
-
 		.cg .code {
 			grid-row: 2;
 			margin: 0;
@@ -493,14 +427,12 @@
 			transform: translateY(4px);
 			transition: opacity .3s, transform .4s var(--ease), visibility 0s .3s
 		}
-
 		.cg .code.on {
 			opacity: 1;
 			visibility: visible;
 			transform: none;
 			transition: opacity .3s, transform .4s var(--ease)
 		}
-
 		.ct {
 			display: flex;
 			gap: 4px;
@@ -511,7 +443,6 @@
 			overflow-x: auto;
 			border-radius: 10px
 		}
-
 		.ct button {
 			padding: 3px 11px;
 			background: none;
@@ -523,23 +454,19 @@
 			white-space: nowrap;
 			transition: color .25s, background .25s
 		}
-
 		.ct button:hover {
 			color: var(--fg)
 		}
-
 		.ct button.on {
 			color: var(--fg);
 			background: var(--b3);
 			box-shadow: 0 0 0 1px var(--ln2) inset
 		}
-
 		.pr {
 			margin: 0 0 16px;
 			border-radius: 12px;
 			overflow: hidden
 		}
-
 		.pf {
 			display: grid;
 			grid-template-columns: 150px minmax(0, 1fr);
@@ -548,15 +475,12 @@
 			border-bottom: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
 			transition: background .25s
 		}
-
 		.pf:last-child {
 			border-bottom: 0
 		}
-
 		.pf:hover {
 			background: var(--b3)
 		}
-
 		.pf code.pn {
 			align-self: start;
 			justify-self: start;
@@ -566,11 +490,9 @@
 			font-weight: 500;
 			overflow-wrap: anywhere
 		}
-
 		.pf div {
 			font-size: 13px
 		}
-
 		.pf em {
 			display: flex;
 			flex-wrap: wrap;
@@ -579,7 +501,6 @@
 			margin-bottom: 3px;
 			font-style: normal
 		}
-
 		.tg,
 		.pf em i {
 			font: 400 11px var(--m);
@@ -589,40 +510,31 @@
 			border-radius: 5px;
 			background: color-mix(in srgb, currentColor 12%, transparent)
 		}
-
 		.pf em i {
 			color: var(--ac)
 		}
-
 		.df {
 			font: 400 11px var(--m);
 			color: var(--mu)
 		}
-
 		.t_s {
 			color: var(--s)
 		}
-
 		.t_n {
 			color: var(--n)
 		}
-
 		.t_b {
 			color: var(--k)
 		}
-
 		.t_f {
 			color: var(--fn)
 		}
-
 		.t_t {
 			color: var(--pu)
 		}
-
 		.t_o {
 			color: var(--te)
 		}
-
 		.nt {
 			--c: var(--bl);
 			margin: 0 0 16px;
@@ -632,7 +544,6 @@
 			overflow: hidden;
 			font-size: 13px;
 		}
-
 		.nt_head {
 			display: flex;
 			align-items: center;
@@ -642,40 +553,31 @@
 			background: linear-gradient(90deg, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
 			color: var(--c);
 		}
-
 		.nt_head b {
 			font-weight: 600;
 			color: var(--fg);
 		}
-
 		.nt_body {
 			padding: 10px 14px;
 		}
-
 		.nt[data-k=w] {
 			--c: var(--n);
 		}
-
 		.nt[data-k=d] {
 			--c: var(--ac);
 		}
-
 		.nt[data-k=t] {
 			--c: var(--s);
 		}
-
 		.nt p {
 			margin: 0;
 		}
-
 		.nt ul {
 			margin: 0;
 		}
-
 		.nt ul>li:before {
 			background: var(--c);
 		}
-
 		.demo {
 			margin: 0 0 16px;
 			padding: 14px;
@@ -683,7 +585,6 @@
 			border-radius: 8px;
 			background: var(--b2);
 		}
-
 		.demo_head {
 			display: flex;
 			justify-content: space-between;
@@ -691,7 +592,6 @@
 			margin-bottom: 12px;
 			color: var(--fg);
 		}
-
 		.demo_head button {
 			padding: 4px 12px;
 			border: 1px solid var(--ln2);
@@ -701,12 +601,10 @@
 			font: inherit;
 			cursor: pointer;
 		}
-
 		.demo_head button:disabled {
 			opacity: .5;
 			cursor: wait;
 		}
-
 		.demo_row {
 			height: 32px;
 			margin-top: 8px;
@@ -715,36 +613,30 @@
 			background: var(--b3);
 			line-height: 32px;
 		}
-
 		.demo.busy .demo_row {
 			color: transparent;
 			background: linear-gradient(100deg, var(--b3) 40%, var(--ln2) 50%, var(--b3) 60%) 0 0 / 300% 100%;
 			animation: shimmer 1.2s linear infinite;
 		}
-
 		@keyframes shimmer {
 			from {
 				background-position: 100% 0;
 			}
-
 			to {
 				background-position: 0 0;
 			}
 		}
-
 		@media (prefers-reduced-motion: reduce) {
 			.demo.busy .demo_row {
 				animation: none;
 			}
 		}
-
 		.sw {
 			display: flex;
 			gap: 8px;
 			flex-wrap: wrap;
 			margin: 0 0 14px
 		}
-
 		.sw div {
 			display: flex;
 			align-items: center;
@@ -753,33 +645,27 @@
 			border-radius: 10px;
 			color: var(--fg)
 		}
-
 		.sw span {
 			display: flex;
 			border-radius: 4px;
 			overflow: hidden;
 			box-shadow: 0 0 0 1px var(--ln2)
 		}
-
 		.sw i {
 			width: 10px;
 			height: 18px
 		}
-
 		.acc {
 			margin: 0 0 16px;
 			border-radius: 12px;
 			overflow: hidden
 		}
-
 		.acc details {
 			border-bottom: 1px solid color-mix(in srgb, var(--fg) 7%, transparent)
 		}
-
 		.acc details:last-child {
 			border-bottom: 0
 		}
-
 		.acc summary {
 			display: flex;
 			justify-content: space-between;
@@ -791,46 +677,37 @@
 			font-weight: 500;
 			transition: background .25s
 		}
-
 		.acc summary:hover {
 			background: var(--b3)
 		}
-
 		.acc summary::-webkit-details-marker {
 			display: none
 		}
-
 		.acc summary .i {
 			color: var(--mu);
 			transition: transform .35s var(--ease)
 		}
-
 		.acc details[open] summary .i {
 			transform: rotate(180deg)
 		}
-
 		.acc details[open]>p {
 			animation: in .35s var(--ease)
 		}
-
 		.acc details p {
 			padding: 0 14px 12px;
 			margin: 0
 		}
-
 		.tl {
 			margin: 0 0 16px 7px;
 			padding: 0;
 			list-style: none;
 			border-left: 1px solid var(--ln2)
 		}
-
 		.tl li {
 			position: relative;
 			margin: 0;
 			padding: 0 0 14px 18px
 		}
-
 		.tl li:before {
 			content: "";
 			position: absolute;
@@ -842,40 +719,33 @@
 			background: var(--ac);
 			box-shadow: 0 0 0 3px var(--bg)
 		}
-
 		.tl b {
 			display: block
 		}
-
 		.gr {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 10px;
 			margin: 0 0 16px
 		}
-
 		.gr div {
 			padding: 12px 14px;
 			border-radius: 12px;
 			font-size: 13px;
 			transition: border-color .3s, transform .35s var(--ease)
 		}
-
 		.gr div:hover {
 			transform: translateY(-2px)
 		}
-
 		.gr b {
 			display: flex;
 			align-items: center;
 			gap: 8px;
 			margin-bottom: 3px
 		}
-
 		.gr .i {
 			color: var(--ac)
 		}
-
 		.tw {
 			margin: 0 0 16px;
 			overflow-x: auto;
@@ -883,13 +753,11 @@
 			border-radius: 8px;
 			background: var(--b2);
 		}
-
 		.tb {
 			width: 100%;
 			border-collapse: collapse;
 			font-size: 13px;
 		}
-
 		.tb th,
 		.tb td {
 			padding: 10px 14px;
@@ -897,30 +765,24 @@
 			text-align: left;
 			vertical-align: middle;
 		}
-
 		.tb th {
 			background: var(--b3);
 			color: var(--fg);
 			font-weight: 600;
 		}
-
 		.tb tr:last-child td {
 			border-bottom: 0;
 		}
-
 		.tb tr:hover td {
 			background: color-mix(in srgb, var(--fg) 4%, transparent);
 		}
-
 		.tb td:first-child {
 			color: var(--fg);
 		}
-
 		.tb td.y,
 		.tb td.x {
 			white-space: nowrap;
 		}
-
 		.tb td.y::before,
 		.tb td.x::before {
 			display: inline-block;
@@ -932,25 +794,20 @@
 			line-height: 18px;
 			font-size: 11px;
 		}
-
 		.tb td.y {
 			color: var(--s);
 		}
-
 		.tb td.y::before {
 			content: "✓";
 			background: color-mix(in srgb, var(--s) 16%, transparent);
 		}
-
 		.tb td.x {
 			color: var(--mu);
 		}
-
 		.tb td.x::before {
 			content: "✕";
 			background: var(--b3);
 		}
-
 		.code,
 		.pr,
 		.acc,
@@ -965,12 +822,10 @@
 			border: 1px solid color-mix(in srgb, var(--fg) 11%, transparent);
 			box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 7%, transparent) inset, 0 8px 24px -16px rgba(0, 0, 0, .45)
 		}
-
 		.sb,
 		.ct {
 			border-radius: 9px
 		}
-
 		.pal {
 			position: fixed;
 			inset: 0;
@@ -986,12 +841,10 @@
 			pointer-events: none;
 			transition: opacity .25s
 		}
-
 		.pal.on {
 			opacity: 1;
 			pointer-events: auto
 		}
-
 		.pb {
 			width: min(520px, 100%);
 			max-height: 66vh;
@@ -1003,11 +856,9 @@
 			transform: translateY(-8px);
 			transition: transform .35s var(--ease)
 		}
-
 		.pal.on .pb {
 			transform: none
 		}
-
 		.pi {
 			display: flex;
 			align-items: center;
@@ -1017,7 +868,6 @@
 			border-bottom: 1px solid var(--ln);
 			color: var(--mu)
 		}
-
 		.pi input {
 			flex: 1;
 			min-width: 0;
@@ -1028,12 +878,10 @@
 			color: var(--fg);
 			font: 400 14px var(--f)
 		}
-
 		.pl {
 			overflow-y: auto;
 			padding: 6px
 		}
-
 		.pl a {
 			display: flex;
 			align-items: center;
@@ -1044,54 +892,43 @@
 			color: var(--tx);
 			transition: background .15s
 		}
-
 		.pl a.on {
 			background: var(--b3);
 			color: var(--fg)
 		}
-
 		.pl a small {
 			margin-left: auto;
 			font-size: 11.5px;
 			color: var(--mu)
 		}
-
 		.pe {
 			padding: 24px;
 			text-align: center;
 			color: var(--mu)
 		}
-
 		.sc {
 			display: none
 		}
-
 		@media(max-width:760px) {
 			.logo {
 				width: auto
 			}
-
 			.logo small,
 			.sb .kb {
 				display: none
 			}
-
 			.sb {
 				max-width: none
 			}
-
 			.mn {
 				display: grid
 			}
-
 			.wrap {
 				display: block
 			}
-
 			main {
 				padding-top: 28px
 			}
-
 			.side {
 				position: fixed;
 				z-index: 40;
@@ -1107,11 +944,9 @@
 				transform: translateX(-104%);
 				transition: transform .45s var(--ease)
 			}
-
 			.side.on {
 				transform: none
 			}
-
 			.sc {
 				display: block;
 				position: fixed;
@@ -1123,23 +958,18 @@
 				pointer-events: none;
 				transition: opacity .3s
 			}
-
 			.sc.on {
 				opacity: 1;
 				pointer-events: auto
 			}
-
 			.gr {
 				grid-template-columns: minmax(0, 1fr)
 			}
-
 			.pf {
 				grid-template-columns: minmax(0, 1fr)
 			}
 		}
-
 		@media(prefers-reduced-motion:reduce) {
-
 			*,
 			*:before {
 				animation: none !important;
@@ -1147,14 +977,12 @@
 				scroll-behavior: auto !important
 			}
 		}
-
 		.flow {
 			margin: 0 0 16px;
 			border: 1px solid var(--ln);
 			border-radius: 8px;
 			background: var(--b2);
 		}
-
 		.flow_steps {
 			display: flex;
 			flex-wrap: wrap;
@@ -1162,7 +990,6 @@
 			padding: 8px;
 			border-bottom: 1px solid var(--ln);
 		}
-
 		.flow_steps button {
 			display: flex;
 			flex: 1;
@@ -1176,27 +1003,22 @@
 			white-space: nowrap;
 			cursor: pointer;
 		}
-
 		.flow_steps span {
 			color: var(--ac);
 		}
-
 		.flow_steps button.on {
 			background: var(--b3);
 			color: var(--fg);
 		}
-
 		.flow_text {
 			display: none;
 			min-height: 74px;
 			margin: 0;
 			padding: 14px;
 		}
-
 		.flow_text.on {
 			display: block;
 		}
-
 		.level {
 			margin: 0 0 16px;
 			padding: 12px;
@@ -1204,11 +1026,9 @@
 			border-radius: 8px;
 			background: color-mix(in srgb, var(--ac) 5%, transparent);
 		}
-
 		.level .level {
 			margin: 10px 0 0;
 		}
-
 		.level>div {
 			display: flex;
 			flex-wrap: wrap;
@@ -1216,11 +1036,9 @@
 			gap: 8px;
 			color: var(--fg);
 		}
-
 		.level p {
 			margin: 4px 0 0;
 		}
-
 		.facts {
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -1228,7 +1046,6 @@
 			padding: 0;
 			list-style: none;
 		}
-
 		.facts li {
 			margin: 0;
 			padding: 12px;
@@ -1236,18 +1053,15 @@
 			border-radius: 8px;
 			background: var(--b2);
 		}
-
 		.facts li:before {
 			display: none;
 		}
-
 		.facts b {
 			display: block;
 			color: var(--fg);
 		}
 	</style>
 </head>
-
 <body>
 	<header class="bar">
 		<button class="ib mn" id="mn" type="button" aria-label="Menu"><i data-lucide="menu" class="i"></i></button>
@@ -1321,8 +1135,7 @@
 						loads, and blocks clicks until it is ready.</div>
 					<div><b><i data-lucide="shield-check" class="i"></i>Safe defaults</b>Parented to
 						<code>gethui()</code> when it
-						exists, a <code>Silent</code> option, and clean teardown with <code>Destroy</code>.
-					</div>
+						exists, a <code>Silent</code> option, and clean teardown with <code>Destroy</code>.</div>
 					<div><b><i data-lucide="square" class="i"></i>Flat and compact</b>A square, flat window that you can
 						resize,
 						search and rebind, without extra setup.</div>
@@ -1352,33 +1165,27 @@
 						<button type="button"><span>7</span>Close</button>
 					</div>
 					<p class="flow_text on">The <code>loadstring</code> line returns the module <code>Mx</code>.</p>
-					<p class="flow_text"><code>Mx.Create(Options)</code> builds the GUI in <code>gethui()</code>, or in
-						PlayerGui if the executor has no such function.</p>
-					<p class="flow_text">The splash plays. If you set <code>KeySystem</code>, the key screen checks the
-						key with your source before anything else opens.</p>
-					<p class="flow_text">The window opens with its built-in Info tab (theme, show or hide key, version).
-					</p>
-					<p class="flow_text">You call <code>Window.Tab</code>, then element methods on the tab. Each call
-						returns a handle.</p>
-					<p class="flow_text">Callbacks run in their own thread, so a slow or failing one does not freeze the
-						UI. With <code>Config</code>, values are written every second.</p>
-					<p class="flow_text"><code>OnClose</code> callbacks run, the config is saved and every connection is
-						cleaned up.</p>
+					<p class="flow_text"><code>Mx.Create(Options)</code> builds the GUI in <code>gethui()</code>, or in PlayerGui if the executor has no such function.</p>
+					<p class="flow_text">The splash plays. If you set <code>KeySystem</code>, the key screen checks the key with your source before anything else opens.</p>
+					<p class="flow_text">The window opens with its built-in Info tab (theme, show or hide key, version).</p>
+					<p class="flow_text">You call <code>Window.Tab</code>, then element methods on the tab. Each call returns a handle.</p>
+					<p class="flow_text">Callbacks run in their own thread, so a slow or failing one does not freeze the UI. With <code>Config</code>, values are written every second.</p>
+					<p class="flow_text"><code>OnClose</code> callbacks run, the config is saved and every connection is cleaned up.</p>
 				</div>
 				<h2>Three levels</h2>
 				<div class="levels">
-					<div class="level">
-						<div><b>Window</b><code>Mx.Create(Options)</code></div>
-						<p>Notify, Tab, OnClose, SetVisible, Destroy, Flags</p>
-						<div class="level">
-							<div><b>Tab</b><code>Window.Tab(Props)</code></div>
-							<p>Every element method, plus Load and Select</p>
-							<div class="level">
-								<div><b>Element</b><code>Tab.Toggle(Props)</code></div>
-								<p>A handle with Set and Get</p>
-							</div>
-						</div>
-					</div>
+				<div class="level">
+					<div><b>Window</b><code>Mx.Create(Options)</code></div>
+					<p>Notify, Dialog, Tab, OnClose, SetVisible, Destroy, Flags</p>
+				<div class="level">
+					<div><b>Tab</b><code>Window.Tab(Props)</code></div>
+					<p>Every element method, plus Load and Select</p>
+				<div class="level">
+					<div><b>Element</b><code>Tab.Toggle(Props)</code></div>
+					<p>A handle with Set and Get</p>
+				</div>
+				</div>
+				</div>
 				</div>
 				<div class="code">
 					<pre>local Window = Mx.Create({ Title = "My Hub" })
@@ -1444,9 +1251,14 @@ print(God.Get())</pre>
 						<td>Icons are dropped.</td>
 					</tr>
 					<tr>
-						<td><code>game:HttpGet</code></td>
-						<td>The key system <code>Url</code>.</td>
-						<td>The online key check fails.</td>
+						<td><code>game:HttpGet</code> and <code>loadstring</code></td>
+						<td>The key system <code>Url</code>, and downloading Lucide icons the first time a name is used.</td>
+						<td>The online key check fails, and icon names show nothing.</td>
+					</tr>
+					<tr>
+						<td><code>getclipboard</code></td>
+						<td>The Paste button on the key screen.</td>
+						<td>The button is hidden.</td>
 					</tr>
 				</table>
 				<p>Mobile is not supported for now.</p>
@@ -1501,8 +1313,7 @@ Window.Notify({ Title = "Ready", Text = "Loaded", Type = "Success" })</pre>
 				<div class="pr" data-d="tab"></div>
 				<p>The sidebar search filters tabs and elements by text. <kbd>Ctrl</kbd> <kbd>F</kbd> focuses it.</p>
 				<p>The element methods also exist on the window itself. They create or reuse a tab named
-					<code>Main</code>.
-				</p>
+					<code>Main</code>.</p>
 			</article>
 			<article class="pg" id="p-loading" data-t="Loading">
 				<h1>Loading</h1>
@@ -1534,7 +1345,7 @@ Api.SetLoading(false)</pre>
 			</article>
 			<article class="pg" id="p-notifications" data-t="Notifications">
 				<h1>Notifications</h1>
-				<p class="lead">Toasts grow to fit their text and close on their own. Click one to dismiss it. At most 4
+				<p class="lead">Toasts grow to fit their text and close on their own. Click a plain toast to dismiss it; one with actions closes from its buttons or when its time runs out. At most 4
 					show at
 					once, and the oldest closes first. Optional action buttons run a callback after dismiss.</p>
 				<div class="code">
@@ -1553,11 +1364,9 @@ Window.Notify({
 				</div>
 				<div class="pr" data-d="notify"></div>
 				<h2>Dialogs</h2>
-				<p><code>Window.Dialog(Props)</code> opens a modal box over the window. Dialogs queue, so a second one
-					waits
+				<p><code>Window.Dialog(Props)</code> opens a modal box over the window. Dialogs queue, so a second one waits
 					for the first. Keybinds are paused while one is open, and the call returns a handle with
-					<code>Close(Index?)</code>.
-				</p>
+					<code>Close(Index?)</code>.</p>
 				<div class="code">
 					<pre>Window.Dialog({
 	Title = "Delete profile?",
@@ -1610,10 +1419,8 @@ Window.Notify({
 				</div>
 				<div class="pr" data-d="keys"></div>
 				<p>The side button of the field says <b>Paste</b> when it is empty and the executor has
-					<code>getclipboard</code>, and <b>Clear</b> once there is text. <kbd>Esc</kbd> leaves the field,
-					then
-					closes the screen. With <code>Remember</code> on, the screen says the key is kept on this device.
-				</p>
+					<code>getclipboard</code>, and <b>Clear</b> once there is text. <kbd>Esc</kbd> leaves the field, then
+					closes the screen. With <code>Remember</code> on, the screen says the key is kept on this device.</p>
 				<h2>API answers</h2>
 				<p>With <code>{Key}</code> in the link, answer <code>{ "valid": true }</code> or plain text
 					<code>true</code> /
@@ -1632,11 +1439,10 @@ Window.Notify({
 				<p>Saved to <code>M-x64/&lt;name&gt;.json</code> with the executor file functions. Restored on the next
 					run,
 					written every second when something changed, and once on close. <code>true</code> uses the PlaceId
-					as the
-					name.</p>
+					as the name. Characters other than letters, digits, <code>-</code> and <code>_</code> become <code>_</code>.</p>
 				<h2>Saved</h2>
 				<ul>
-					<li>Toggles, sliders, textboxes, dropdowns, keybinds, color pickers</li>
+					<li>Toggles, sliders, textboxes, dropdowns, keybinds, color pickers. Player dropdowns only with <code>Save = true</code>.</li>
 					<li>The theme and the window size</li>
 				</ul>
 				<p>Without file functions, saving is skipped and everything else works. Use <code>Save = false</code> to
@@ -1714,9 +1520,7 @@ Window.Notify({
 							script.</td>
 					</tr>
 				</table>
-				<p>Element callbacks are the ones of Button, ConfirmButton, Toggle, Slider, Dropdown, Textbox, Keybind
-					and
-					ColorPicker. The option only counts when it is exactly <code>true</code>.</p>
+				<p>Element callbacks are the ones of Button, ConfirmButton, Toggle, Slider, Dropdown, PlayerDropdown, Textbox, Keybind and ColorPicker. Dialog and toast action callbacks follow the same rule. The option only counts when it is exactly <code>true</code>.</p>
 				<div class="nt" data-k="w" data-t="Errors disappear">A failing callback shows nothing while Silent is
 					on. Turn
 					it off when you debug.</div>
@@ -1757,9 +1561,7 @@ Window.Notify({
 			</article>
 			<article class="pg" id="p-themes" data-t="Themes">
 				<h1>Themes</h1>
-				<p class="lead">The Info tab has a preset menu, a color picker per color and a reset. Changes are live
-					and saved
-					with the config.</p>
+				<p class="lead">The Info tab has a preset menu, a color picker for eight colors and a reset. Changes are live and saved with the config when <code>Config</code> is on.</p>
 				<div class="sw">
 					<div><span><i style="background:#0a090b"></i><i style="background:#2e272b"></i><i
 								style="background:#8e1430"></i><i style="background:#b01c3c"></i></span>Red Velvet</div>
@@ -1782,8 +1584,7 @@ Window.Notify({
 				<h2>Share a theme</h2>
 				<p><code>ExportTheme()</code> returns the theme as one line of text. Paste it into
 					<code>ImportTheme</code> to
-					restore it.
-				</p>
+					restore it.</p>
 				<div class="code">
 					<pre>local Text = Window.ExportTheme()
 
@@ -1823,8 +1624,8 @@ Status.SetColor(Color3.fromRGB(0, 255, 100))</pre>
 				</div>
 				<h2>Paragraph</h2>
 				<div class="pr" data-d="paragraph"></div>
-				<p>Title plus body text in one card. Returns <code>Set(title?, content?)</code>, <code>Get</code> and
-					<code>SetColor</code>.
+				<p>Title plus body text in one card. Returns <code>Set(title?, content?)</code>, <code>SetTitle</code>, <code>SetText</code> (the body),
+					<code>SetIcon</code>, <code>Get</code> and <code>SetColor</code>.
 				</p>
 				<div class="code">
 					<pre>Tab.Paragraph({
@@ -1885,8 +1686,7 @@ Mode.Refresh({ "X", "Y" })  -- same as SetOptions</pre>
 					options adds a search field, and a long list scrolls inside the row. With <code>Multi = true</code>
 					the value
 					is a table. Handle methods: <code>Set</code>, <code>Get</code>, <code>SetOptions</code> /
-					<code>Refresh</code>, <code>Add</code>, <code>Remove</code>, <code>Clear</code>,
-					<code>GetOptions</code>.
+					<code>Refresh</code>, <code>Add</code>, <code>Remove</code>, <code>Clear</code>, <code>GetOptions</code>.
 				</p>
 				<h2>PlayerDropdown</h2>
 				<div class="pr" data-d="playerdropdown"></div>
@@ -1899,11 +1699,9 @@ Mode.Refresh({ "X", "Y" })  -- same as SetOptions</pre>
 print(Target.GetPlayer())</pre>
 				</div>
 				<p>A dropdown filled with the players in the server. It updates when someone joins or leaves, and
-					drops a player who left from the choice. It is not saved unless you pass <code>Save = true</code>.
-					Besides
+					drops a player who left from the choice. It is not saved unless you pass <code>Save = true</code>. Besides
 					the dropdown methods it has <code>GetPlayer()</code>, <code>GetPlayers()</code> and
-					<code>Refresh()</code>, which rebuilds the list.
-				</p>
+					<code>Refresh()</code>, which rebuilds the list.</p>
 				<h2>Textbox</h2>
 				<div class="pr" data-d="textbox"></div>
 				<p>Single-line by default. Set <code>Multiline = true</code> for a taller multi-line field. Set
@@ -1938,7 +1736,7 @@ Tab.Textbox({ Text = "Amount", Numeric = true, Default = 100 })</pre>
 				<p>Returns <code>Set</code> and <code>Get</code>.</p>
 				<h2>ColorPicker</h2>
 				<div class="pr" data-d="colorpicker"></div>
-				<p>Swatch, hex field and R, G, B sliders.</p>
+				<p>Swatch, hex field and R, G, B sliders. Returns <code>Set(Color3)</code> and <code>Get</code>.</p>
 				<h2>Flag and Save</h2>
 				<p>Accepted by Toggle, Slider, Dropdown, PlayerDropdown, Textbox, Keybind and ColorPicker.</p>
 				<div class="pr" data-d="flag"></div>
@@ -2001,7 +1799,7 @@ Window.Flags["Main/God mode"] = true</pre>
 					</tr>
 					<tr>
 						<td>Interface</td>
-						<td>Library version and a live FPS and ping line.</td>
+						<td>Library version, an update notice when <code>LatestVersion</code> differs, and a live FPS and ping line.</td>
 					</tr>
 					<tr>
 						<td>Tools</td>
@@ -2081,8 +1879,7 @@ Window.Flags["Main/God mode"] = true</pre>
 						<summary>My key is rejected<i data-lucide="chevron-down" class="i"></i></summary>
 						<p>With <code>Url</code>, open the link in a browser and check the answer format. Raise
 							<code>Timeout</code>
-							for a slow server. Errors in <code>Validate</code> count as invalid.
-						</p>
+							for a slow server. Errors in <code>Validate</code> count as invalid.</p>
 					</details>
 					<details>
 						<summary>My callback does nothing and shows no error<i data-lucide="chevron-down" class="i"></i>
@@ -2169,7 +1966,7 @@ Window.Flags["Main/God mode"] = true</pre>
 				],
 				tab: [
 					["Name", "string", "", "Sidebar label. Also used in default flags.", 1],
-					["Icon", "string | number", "", 'Lucide name such as <code>"home"</code>, an asset id such as <code>"rbxassetid://123"</code> or a local <code>rbxasset://</code> path.'],
+					["Icon", "string | number", "", 'Lucide name such as <code>"home"</code> (downloaded once, then cached), an asset id such as <code>"rbxassetid://123"</code> or a local <code>rbxasset://</code> path.'],
 					["Loading", "boolean", "", "Start in the loading state."],
 					["LoadingText", "string", '"Loading..."', "Message shown while loading."]
 				],
@@ -2233,8 +2030,8 @@ Window.Flags["Main/God mode"] = true</pre>
 					["Placeholder", "string", "", "Hint when empty."],
 					["Default", "string | number", "", "Start value. Number when <code>Numeric</code> is on."],
 					["Multiline", "boolean", "false", "Multi-line input area."],
-					["Numeric", "boolean", "false", "Only digits; <code>Get</code> and the callback receive a number."],
-					["Callback", "function", "", "Receives the text, or a number when Numeric."]
+					["Numeric", "boolean", "false", "Keeps only digits, a dot and a minus sign; <code>Get</code> and the callback receive a number."],
+					["Callback", "function", "", "<code>function(Text, EnterPressed)</code>. Text is a number when Numeric."]
 				],
 				keybind: [
 					["Text", "string", "", "Label.", 1],
@@ -2550,5 +2347,4 @@ Window.Flags["Main/God mode"] = true</pre>
 		})();
 	</script>
 </body>
-
 </html>
